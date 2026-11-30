@@ -29,7 +29,7 @@ class BillingUpcomingInvoiceResponseData(UniversalBaseModel):
     currency: Currency
     discount: int = pydantic.Field()
     """
-    What discounts take off the subtotal, in minor units of the invoice's currency. Zero on a Schematic invoice.
+    What discounts take off the subtotal, in minor units of the invoice's currency.
     """
 
     due_at: typing.Optional[dt.datetime] = None

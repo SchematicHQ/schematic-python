@@ -3,5 +3,5 @@
 import typing
 
 InvoiceLineKind = typing.Union[
-    typing.Literal["adjustment", "purchase", "reconciliation", "subscription", "true_up"], typing.Any
+    typing.Literal["adjustment", "discount", "purchase", "reconciliation", "subscription", "true_up"], typing.Any
 ]

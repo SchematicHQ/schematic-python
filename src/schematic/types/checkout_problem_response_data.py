@@ -17,6 +17,7 @@ class CheckoutProblemResponseData(UniversalBaseModel):
 
     bundle_id: typing.Optional[str] = None
     code: CheckoutProblemCode
+    credit_id: typing.Optional[str] = None
     currency: typing.Optional[Currency] = pydantic.Field(default=None)
     """
     The currency this problem is about, when it is about one.

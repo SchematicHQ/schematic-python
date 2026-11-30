@@ -2,4 +2,4 @@
 
 import typing
 
-BillingProviderType = typing.Union[typing.Literal["metronome", "orb", "schematic", "stripe"], typing.Any]
+BillingProviderType = typing.Union[typing.Literal["metronome", "orb", "schematic", "stripe", "zuora"], typing.Any]

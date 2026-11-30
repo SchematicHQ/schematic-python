@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .billing_credit_bundle_view import BillingCreditBundleView
+from .catalog_custom_credit_amount_response_data import CatalogCustomCreditAmountResponseData
 from .checkout_field_with_value import CheckoutFieldWithValue
 from .company_detail_response_data import CompanyDetailResponseData
 from .company_plan_detail_response_data import CompanyPlanDetailResponseData
@@ -36,6 +37,7 @@ class ComponentPreviewResponseData(UniversalBaseModel):
     credit_bundles: typing.List[BillingCreditBundleView]
     credit_grants: typing.List[CreditCompanyGrantView]
     custom_checkout_fields: typing.List[CheckoutFieldWithValue]
+    custom_credit_amounts: typing.List[CatalogCustomCreditAmountResponseData]
     default_plan: typing.Optional[PlanDetailResponseData] = None
     display_settings: ComponentDisplaySettings
     feature_usage: typing.Optional[FeatureUsageDetailResponseData] = None

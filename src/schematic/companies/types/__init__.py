@@ -39,6 +39,8 @@ if typing.TYPE_CHECKING:
     from .get_company_billing_entity_response import GetCompanyBillingEntityResponse
     from .get_company_inference_cost_params import GetCompanyInferenceCostParams
     from .get_company_inference_cost_response import GetCompanyInferenceCostResponse
+    from .get_company_inference_usage_params import GetCompanyInferenceUsageParams
+    from .get_company_inference_usage_response import GetCompanyInferenceUsageResponse
     from .get_company_response import GetCompanyResponse
     from .get_entity_trait_definition_response import GetEntityTraitDefinitionResponse
     from .get_entity_trait_definition_usage_response import GetEntityTraitDefinitionUsageResponse
@@ -108,6 +110,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetCompanyBillingEntityResponse": ".get_company_billing_entity_response",
     "GetCompanyInferenceCostParams": ".get_company_inference_cost_params",
     "GetCompanyInferenceCostResponse": ".get_company_inference_cost_response",
+    "GetCompanyInferenceUsageParams": ".get_company_inference_usage_params",
+    "GetCompanyInferenceUsageResponse": ".get_company_inference_usage_response",
     "GetCompanyResponse": ".get_company_response",
     "GetEntityTraitDefinitionResponse": ".get_entity_trait_definition_response",
     "GetEntityTraitDefinitionUsageResponse": ".get_entity_trait_definition_usage_response",
@@ -201,6 +205,8 @@ __all__ = [
     "GetCompanyBillingEntityResponse",
     "GetCompanyInferenceCostParams",
     "GetCompanyInferenceCostResponse",
+    "GetCompanyInferenceUsageParams",
+    "GetCompanyInferenceUsageResponse",
     "GetCompanyResponse",
     "GetEntityTraitDefinitionResponse",
     "GetEntityTraitDefinitionUsageResponse",

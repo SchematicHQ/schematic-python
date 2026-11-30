@@ -28,6 +28,7 @@ from ..types.tax_id_input import TaxIdInput
 from ..types.update_add_on_request_body import UpdateAddOnRequestBody
 from ..types.update_auto_topup_override_request_body import UpdateAutoTopupOverrideRequestBody
 from ..types.update_credit_bundle_request_body import UpdateCreditBundleRequestBody
+from ..types.update_custom_credit_amount_request_body import UpdateCustomCreditAmountRequestBody
 from ..types.update_pay_in_advance_request_body import UpdatePayInAdvanceRequestBody
 from .types.cancel_subscription_response import CancelSubscriptionResponse
 from .types.checkout_internal_response import CheckoutInternalResponse
@@ -57,6 +58,7 @@ class RawCheckoutClient:
         auto_topup_overrides: typing.Sequence[UpdateAutoTopupOverrideRequestBody],
         company_id: str,
         credit_bundles: typing.Sequence[UpdateCreditBundleRequestBody],
+        custom_credit_amounts: typing.Sequence[UpdateCustomCreditAmountRequestBody],
         custom_field_values: typing.Sequence[CheckoutFieldValue],
         new_plan_id: str,
         new_price_id: str,
@@ -80,6 +82,9 @@ class RawCheckoutClient:
         company_id : str
 
         credit_bundles : typing.Sequence[UpdateCreditBundleRequestBody]
+
+        custom_credit_amounts : typing.Sequence[UpdateCustomCreditAmountRequestBody]
+            Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.
 
         custom_field_values : typing.Sequence[CheckoutFieldValue]
 
@@ -131,6 +136,11 @@ class RawCheckoutClient:
                     object_=credit_bundles, annotation=typing.Sequence[UpdateCreditBundleRequestBody], direction="write"
                 ),
                 "currency": currency,
+                "custom_credit_amounts": convert_and_respect_annotation_metadata(
+                    object_=custom_credit_amounts,
+                    annotation=typing.Sequence[UpdateCustomCreditAmountRequestBody],
+                    direction="write",
+                ),
                 "custom_field_values": convert_and_respect_annotation_metadata(
                     object_=custom_field_values, annotation=typing.Sequence[CheckoutFieldValue], direction="write"
                 ),
@@ -356,6 +366,7 @@ class RawCheckoutClient:
         auto_topup_overrides: typing.Sequence[UpdateAutoTopupOverrideRequestBody],
         company_id: str,
         credit_bundles: typing.Sequence[UpdateCreditBundleRequestBody],
+        custom_credit_amounts: typing.Sequence[UpdateCustomCreditAmountRequestBody],
         custom_field_values: typing.Sequence[CheckoutFieldValue],
         new_plan_id: str,
         new_price_id: str,
@@ -379,6 +390,9 @@ class RawCheckoutClient:
         company_id : str
 
         credit_bundles : typing.Sequence[UpdateCreditBundleRequestBody]
+
+        custom_credit_amounts : typing.Sequence[UpdateCustomCreditAmountRequestBody]
+            Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.
 
         custom_field_values : typing.Sequence[CheckoutFieldValue]
 
@@ -430,6 +444,11 @@ class RawCheckoutClient:
                     object_=credit_bundles, annotation=typing.Sequence[UpdateCreditBundleRequestBody], direction="write"
                 ),
                 "currency": currency,
+                "custom_credit_amounts": convert_and_respect_annotation_metadata(
+                    object_=custom_credit_amounts,
+                    annotation=typing.Sequence[UpdateCustomCreditAmountRequestBody],
+                    direction="write",
+                ),
                 "custom_field_values": convert_and_respect_annotation_metadata(
                     object_=custom_field_values, annotation=typing.Sequence[CheckoutFieldValue], direction="write"
                 ),
@@ -1694,6 +1713,7 @@ class AsyncRawCheckoutClient:
         auto_topup_overrides: typing.Sequence[UpdateAutoTopupOverrideRequestBody],
         company_id: str,
         credit_bundles: typing.Sequence[UpdateCreditBundleRequestBody],
+        custom_credit_amounts: typing.Sequence[UpdateCustomCreditAmountRequestBody],
         custom_field_values: typing.Sequence[CheckoutFieldValue],
         new_plan_id: str,
         new_price_id: str,
@@ -1717,6 +1737,9 @@ class AsyncRawCheckoutClient:
         company_id : str
 
         credit_bundles : typing.Sequence[UpdateCreditBundleRequestBody]
+
+        custom_credit_amounts : typing.Sequence[UpdateCustomCreditAmountRequestBody]
+            Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.
 
         custom_field_values : typing.Sequence[CheckoutFieldValue]
 
@@ -1768,6 +1791,11 @@ class AsyncRawCheckoutClient:
                     object_=credit_bundles, annotation=typing.Sequence[UpdateCreditBundleRequestBody], direction="write"
                 ),
                 "currency": currency,
+                "custom_credit_amounts": convert_and_respect_annotation_metadata(
+                    object_=custom_credit_amounts,
+                    annotation=typing.Sequence[UpdateCustomCreditAmountRequestBody],
+                    direction="write",
+                ),
                 "custom_field_values": convert_and_respect_annotation_metadata(
                     object_=custom_field_values, annotation=typing.Sequence[CheckoutFieldValue], direction="write"
                 ),
@@ -1993,6 +2021,7 @@ class AsyncRawCheckoutClient:
         auto_topup_overrides: typing.Sequence[UpdateAutoTopupOverrideRequestBody],
         company_id: str,
         credit_bundles: typing.Sequence[UpdateCreditBundleRequestBody],
+        custom_credit_amounts: typing.Sequence[UpdateCustomCreditAmountRequestBody],
         custom_field_values: typing.Sequence[CheckoutFieldValue],
         new_plan_id: str,
         new_price_id: str,
@@ -2016,6 +2045,9 @@ class AsyncRawCheckoutClient:
         company_id : str
 
         credit_bundles : typing.Sequence[UpdateCreditBundleRequestBody]
+
+        custom_credit_amounts : typing.Sequence[UpdateCustomCreditAmountRequestBody]
+            Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.
 
         custom_field_values : typing.Sequence[CheckoutFieldValue]
 
@@ -2067,6 +2099,11 @@ class AsyncRawCheckoutClient:
                     object_=credit_bundles, annotation=typing.Sequence[UpdateCreditBundleRequestBody], direction="write"
                 ),
                 "currency": currency,
+                "custom_credit_amounts": convert_and_respect_annotation_metadata(
+                    object_=custom_credit_amounts,
+                    annotation=typing.Sequence[UpdateCustomCreditAmountRequestBody],
+                    direction="write",
+                ),
                 "custom_field_values": convert_and_respect_annotation_metadata(
                     object_=custom_field_values, annotation=typing.Sequence[CheckoutFieldValue], direction="write"
                 ),

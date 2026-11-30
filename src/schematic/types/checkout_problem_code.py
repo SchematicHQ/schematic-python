@@ -22,6 +22,8 @@ CheckoutProblemCode = typing.Union[
         "credit_bundle_unavailable",
         "credit_bundles_activate_on_payment",
         "currency_mismatch",
+        "custom_credit_amount_out_of_range",
+        "custom_credit_amount_unavailable",
         "custom_field_required",
         "discount_ineligible",
         "downgrade_not_permitted",

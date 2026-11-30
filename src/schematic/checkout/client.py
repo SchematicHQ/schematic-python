@@ -15,6 +15,7 @@ from ..types.tax_id_input import TaxIdInput
 from ..types.update_add_on_request_body import UpdateAddOnRequestBody
 from ..types.update_auto_topup_override_request_body import UpdateAutoTopupOverrideRequestBody
 from ..types.update_credit_bundle_request_body import UpdateCreditBundleRequestBody
+from ..types.update_custom_credit_amount_request_body import UpdateCustomCreditAmountRequestBody
 from ..types.update_pay_in_advance_request_body import UpdatePayInAdvanceRequestBody
 from .raw_client import AsyncRawCheckoutClient, RawCheckoutClient
 from .types.cancel_subscription_response import CancelSubscriptionResponse
@@ -55,6 +56,7 @@ class CheckoutClient:
         auto_topup_overrides: typing.Sequence[UpdateAutoTopupOverrideRequestBody],
         company_id: str,
         credit_bundles: typing.Sequence[UpdateCreditBundleRequestBody],
+        custom_credit_amounts: typing.Sequence[UpdateCustomCreditAmountRequestBody],
         custom_field_values: typing.Sequence[CheckoutFieldValue],
         new_plan_id: str,
         new_price_id: str,
@@ -78,6 +80,9 @@ class CheckoutClient:
         company_id : str
 
         credit_bundles : typing.Sequence[UpdateCreditBundleRequestBody]
+
+        custom_credit_amounts : typing.Sequence[UpdateCustomCreditAmountRequestBody]
+            Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.
 
         custom_field_values : typing.Sequence[CheckoutFieldValue]
 
@@ -118,6 +123,7 @@ class CheckoutClient:
             UpdateAddOnRequestBody,
             UpdateAutoTopupOverrideRequestBody,
             UpdateCreditBundleRequestBody,
+            UpdateCustomCreditAmountRequestBody,
             UpdatePayInAdvanceRequestBody,
         )
 
@@ -143,6 +149,13 @@ class CheckoutClient:
                     quantity=1000000,
                 )
             ],
+            custom_credit_amounts=[
+                UpdateCustomCreditAmountRequestBody(
+                    catalog_id="catalog_id",
+                    credit_id="credit_id",
+                    quantity=1000000,
+                )
+            ],
             custom_field_values=[
                 CheckoutFieldValue(
                     id="id",
@@ -165,6 +178,7 @@ class CheckoutClient:
             auto_topup_overrides=auto_topup_overrides,
             company_id=company_id,
             credit_bundles=credit_bundles,
+            custom_credit_amounts=custom_credit_amounts,
             custom_field_values=custom_field_values,
             new_plan_id=new_plan_id,
             new_price_id=new_price_id,
@@ -235,6 +249,7 @@ class CheckoutClient:
         auto_topup_overrides: typing.Sequence[UpdateAutoTopupOverrideRequestBody],
         company_id: str,
         credit_bundles: typing.Sequence[UpdateCreditBundleRequestBody],
+        custom_credit_amounts: typing.Sequence[UpdateCustomCreditAmountRequestBody],
         custom_field_values: typing.Sequence[CheckoutFieldValue],
         new_plan_id: str,
         new_price_id: str,
@@ -258,6 +273,9 @@ class CheckoutClient:
         company_id : str
 
         credit_bundles : typing.Sequence[UpdateCreditBundleRequestBody]
+
+        custom_credit_amounts : typing.Sequence[UpdateCustomCreditAmountRequestBody]
+            Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.
 
         custom_field_values : typing.Sequence[CheckoutFieldValue]
 
@@ -298,6 +316,7 @@ class CheckoutClient:
             UpdateAddOnRequestBody,
             UpdateAutoTopupOverrideRequestBody,
             UpdateCreditBundleRequestBody,
+            UpdateCustomCreditAmountRequestBody,
             UpdatePayInAdvanceRequestBody,
         )
 
@@ -323,6 +342,13 @@ class CheckoutClient:
                     quantity=1000000,
                 )
             ],
+            custom_credit_amounts=[
+                UpdateCustomCreditAmountRequestBody(
+                    catalog_id="catalog_id",
+                    credit_id="credit_id",
+                    quantity=1000000,
+                )
+            ],
             custom_field_values=[
                 CheckoutFieldValue(
                     id="id",
@@ -345,6 +371,7 @@ class CheckoutClient:
             auto_topup_overrides=auto_topup_overrides,
             company_id=company_id,
             credit_bundles=credit_bundles,
+            custom_credit_amounts=custom_credit_amounts,
             custom_field_values=custom_field_values,
             new_plan_id=new_plan_id,
             new_price_id=new_price_id,
@@ -1006,6 +1033,7 @@ class AsyncCheckoutClient:
         auto_topup_overrides: typing.Sequence[UpdateAutoTopupOverrideRequestBody],
         company_id: str,
         credit_bundles: typing.Sequence[UpdateCreditBundleRequestBody],
+        custom_credit_amounts: typing.Sequence[UpdateCustomCreditAmountRequestBody],
         custom_field_values: typing.Sequence[CheckoutFieldValue],
         new_plan_id: str,
         new_price_id: str,
@@ -1029,6 +1057,9 @@ class AsyncCheckoutClient:
         company_id : str
 
         credit_bundles : typing.Sequence[UpdateCreditBundleRequestBody]
+
+        custom_credit_amounts : typing.Sequence[UpdateCustomCreditAmountRequestBody]
+            Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.
 
         custom_field_values : typing.Sequence[CheckoutFieldValue]
 
@@ -1071,6 +1102,7 @@ class AsyncCheckoutClient:
             UpdateAddOnRequestBody,
             UpdateAutoTopupOverrideRequestBody,
             UpdateCreditBundleRequestBody,
+            UpdateCustomCreditAmountRequestBody,
             UpdatePayInAdvanceRequestBody,
         )
 
@@ -1099,6 +1131,13 @@ class AsyncCheckoutClient:
                         quantity=1000000,
                     )
                 ],
+                custom_credit_amounts=[
+                    UpdateCustomCreditAmountRequestBody(
+                        catalog_id="catalog_id",
+                        credit_id="credit_id",
+                        quantity=1000000,
+                    )
+                ],
                 custom_field_values=[
                     CheckoutFieldValue(
                         id="id",
@@ -1124,6 +1163,7 @@ class AsyncCheckoutClient:
             auto_topup_overrides=auto_topup_overrides,
             company_id=company_id,
             credit_bundles=credit_bundles,
+            custom_credit_amounts=custom_credit_amounts,
             custom_field_values=custom_field_values,
             new_plan_id=new_plan_id,
             new_price_id=new_price_id,
@@ -1202,6 +1242,7 @@ class AsyncCheckoutClient:
         auto_topup_overrides: typing.Sequence[UpdateAutoTopupOverrideRequestBody],
         company_id: str,
         credit_bundles: typing.Sequence[UpdateCreditBundleRequestBody],
+        custom_credit_amounts: typing.Sequence[UpdateCustomCreditAmountRequestBody],
         custom_field_values: typing.Sequence[CheckoutFieldValue],
         new_plan_id: str,
         new_price_id: str,
@@ -1225,6 +1266,9 @@ class AsyncCheckoutClient:
         company_id : str
 
         credit_bundles : typing.Sequence[UpdateCreditBundleRequestBody]
+
+        custom_credit_amounts : typing.Sequence[UpdateCustomCreditAmountRequestBody]
+            Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.
 
         custom_field_values : typing.Sequence[CheckoutFieldValue]
 
@@ -1267,6 +1311,7 @@ class AsyncCheckoutClient:
             UpdateAddOnRequestBody,
             UpdateAutoTopupOverrideRequestBody,
             UpdateCreditBundleRequestBody,
+            UpdateCustomCreditAmountRequestBody,
             UpdatePayInAdvanceRequestBody,
         )
 
@@ -1295,6 +1340,13 @@ class AsyncCheckoutClient:
                         quantity=1000000,
                     )
                 ],
+                custom_credit_amounts=[
+                    UpdateCustomCreditAmountRequestBody(
+                        catalog_id="catalog_id",
+                        credit_id="credit_id",
+                        quantity=1000000,
+                    )
+                ],
                 custom_field_values=[
                     CheckoutFieldValue(
                         id="id",
@@ -1320,6 +1372,7 @@ class AsyncCheckoutClient:
             auto_topup_overrides=auto_topup_overrides,
             company_id=company_id,
             credit_bundles=credit_bundles,
+            custom_credit_amounts=custom_credit_amounts,
             custom_field_values=custom_field_values,
             new_plan_id=new_plan_id,
             new_price_id=new_price_id,

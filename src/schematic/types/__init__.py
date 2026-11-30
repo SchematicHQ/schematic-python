@@ -23,6 +23,7 @@ if typing.TYPE_CHECKING:
     from .audit_log_export_metadata import AuditLogExportMetadata
     from .audit_log_list_response_data import AuditLogListResponseData
     from .audit_log_response_data import AuditLogResponseData
+    from .billing_applied_discount_response_data import BillingAppliedDiscountResponseData
     from .billing_arrears_anchor import BillingArrearsAnchor
     from .billing_arrears_cadence import BillingArrearsCadence
     from .billing_collection_method import BillingCollectionMethod
@@ -46,6 +47,7 @@ if typing.TYPE_CHECKING:
     from .billing_customer_response_data import BillingCustomerResponseData
     from .billing_customer_subscription import BillingCustomerSubscription
     from .billing_customer_with_subscriptions_response_data import BillingCustomerWithSubscriptionsResponseData
+    from .billing_discount_response_data import BillingDiscountResponseData
     from .billing_invoice_address_response_data import BillingInvoiceAddressResponseData
     from .billing_invoice_billing_details_response_data import BillingInvoiceBillingDetailsResponseData
     from .billing_invoice_detail_response_data import BillingInvoiceDetailResponseData
@@ -101,6 +103,10 @@ if typing.TYPE_CHECKING:
     from .capture_raw_event_batch import CaptureRawEventBatch
     from .catalog_bundle_currency_price_response_data import CatalogBundleCurrencyPriceResponseData
     from .catalog_capabilities_response_data import CatalogCapabilitiesResponseData
+    from .catalog_config_custom_credit_amount_price_response_data import (
+        CatalogConfigCustomCreditAmountPriceResponseData,
+    )
+    from .catalog_config_custom_credit_amount_response_data import CatalogConfigCustomCreditAmountResponseData
     from .catalog_config_ordered_bundle import CatalogConfigOrderedBundle
     from .catalog_config_ordered_bundle_response_data import CatalogConfigOrderedBundleResponseData
     from .catalog_config_ordered_entitlement import CatalogConfigOrderedEntitlement
@@ -114,6 +120,9 @@ if typing.TYPE_CHECKING:
     from .catalog_credit_bundle_response_data import CatalogCreditBundleResponseData
     from .catalog_credit_grant_response_data import CatalogCreditGrantResponseData
     from .catalog_currency_prices_response_data import CatalogCurrencyPricesResponseData
+    from .catalog_custom_credit_amount import CatalogCustomCreditAmount
+    from .catalog_custom_credit_amount_price import CatalogCustomCreditAmountPrice
+    from .catalog_custom_credit_amount_response_data import CatalogCustomCreditAmountResponseData
     from .catalog_custom_plan_cta_response_data import CatalogCustomPlanCtaResponseData
     from .catalog_derived_feature_response_data import CatalogDerivedFeatureResponseData
     from .catalog_derived_features_response_data import CatalogDerivedFeaturesResponseData
@@ -171,6 +180,7 @@ if typing.TYPE_CHECKING:
         CompanyFeatureUsageExportMetadataVisibleColumnsItem,
     )
     from .company_inference_cost_response_data import CompanyInferenceCostResponseData
+    from .company_inference_usage_response_data import CompanyInferenceUsageResponseData
     from .company_ledger_response_data import CompanyLedgerResponseData
     from .company_matching_criteria import CompanyMatchingCriteria
     from .company_membership_detail_response_data import CompanyMembershipDetailResponseData
@@ -300,6 +310,11 @@ if typing.TYPE_CHECKING:
     from .datastream_company_plan import DatastreamCompanyPlan
     from .delete_billing_plan_credit_grant_request_body import DeleteBillingPlanCreditGrantRequestBody
     from .delete_response import DeleteResponse
+    from .discount_duration import DiscountDuration
+    from .discount_kind import DiscountKind
+    from .discount_start import DiscountStart
+    from .discount_status import DiscountStatus
+    from .discount_target import DiscountTarget
     from .duplicate_plan_entitlements_response_response_data import DuplicatePlanEntitlementsResponseResponseData
     from .entitlement_currency_prices_response_data import EntitlementCurrencyPricesResponseData
     from .entitlement_price_behavior import EntitlementPriceBehavior
@@ -371,7 +386,9 @@ if typing.TYPE_CHECKING:
     from .inference_cost_rate_scope import InferenceCostRateScope
     from .inference_cost_response_data import InferenceCostResponseData
     from .inference_cost_source import InferenceCostSource
+    from .inference_credit_burn_response_data import InferenceCreditBurnResponseData
     from .inference_model_cost_response_data import InferenceModelCostResponseData
+    from .inference_usage_point_response_data import InferenceUsagePointResponseData
     from .insights_summary_response_data import InsightsSummaryResponseData
     from .install_integration_request_body import InstallIntegrationRequestBody
     from .integration_capabilities import IntegrationCapabilities
@@ -591,6 +608,7 @@ if typing.TYPE_CHECKING:
     from .update_auto_topup_override_request_body import UpdateAutoTopupOverrideRequestBody
     from .update_billing_plan_credit_grant_request_body import UpdateBillingPlanCreditGrantRequestBody
     from .update_credit_bundle_request_body import UpdateCreditBundleRequestBody
+    from .update_custom_credit_amount_request_body import UpdateCustomCreditAmountRequestBody
     from .update_entitlement_req_common import UpdateEntitlementReqCommon
     from .update_pay_in_advance_request_body import UpdatePayInAdvanceRequestBody
     from .update_plan_request_body import UpdatePlanRequestBody
@@ -598,6 +616,7 @@ if typing.TYPE_CHECKING:
     from .update_rule_request_body import UpdateRuleRequestBody
     from .upsert_billing_product_request_body import UpsertBillingProductRequestBody
     from .upsert_company_request_body import UpsertCompanyRequestBody
+    from .upsert_discount_request_body import UpsertDiscountRequestBody
     from .upsert_trait_request_body import UpsertTraitRequestBody
     from .upsert_user_request_body import UpsertUserRequestBody
     from .upsert_user_sub_request_body import UpsertUserSubRequestBody
@@ -628,8 +647,11 @@ if typing.TYPE_CHECKING:
     from .webhook_url import WebhookUrl
     from .who_am_i_response_data import WhoAmIResponseData
     from .work_os_integration_config import WorkOsIntegrationConfig
+    from .zuora_callout_signing_secret import ZuoraCalloutSigningSecret
     from .zuora_connection_health import ZuoraConnectionHealth
     from .zuora_integration_config import ZuoraIntegrationConfig
+    from .zuora_notification import ZuoraNotification
+    from .zuora_notifications import ZuoraNotifications
 _dynamic_imports: typing.Dict[str, str] = {
     "AccountInferenceCostRateResponseData": ".account_inference_cost_rate_response_data",
     "AccountMemberPermission": ".account_member_permission",
@@ -648,6 +670,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AuditLogExportMetadata": ".audit_log_export_metadata",
     "AuditLogListResponseData": ".audit_log_list_response_data",
     "AuditLogResponseData": ".audit_log_response_data",
+    "BillingAppliedDiscountResponseData": ".billing_applied_discount_response_data",
     "BillingArrearsAnchor": ".billing_arrears_anchor",
     "BillingArrearsCadence": ".billing_arrears_cadence",
     "BillingCollectionMethod": ".billing_collection_method",
@@ -671,6 +694,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BillingCustomerResponseData": ".billing_customer_response_data",
     "BillingCustomerSubscription": ".billing_customer_subscription",
     "BillingCustomerWithSubscriptionsResponseData": ".billing_customer_with_subscriptions_response_data",
+    "BillingDiscountResponseData": ".billing_discount_response_data",
     "BillingInvoiceAddressResponseData": ".billing_invoice_address_response_data",
     "BillingInvoiceBillingDetailsResponseData": ".billing_invoice_billing_details_response_data",
     "BillingInvoiceDetailResponseData": ".billing_invoice_detail_response_data",
@@ -726,6 +750,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CaptureRawEventBatch": ".capture_raw_event_batch",
     "CatalogBundleCurrencyPriceResponseData": ".catalog_bundle_currency_price_response_data",
     "CatalogCapabilitiesResponseData": ".catalog_capabilities_response_data",
+    "CatalogConfigCustomCreditAmountPriceResponseData": ".catalog_config_custom_credit_amount_price_response_data",
+    "CatalogConfigCustomCreditAmountResponseData": ".catalog_config_custom_credit_amount_response_data",
     "CatalogConfigOrderedBundle": ".catalog_config_ordered_bundle",
     "CatalogConfigOrderedBundleResponseData": ".catalog_config_ordered_bundle_response_data",
     "CatalogConfigOrderedEntitlement": ".catalog_config_ordered_entitlement",
@@ -739,6 +765,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CatalogCreditBundleResponseData": ".catalog_credit_bundle_response_data",
     "CatalogCreditGrantResponseData": ".catalog_credit_grant_response_data",
     "CatalogCurrencyPricesResponseData": ".catalog_currency_prices_response_data",
+    "CatalogCustomCreditAmount": ".catalog_custom_credit_amount",
+    "CatalogCustomCreditAmountPrice": ".catalog_custom_credit_amount_price",
+    "CatalogCustomCreditAmountResponseData": ".catalog_custom_credit_amount_response_data",
     "CatalogCustomPlanCtaResponseData": ".catalog_custom_plan_cta_response_data",
     "CatalogDerivedFeatureResponseData": ".catalog_derived_feature_response_data",
     "CatalogDerivedFeaturesResponseData": ".catalog_derived_features_response_data",
@@ -792,6 +821,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CompanyFeatureUsageExportMetadataSortOrderDirection": ".company_feature_usage_export_metadata_sort_order_direction",
     "CompanyFeatureUsageExportMetadataVisibleColumnsItem": ".company_feature_usage_export_metadata_visible_columns_item",
     "CompanyInferenceCostResponseData": ".company_inference_cost_response_data",
+    "CompanyInferenceUsageResponseData": ".company_inference_usage_response_data",
     "CompanyLedgerResponseData": ".company_ledger_response_data",
     "CompanyMatchingCriteria": ".company_matching_criteria",
     "CompanyMembershipDetailResponseData": ".company_membership_detail_response_data",
@@ -919,6 +949,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DatastreamCompanyPlan": ".datastream_company_plan",
     "DeleteBillingPlanCreditGrantRequestBody": ".delete_billing_plan_credit_grant_request_body",
     "DeleteResponse": ".delete_response",
+    "DiscountDuration": ".discount_duration",
+    "DiscountKind": ".discount_kind",
+    "DiscountStart": ".discount_start",
+    "DiscountStatus": ".discount_status",
+    "DiscountTarget": ".discount_target",
     "DuplicatePlanEntitlementsResponseResponseData": ".duplicate_plan_entitlements_response_response_data",
     "EntitlementCurrencyPricesResponseData": ".entitlement_currency_prices_response_data",
     "EntitlementPriceBehavior": ".entitlement_price_behavior",
@@ -990,7 +1025,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InferenceCostRateScope": ".inference_cost_rate_scope",
     "InferenceCostResponseData": ".inference_cost_response_data",
     "InferenceCostSource": ".inference_cost_source",
+    "InferenceCreditBurnResponseData": ".inference_credit_burn_response_data",
     "InferenceModelCostResponseData": ".inference_model_cost_response_data",
+    "InferenceUsagePointResponseData": ".inference_usage_point_response_data",
     "InsightsSummaryResponseData": ".insights_summary_response_data",
     "InstallIntegrationRequestBody": ".install_integration_request_body",
     "IntegrationCapabilities": ".integration_capabilities",
@@ -1208,6 +1245,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAutoTopupOverrideRequestBody": ".update_auto_topup_override_request_body",
     "UpdateBillingPlanCreditGrantRequestBody": ".update_billing_plan_credit_grant_request_body",
     "UpdateCreditBundleRequestBody": ".update_credit_bundle_request_body",
+    "UpdateCustomCreditAmountRequestBody": ".update_custom_credit_amount_request_body",
     "UpdateEntitlementReqCommon": ".update_entitlement_req_common",
     "UpdatePayInAdvanceRequestBody": ".update_pay_in_advance_request_body",
     "UpdatePlanRequestBody": ".update_plan_request_body",
@@ -1215,6 +1253,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateRuleRequestBody": ".update_rule_request_body",
     "UpsertBillingProductRequestBody": ".upsert_billing_product_request_body",
     "UpsertCompanyRequestBody": ".upsert_company_request_body",
+    "UpsertDiscountRequestBody": ".upsert_discount_request_body",
     "UpsertTraitRequestBody": ".upsert_trait_request_body",
     "UpsertUserRequestBody": ".upsert_user_request_body",
     "UpsertUserSubRequestBody": ".upsert_user_sub_request_body",
@@ -1245,8 +1284,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookUrl": ".webhook_url",
     "WhoAmIResponseData": ".who_am_i_response_data",
     "WorkOsIntegrationConfig": ".work_os_integration_config",
+    "ZuoraCalloutSigningSecret": ".zuora_callout_signing_secret",
     "ZuoraConnectionHealth": ".zuora_connection_health",
     "ZuoraIntegrationConfig": ".zuora_integration_config",
+    "ZuoraNotification": ".zuora_notification",
+    "ZuoraNotifications": ".zuora_notifications",
 }
 
 
@@ -1289,6 +1331,7 @@ __all__ = [
     "AuditLogExportMetadata",
     "AuditLogListResponseData",
     "AuditLogResponseData",
+    "BillingAppliedDiscountResponseData",
     "BillingArrearsAnchor",
     "BillingArrearsCadence",
     "BillingCollectionMethod",
@@ -1312,6 +1355,7 @@ __all__ = [
     "BillingCustomerResponseData",
     "BillingCustomerSubscription",
     "BillingCustomerWithSubscriptionsResponseData",
+    "BillingDiscountResponseData",
     "BillingInvoiceAddressResponseData",
     "BillingInvoiceBillingDetailsResponseData",
     "BillingInvoiceDetailResponseData",
@@ -1367,6 +1411,8 @@ __all__ = [
     "CaptureRawEventBatch",
     "CatalogBundleCurrencyPriceResponseData",
     "CatalogCapabilitiesResponseData",
+    "CatalogConfigCustomCreditAmountPriceResponseData",
+    "CatalogConfigCustomCreditAmountResponseData",
     "CatalogConfigOrderedBundle",
     "CatalogConfigOrderedBundleResponseData",
     "CatalogConfigOrderedEntitlement",
@@ -1380,6 +1426,9 @@ __all__ = [
     "CatalogCreditBundleResponseData",
     "CatalogCreditGrantResponseData",
     "CatalogCurrencyPricesResponseData",
+    "CatalogCustomCreditAmount",
+    "CatalogCustomCreditAmountPrice",
+    "CatalogCustomCreditAmountResponseData",
     "CatalogCustomPlanCtaResponseData",
     "CatalogDerivedFeatureResponseData",
     "CatalogDerivedFeaturesResponseData",
@@ -1433,6 +1482,7 @@ __all__ = [
     "CompanyFeatureUsageExportMetadataSortOrderDirection",
     "CompanyFeatureUsageExportMetadataVisibleColumnsItem",
     "CompanyInferenceCostResponseData",
+    "CompanyInferenceUsageResponseData",
     "CompanyLedgerResponseData",
     "CompanyMatchingCriteria",
     "CompanyMembershipDetailResponseData",
@@ -1560,6 +1610,11 @@ __all__ = [
     "DatastreamCompanyPlan",
     "DeleteBillingPlanCreditGrantRequestBody",
     "DeleteResponse",
+    "DiscountDuration",
+    "DiscountKind",
+    "DiscountStart",
+    "DiscountStatus",
+    "DiscountTarget",
     "DuplicatePlanEntitlementsResponseResponseData",
     "EntitlementCurrencyPricesResponseData",
     "EntitlementPriceBehavior",
@@ -1631,7 +1686,9 @@ __all__ = [
     "InferenceCostRateScope",
     "InferenceCostResponseData",
     "InferenceCostSource",
+    "InferenceCreditBurnResponseData",
     "InferenceModelCostResponseData",
+    "InferenceUsagePointResponseData",
     "InsightsSummaryResponseData",
     "InstallIntegrationRequestBody",
     "IntegrationCapabilities",
@@ -1849,6 +1906,7 @@ __all__ = [
     "UpdateAutoTopupOverrideRequestBody",
     "UpdateBillingPlanCreditGrantRequestBody",
     "UpdateCreditBundleRequestBody",
+    "UpdateCustomCreditAmountRequestBody",
     "UpdateEntitlementReqCommon",
     "UpdatePayInAdvanceRequestBody",
     "UpdatePlanRequestBody",
@@ -1856,6 +1914,7 @@ __all__ = [
     "UpdateRuleRequestBody",
     "UpsertBillingProductRequestBody",
     "UpsertCompanyRequestBody",
+    "UpsertDiscountRequestBody",
     "UpsertTraitRequestBody",
     "UpsertUserRequestBody",
     "UpsertUserSubRequestBody",
@@ -1886,6 +1945,9 @@ __all__ = [
     "WebhookUrl",
     "WhoAmIResponseData",
     "WorkOsIntegrationConfig",
+    "ZuoraCalloutSigningSecret",
     "ZuoraConnectionHealth",
     "ZuoraIntegrationConfig",
+    "ZuoraNotification",
+    "ZuoraNotifications",
 ]
