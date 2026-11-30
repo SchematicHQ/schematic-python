@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .catalog_config_custom_credit_amount_response_data import CatalogConfigCustomCreditAmountResponseData
 from .catalog_config_ordered_bundle_response_data import CatalogConfigOrderedBundleResponseData
 from .catalog_config_ordered_plan_response_data import CatalogConfigOrderedPlanResponseData
 from .plan_group_plan_detail_response_data import PlanGroupPlanDetailResponseData
@@ -11,6 +12,7 @@ from .plan_group_plan_detail_response_data import PlanGroupPlanDetailResponseDat
 
 class CatalogConfigurationResponseData(UniversalBaseModel):
     add_ons: typing.List[PlanGroupPlanDetailResponseData]
+    custom_credit_amounts: typing.List[CatalogConfigCustomCreditAmountResponseData]
     custom_plan_cta_text: typing.Optional[str] = None
     custom_plan_cta_url: typing.Optional[str] = None
     custom_plan_id: typing.Optional[str] = None

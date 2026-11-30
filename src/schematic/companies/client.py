@@ -35,6 +35,7 @@ from .types.get_billing_entity_child_subscriptions_response import GetBillingEnt
 from .types.get_billing_entity_settings_response import GetBillingEntitySettingsResponse
 from .types.get_company_billing_entity_response import GetCompanyBillingEntityResponse
 from .types.get_company_inference_cost_response import GetCompanyInferenceCostResponse
+from .types.get_company_inference_usage_response import GetCompanyInferenceUsageResponse
 from .types.get_company_response import GetCompanyResponse
 from .types.get_entity_trait_definition_response import GetEntityTraitDefinitionResponse
 from .types.get_entity_trait_definition_usage_response import GetEntityTraitDefinitionUsageResponse
@@ -447,6 +448,67 @@ class CompaniesClient:
         """
         _response = self._raw_client.get_company_inference_cost(
             company_id, end_time=end_time, start_time=start_time, request_options=request_options
+        )
+        return _response.data
+
+    def get_company_inference_usage(
+        self,
+        company_id: str,
+        *,
+        end_time: typing.Optional[dt.datetime] = None,
+        event_subtype: typing.Optional[str] = None,
+        start_time: typing.Optional[dt.datetime] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GetCompanyInferenceUsageResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        end_time : typing.Optional[dt.datetime]
+            End of the window (exclusive). Pass together with start_time; when both are omitted, the company's current billing period is used
+
+        event_subtype : typing.Optional[str]
+            The inference event label to read, as set on an inference feature's event_subtype. Omit to read every label together
+
+        start_time : typing.Optional[dt.datetime]
+            Start of the window (inclusive). Pass together with end_time; when both are omitted, the company's current billing period is used
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetCompanyInferenceUsageResponse
+            OK
+
+        Examples
+        --------
+        import datetime
+
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.companies.get_company_inference_usage(
+            company_id="company_id",
+            end_time=datetime.datetime.fromisoformat(
+                "2024-01-15 09:30:00+00:00",
+            ),
+            event_subtype="event_subtype",
+            start_time=datetime.datetime.fromisoformat(
+                "2024-01-15 09:30:00+00:00",
+            ),
+        )
+        """
+        _response = self._raw_client.get_company_inference_usage(
+            company_id,
+            end_time=end_time,
+            event_subtype=event_subtype,
+            start_time=start_time,
+            request_options=request_options,
         )
         return _response.data
 
@@ -2947,6 +3009,74 @@ class AsyncCompaniesClient:
         """
         _response = await self._raw_client.get_company_inference_cost(
             company_id, end_time=end_time, start_time=start_time, request_options=request_options
+        )
+        return _response.data
+
+    async def get_company_inference_usage(
+        self,
+        company_id: str,
+        *,
+        end_time: typing.Optional[dt.datetime] = None,
+        event_subtype: typing.Optional[str] = None,
+        start_time: typing.Optional[dt.datetime] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GetCompanyInferenceUsageResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        end_time : typing.Optional[dt.datetime]
+            End of the window (exclusive). Pass together with start_time; when both are omitted, the company's current billing period is used
+
+        event_subtype : typing.Optional[str]
+            The inference event label to read, as set on an inference feature's event_subtype. Omit to read every label together
+
+        start_time : typing.Optional[dt.datetime]
+            Start of the window (inclusive). Pass together with end_time; when both are omitted, the company's current billing period is used
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetCompanyInferenceUsageResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+        import datetime
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.companies.get_company_inference_usage(
+                company_id="company_id",
+                end_time=datetime.datetime.fromisoformat(
+                    "2024-01-15 09:30:00+00:00",
+                ),
+                event_subtype="event_subtype",
+                start_time=datetime.datetime.fromisoformat(
+                    "2024-01-15 09:30:00+00:00",
+                ),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_company_inference_usage(
+            company_id,
+            end_time=end_time,
+            event_subtype=event_subtype,
+            start_time=start_time,
+            request_options=request_options,
         )
         return _response.data
 

@@ -20,17 +20,25 @@ from ..types.collector import Collector
 from ..types.contract_billing_details_request_body import ContractBillingDetailsRequestBody
 from ..types.create_billing_price_tier_request_body import CreateBillingPriceTierRequestBody
 from ..types.currency import Currency
+from ..types.discount_duration import DiscountDuration
+from ..types.discount_kind import DiscountKind
+from ..types.discount_start import DiscountStart
+from ..types.discount_target import DiscountTarget
 from ..types.invoice_document_state import InvoiceDocumentState
 from ..types.invoice_status import InvoiceStatus
 from ..types.payment_gating import PaymentGating
 from ..types.payment_method_billing_details_request_body import PaymentMethodBillingDetailsRequestBody
 from ..types.proration_behavior import ProrationBehavior
 from .raw_client import AsyncRawBillingClient, RawBillingClient
+from .types.apply_company_discount_response import ApplyCompanyDiscountResponse
+from .types.archive_discount_response import ArchiveDiscountResponse
 from .types.charge_native_invoice_response import ChargeNativeInvoiceResponse
 from .types.convert_company_trial_response import ConvertCompanyTrialResponse
 from .types.count_billing_invoices_response import CountBillingInvoicesResponse
 from .types.count_billing_products_response import CountBillingProductsResponse
 from .types.count_customers_response import CountCustomersResponse
+from .types.count_discounts_response import CountDiscountsResponse
+from .types.create_discount_response import CreateDiscountResponse
 from .types.delete_billing_coupon_response import DeleteBillingCouponResponse
 from .types.delete_billing_customer_response import DeleteBillingCustomerResponse
 from .types.delete_billing_invoice_response import DeleteBillingInvoiceResponse
@@ -53,6 +61,7 @@ from .types.list_billing_products_response import ListBillingProductsResponse
 from .types.list_company_billing_profiles_response import ListCompanyBillingProfilesResponse
 from .types.list_coupons_response import ListCouponsResponse
 from .types.list_customers_with_subscriptions_response import ListCustomersWithSubscriptionsResponse
+from .types.list_discounts_response import ListDiscountsResponse
 from .types.list_invoices_response import ListInvoicesResponse
 from .types.list_meters_response import ListMetersResponse
 from .types.list_payment_methods_response import ListPaymentMethodsResponse
@@ -64,6 +73,7 @@ from .types.start_company_trial_response import StartCompanyTrialResponse
 from .types.update_billing_settings_response import UpdateBillingSettingsResponse
 from .types.update_company_billing_profile_response import UpdateCompanyBillingProfileResponse
 from .types.update_company_trial_response import UpdateCompanyTrialResponse
+from .types.update_discount_response import UpdateDiscountResponse
 from .types.upload_contract_document_response import UploadContractDocumentResponse
 from .types.upsert_billing_coupon_response import UpsertBillingCouponResponse
 from .types.upsert_billing_customer_response import UpsertBillingCustomerResponse
@@ -466,6 +476,299 @@ class BillingClient:
             limit=limit,
             offset=offset,
             request_options=request_options,
+        )
+        return _response.data
+
+    def list_discounts(
+        self,
+        *,
+        archived: typing.Optional[bool] = None,
+        q: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        offset: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ListDiscountsResponse:
+        """
+        Parameters
+        ----------
+        archived : typing.Optional[bool]
+            Only archived discounts, or only those still offered. Leave empty for both.
+
+        q : typing.Optional[str]
+            Search by name.
+
+        limit : typing.Optional[int]
+            Page limit (default 100)
+
+        offset : typing.Optional[int]
+            Page offset (default 0)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ListDiscountsResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.list_discounts(
+            archived=True,
+            q="q",
+            limit=1000000,
+            offset=1000000,
+        )
+        """
+        _response = self._raw_client.list_discounts(
+            archived=archived, q=q, limit=limit, offset=offset, request_options=request_options
+        )
+        return _response.data
+
+    def create_discount(
+        self,
+        *,
+        applies_to: DiscountTarget,
+        duration: DiscountDuration,
+        kind: DiscountKind,
+        name: str,
+        amount_off: typing.Optional[int] = OMIT,
+        currency: typing.Optional[Currency] = OMIT,
+        description: typing.Optional[str] = OMIT,
+        duration_periods: typing.Optional[int] = OMIT,
+        percent_off: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateDiscountResponse:
+        """
+        Parameters
+        ----------
+        applies_to : DiscountTarget
+            What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+
+        duration : DiscountDuration
+
+        kind : DiscountKind
+
+        name : str
+
+        amount_off : typing.Optional[int]
+            For a fixed discount, the amount off in minor units of currency.
+
+        currency : typing.Optional[Currency]
+            For a fixed discount, the currency of amount_off. It must match the subscriptions it is applied to.
+
+        description : typing.Optional[str]
+            A note for dashboard users. Customers never see it.
+
+        duration_periods : typing.Optional[int]
+            For a discount that repeats, how many billing periods it lasts.
+
+        percent_off : typing.Optional[float]
+            For a percentage discount, the percentage off, above 0 and up to 100.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateDiscountResponse
+            Created
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.create_discount(
+            applies_to="base",
+            duration="forever",
+            kind="fixed",
+            name="name",
+        )
+        """
+        _response = self._raw_client.create_discount(
+            applies_to=applies_to,
+            duration=duration,
+            kind=kind,
+            name=name,
+            amount_off=amount_off,
+            currency=currency,
+            description=description,
+            duration_periods=duration_periods,
+            percent_off=percent_off,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def update_discount(
+        self,
+        discount_id: str,
+        *,
+        applies_to: DiscountTarget,
+        duration: DiscountDuration,
+        kind: DiscountKind,
+        name: str,
+        amount_off: typing.Optional[int] = OMIT,
+        currency: typing.Optional[Currency] = OMIT,
+        description: typing.Optional[str] = OMIT,
+        duration_periods: typing.Optional[int] = OMIT,
+        percent_off: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UpdateDiscountResponse:
+        """
+        Parameters
+        ----------
+        discount_id : str
+            discount_id
+
+        applies_to : DiscountTarget
+            What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+
+        duration : DiscountDuration
+
+        kind : DiscountKind
+
+        name : str
+
+        amount_off : typing.Optional[int]
+            For a fixed discount, the amount off in minor units of currency.
+
+        currency : typing.Optional[Currency]
+            For a fixed discount, the currency of amount_off. It must match the subscriptions it is applied to.
+
+        description : typing.Optional[str]
+            A note for dashboard users. Customers never see it.
+
+        duration_periods : typing.Optional[int]
+            For a discount that repeats, how many billing periods it lasts.
+
+        percent_off : typing.Optional[float]
+            For a percentage discount, the percentage off, above 0 and up to 100.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpdateDiscountResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.update_discount(
+            discount_id="discount_id",
+            applies_to="base",
+            duration="forever",
+            kind="fixed",
+            name="name",
+        )
+        """
+        _response = self._raw_client.update_discount(
+            discount_id,
+            applies_to=applies_to,
+            duration=duration,
+            kind=kind,
+            name=name,
+            amount_off=amount_off,
+            currency=currency,
+            description=description,
+            duration_periods=duration_periods,
+            percent_off=percent_off,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def archive_discount(
+        self, discount_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ArchiveDiscountResponse:
+        """
+        Parameters
+        ----------
+        discount_id : str
+            discount_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ArchiveDiscountResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.archive_discount(
+            discount_id="discount_id",
+        )
+        """
+        _response = self._raw_client.archive_discount(discount_id, request_options=request_options)
+        return _response.data
+
+    def count_discounts(
+        self,
+        *,
+        archived: typing.Optional[bool] = None,
+        q: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        offset: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CountDiscountsResponse:
+        """
+        Parameters
+        ----------
+        archived : typing.Optional[bool]
+            Only archived discounts, or only those still offered. Leave empty for both.
+
+        q : typing.Optional[str]
+            Search by name.
+
+        limit : typing.Optional[int]
+            Page limit (default 100)
+
+        offset : typing.Optional[int]
+            Page offset (default 0)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CountDiscountsResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.count_discounts(
+            archived=True,
+            q="q",
+            limit=1000000,
+            offset=1000000,
+        )
+        """
+        _response = self._raw_client.count_discounts(
+            archived=archived, q=q, limit=limit, offset=offset, request_options=request_options
         )
         return _response.data
 
@@ -2170,6 +2473,86 @@ class BillingClient:
         _response = self._raw_client.get_company_native_subscription(company_id, request_options=request_options)
         return _response.data
 
+    def apply_company_discount(
+        self,
+        company_id: str,
+        *,
+        discount_id: str,
+        start: typing.Optional[DiscountStart] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ApplyCompanyDiscountResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        discount_id : str
+
+        start : typing.Optional[DiscountStart]
+            When the discount begins. Defaults to the subscription's next period.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ApplyCompanyDiscountResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.apply_company_discount(
+            company_id="company_id",
+            discount_id="discount_id",
+        )
+        """
+        _response = self._raw_client.apply_company_discount(
+            company_id, discount_id=discount_id, start=start, request_options=request_options
+        )
+        return _response.data
+
+    def end_applied_discount(
+        self, company_id: str, applied_discount_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        applied_discount_id : str
+            applied_discount_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.end_applied_discount(
+            company_id="company_id",
+            applied_discount_id="applied_discount_id",
+        )
+        """
+        _response = self._raw_client.end_applied_discount(
+            company_id, applied_discount_id, request_options=request_options
+        )
+        return _response.data
+
     def move_to_default_plan(
         self, company_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> MoveToDefaultPlanResponse:
@@ -3343,6 +3726,339 @@ class AsyncBillingClient:
             limit=limit,
             offset=offset,
             request_options=request_options,
+        )
+        return _response.data
+
+    async def list_discounts(
+        self,
+        *,
+        archived: typing.Optional[bool] = None,
+        q: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        offset: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ListDiscountsResponse:
+        """
+        Parameters
+        ----------
+        archived : typing.Optional[bool]
+            Only archived discounts, or only those still offered. Leave empty for both.
+
+        q : typing.Optional[str]
+            Search by name.
+
+        limit : typing.Optional[int]
+            Page limit (default 100)
+
+        offset : typing.Optional[int]
+            Page offset (default 0)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ListDiscountsResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.list_discounts(
+                archived=True,
+                q="q",
+                limit=1000000,
+                offset=1000000,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_discounts(
+            archived=archived, q=q, limit=limit, offset=offset, request_options=request_options
+        )
+        return _response.data
+
+    async def create_discount(
+        self,
+        *,
+        applies_to: DiscountTarget,
+        duration: DiscountDuration,
+        kind: DiscountKind,
+        name: str,
+        amount_off: typing.Optional[int] = OMIT,
+        currency: typing.Optional[Currency] = OMIT,
+        description: typing.Optional[str] = OMIT,
+        duration_periods: typing.Optional[int] = OMIT,
+        percent_off: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateDiscountResponse:
+        """
+        Parameters
+        ----------
+        applies_to : DiscountTarget
+            What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+
+        duration : DiscountDuration
+
+        kind : DiscountKind
+
+        name : str
+
+        amount_off : typing.Optional[int]
+            For a fixed discount, the amount off in minor units of currency.
+
+        currency : typing.Optional[Currency]
+            For a fixed discount, the currency of amount_off. It must match the subscriptions it is applied to.
+
+        description : typing.Optional[str]
+            A note for dashboard users. Customers never see it.
+
+        duration_periods : typing.Optional[int]
+            For a discount that repeats, how many billing periods it lasts.
+
+        percent_off : typing.Optional[float]
+            For a percentage discount, the percentage off, above 0 and up to 100.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateDiscountResponse
+            Created
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.create_discount(
+                applies_to="base",
+                duration="forever",
+                kind="fixed",
+                name="name",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_discount(
+            applies_to=applies_to,
+            duration=duration,
+            kind=kind,
+            name=name,
+            amount_off=amount_off,
+            currency=currency,
+            description=description,
+            duration_periods=duration_periods,
+            percent_off=percent_off,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def update_discount(
+        self,
+        discount_id: str,
+        *,
+        applies_to: DiscountTarget,
+        duration: DiscountDuration,
+        kind: DiscountKind,
+        name: str,
+        amount_off: typing.Optional[int] = OMIT,
+        currency: typing.Optional[Currency] = OMIT,
+        description: typing.Optional[str] = OMIT,
+        duration_periods: typing.Optional[int] = OMIT,
+        percent_off: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UpdateDiscountResponse:
+        """
+        Parameters
+        ----------
+        discount_id : str
+            discount_id
+
+        applies_to : DiscountTarget
+            What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+
+        duration : DiscountDuration
+
+        kind : DiscountKind
+
+        name : str
+
+        amount_off : typing.Optional[int]
+            For a fixed discount, the amount off in minor units of currency.
+
+        currency : typing.Optional[Currency]
+            For a fixed discount, the currency of amount_off. It must match the subscriptions it is applied to.
+
+        description : typing.Optional[str]
+            A note for dashboard users. Customers never see it.
+
+        duration_periods : typing.Optional[int]
+            For a discount that repeats, how many billing periods it lasts.
+
+        percent_off : typing.Optional[float]
+            For a percentage discount, the percentage off, above 0 and up to 100.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpdateDiscountResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.update_discount(
+                discount_id="discount_id",
+                applies_to="base",
+                duration="forever",
+                kind="fixed",
+                name="name",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_discount(
+            discount_id,
+            applies_to=applies_to,
+            duration=duration,
+            kind=kind,
+            name=name,
+            amount_off=amount_off,
+            currency=currency,
+            description=description,
+            duration_periods=duration_periods,
+            percent_off=percent_off,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def archive_discount(
+        self, discount_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ArchiveDiscountResponse:
+        """
+        Parameters
+        ----------
+        discount_id : str
+            discount_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ArchiveDiscountResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.archive_discount(
+                discount_id="discount_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.archive_discount(discount_id, request_options=request_options)
+        return _response.data
+
+    async def count_discounts(
+        self,
+        *,
+        archived: typing.Optional[bool] = None,
+        q: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        offset: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CountDiscountsResponse:
+        """
+        Parameters
+        ----------
+        archived : typing.Optional[bool]
+            Only archived discounts, or only those still offered. Leave empty for both.
+
+        q : typing.Optional[str]
+            Search by name.
+
+        limit : typing.Optional[int]
+            Page limit (default 100)
+
+        offset : typing.Optional[int]
+            Page offset (default 0)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CountDiscountsResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.count_discounts(
+                archived=True,
+                q="q",
+                limit=1000000,
+                offset=1000000,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.count_discounts(
+            archived=archived, q=q, limit=limit, offset=offset, request_options=request_options
         )
         return _response.data
 
@@ -5257,6 +5973,102 @@ class AsyncBillingClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.get_company_native_subscription(company_id, request_options=request_options)
+        return _response.data
+
+    async def apply_company_discount(
+        self,
+        company_id: str,
+        *,
+        discount_id: str,
+        start: typing.Optional[DiscountStart] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ApplyCompanyDiscountResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        discount_id : str
+
+        start : typing.Optional[DiscountStart]
+            When the discount begins. Defaults to the subscription's next period.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ApplyCompanyDiscountResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.apply_company_discount(
+                company_id="company_id",
+                discount_id="discount_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.apply_company_discount(
+            company_id, discount_id=discount_id, start=start, request_options=request_options
+        )
+        return _response.data
+
+    async def end_applied_discount(
+        self, company_id: str, applied_discount_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        applied_discount_id : str
+            applied_discount_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.end_applied_discount(
+                company_id="company_id",
+                applied_discount_id="applied_discount_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.end_applied_discount(
+            company_id, applied_discount_id, request_options=request_options
+        )
         return _response.data
 
     async def move_to_default_plan(

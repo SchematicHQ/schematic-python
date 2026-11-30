@@ -6,6 +6,7 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.catalog_config_ordered_bundle import CatalogConfigOrderedBundle
 from ..types.catalog_config_ordered_plan import CatalogConfigOrderedPlan
+from ..types.catalog_custom_credit_amount import CatalogCustomCreditAmount
 from .raw_client import AsyncRawCatalogsClient, RawCatalogsClient
 from .types.create_catalog_response import CreateCatalogResponse
 from .types.delete_catalog_response import DeleteCatalogResponse
@@ -267,6 +268,7 @@ class CatalogsClient:
         self,
         catalog_id: str,
         *,
+        custom_credit_amounts: typing.Optional[typing.Sequence[CatalogCustomCreditAmount]] = OMIT,
         custom_plan_cta_text: typing.Optional[str] = OMIT,
         custom_plan_cta_url: typing.Optional[str] = OMIT,
         custom_plan_id: typing.Optional[str] = OMIT,
@@ -284,6 +286,9 @@ class CatalogsClient:
         ----------
         catalog_id : str
             catalog_id
+
+        custom_credit_amounts : typing.Optional[typing.Sequence[CatalogCustomCreditAmount]]
+            Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off.
 
         custom_plan_cta_text : typing.Optional[str]
 
@@ -326,6 +331,7 @@ class CatalogsClient:
         """
         _response = self._raw_client.update_configuration(
             catalog_id,
+            custom_credit_amounts=custom_credit_amounts,
             custom_plan_cta_text=custom_plan_cta_text,
             custom_plan_cta_url=custom_plan_cta_url,
             custom_plan_id=custom_plan_id,
@@ -920,6 +926,7 @@ class AsyncCatalogsClient:
         self,
         catalog_id: str,
         *,
+        custom_credit_amounts: typing.Optional[typing.Sequence[CatalogCustomCreditAmount]] = OMIT,
         custom_plan_cta_text: typing.Optional[str] = OMIT,
         custom_plan_cta_url: typing.Optional[str] = OMIT,
         custom_plan_id: typing.Optional[str] = OMIT,
@@ -937,6 +944,9 @@ class AsyncCatalogsClient:
         ----------
         catalog_id : str
             catalog_id
+
+        custom_credit_amounts : typing.Optional[typing.Sequence[CatalogCustomCreditAmount]]
+            Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off.
 
         custom_plan_cta_text : typing.Optional[str]
 
@@ -987,6 +997,7 @@ class AsyncCatalogsClient:
         """
         _response = await self._raw_client.update_configuration(
             catalog_id,
+            custom_credit_amounts=custom_credit_amounts,
             custom_plan_cta_text=custom_plan_cta_text,
             custom_plan_cta_url=custom_plan_cta_url,
             custom_plan_id=custom_plan_id,

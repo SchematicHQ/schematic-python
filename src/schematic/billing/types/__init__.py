@@ -6,6 +6,8 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .apply_company_discount_response import ApplyCompanyDiscountResponse
+    from .archive_discount_response import ArchiveDiscountResponse
     from .charge_native_invoice_response import ChargeNativeInvoiceResponse
     from .convert_company_trial_response import ConvertCompanyTrialResponse
     from .count_billing_invoices_params import CountBillingInvoicesParams
@@ -14,6 +16,9 @@ if typing.TYPE_CHECKING:
     from .count_billing_products_response import CountBillingProductsResponse
     from .count_customers_params import CountCustomersParams
     from .count_customers_response import CountCustomersResponse
+    from .count_discounts_params import CountDiscountsParams
+    from .count_discounts_response import CountDiscountsResponse
+    from .create_discount_response import CreateDiscountResponse
     from .delete_billing_coupon_response import DeleteBillingCouponResponse
     from .delete_billing_customer_response import DeleteBillingCustomerResponse
     from .delete_billing_invoice_response import DeleteBillingInvoiceResponse
@@ -43,6 +48,8 @@ if typing.TYPE_CHECKING:
     from .list_coupons_response import ListCouponsResponse
     from .list_customers_with_subscriptions_params import ListCustomersWithSubscriptionsParams
     from .list_customers_with_subscriptions_response import ListCustomersWithSubscriptionsResponse
+    from .list_discounts_params import ListDiscountsParams
+    from .list_discounts_response import ListDiscountsResponse
     from .list_invoices_params import ListInvoicesParams
     from .list_invoices_response import ListInvoicesResponse
     from .list_meters_params import ListMetersParams
@@ -57,6 +64,7 @@ if typing.TYPE_CHECKING:
     from .update_billing_settings_response import UpdateBillingSettingsResponse
     from .update_company_billing_profile_response import UpdateCompanyBillingProfileResponse
     from .update_company_trial_response import UpdateCompanyTrialResponse
+    from .update_discount_response import UpdateDiscountResponse
     from .upload_contract_document_response import UploadContractDocumentResponse
     from .upsert_billing_coupon_response import UpsertBillingCouponResponse
     from .upsert_billing_customer_response import UpsertBillingCustomerResponse
@@ -68,6 +76,8 @@ if typing.TYPE_CHECKING:
     from .upsert_payment_method_response import UpsertPaymentMethodResponse
     from .void_native_invoice_response import VoidNativeInvoiceResponse
 _dynamic_imports: typing.Dict[str, str] = {
+    "ApplyCompanyDiscountResponse": ".apply_company_discount_response",
+    "ArchiveDiscountResponse": ".archive_discount_response",
     "ChargeNativeInvoiceResponse": ".charge_native_invoice_response",
     "ConvertCompanyTrialResponse": ".convert_company_trial_response",
     "CountBillingInvoicesParams": ".count_billing_invoices_params",
@@ -76,6 +86,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CountBillingProductsResponse": ".count_billing_products_response",
     "CountCustomersParams": ".count_customers_params",
     "CountCustomersResponse": ".count_customers_response",
+    "CountDiscountsParams": ".count_discounts_params",
+    "CountDiscountsResponse": ".count_discounts_response",
+    "CreateDiscountResponse": ".create_discount_response",
     "DeleteBillingCouponResponse": ".delete_billing_coupon_response",
     "DeleteBillingCustomerResponse": ".delete_billing_customer_response",
     "DeleteBillingInvoiceResponse": ".delete_billing_invoice_response",
@@ -105,6 +118,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListCouponsResponse": ".list_coupons_response",
     "ListCustomersWithSubscriptionsParams": ".list_customers_with_subscriptions_params",
     "ListCustomersWithSubscriptionsResponse": ".list_customers_with_subscriptions_response",
+    "ListDiscountsParams": ".list_discounts_params",
+    "ListDiscountsResponse": ".list_discounts_response",
     "ListInvoicesParams": ".list_invoices_params",
     "ListInvoicesResponse": ".list_invoices_response",
     "ListMetersParams": ".list_meters_params",
@@ -119,6 +134,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateBillingSettingsResponse": ".update_billing_settings_response",
     "UpdateCompanyBillingProfileResponse": ".update_company_billing_profile_response",
     "UpdateCompanyTrialResponse": ".update_company_trial_response",
+    "UpdateDiscountResponse": ".update_discount_response",
     "UploadContractDocumentResponse": ".upload_contract_document_response",
     "UpsertBillingCouponResponse": ".upsert_billing_coupon_response",
     "UpsertBillingCustomerResponse": ".upsert_billing_customer_response",
@@ -154,6 +170,8 @@ def __dir__():
 
 
 __all__ = [
+    "ApplyCompanyDiscountResponse",
+    "ArchiveDiscountResponse",
     "ChargeNativeInvoiceResponse",
     "ConvertCompanyTrialResponse",
     "CountBillingInvoicesParams",
@@ -162,6 +180,9 @@ __all__ = [
     "CountBillingProductsResponse",
     "CountCustomersParams",
     "CountCustomersResponse",
+    "CountDiscountsParams",
+    "CountDiscountsResponse",
+    "CreateDiscountResponse",
     "DeleteBillingCouponResponse",
     "DeleteBillingCustomerResponse",
     "DeleteBillingInvoiceResponse",
@@ -191,6 +212,8 @@ __all__ = [
     "ListCouponsResponse",
     "ListCustomersWithSubscriptionsParams",
     "ListCustomersWithSubscriptionsResponse",
+    "ListDiscountsParams",
+    "ListDiscountsResponse",
     "ListInvoicesParams",
     "ListInvoicesResponse",
     "ListMetersParams",
@@ -205,6 +228,7 @@ __all__ = [
     "UpdateBillingSettingsResponse",
     "UpdateCompanyBillingProfileResponse",
     "UpdateCompanyTrialResponse",
+    "UpdateDiscountResponse",
     "UploadContractDocumentResponse",
     "UpsertBillingCouponResponse",
     "UpsertBillingCustomerResponse",

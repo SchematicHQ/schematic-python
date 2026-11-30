@@ -6,6 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .catalog_capabilities_response_data import CatalogCapabilitiesResponseData
 from .catalog_credit_bundle_response_data import CatalogCreditBundleResponseData
+from .catalog_custom_credit_amount_response_data import CatalogCustomCreditAmountResponseData
 from .catalog_custom_plan_cta_response_data import CatalogCustomPlanCtaResponseData
 from .catalog_plan_response_data import CatalogPlanResponseData
 from .currency import Currency
@@ -15,6 +16,11 @@ class PublicCatalogResponseData(UniversalBaseModel):
     add_ons: typing.List[CatalogPlanResponseData]
     capabilities: CatalogCapabilitiesResponseData
     credit_bundles: typing.List[CatalogCreditBundleResponseData]
+    custom_credit_amounts: typing.List[CatalogCustomCreditAmountResponseData] = pydantic.Field()
+    """
+    Credit types a buyer may purchase in any amount between the minimum and maximum, priced per credit.
+    """
+
     custom_plan_cta: typing.Optional[CatalogCustomPlanCtaResponseData] = pydantic.Field(default=None)
     """
     Present when the catalog offers a custom plan; absent when custom plans are hidden.

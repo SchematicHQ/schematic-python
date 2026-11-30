@@ -19,6 +19,7 @@ from ..errors.unauthorized_error import UnauthorizedError
 from ..types.api_error import ApiError as types_api_error_ApiError
 from ..types.catalog_config_ordered_bundle import CatalogConfigOrderedBundle
 from ..types.catalog_config_ordered_plan import CatalogConfigOrderedPlan
+from ..types.catalog_custom_credit_amount import CatalogCustomCreditAmount
 from .types.create_catalog_response import CreateCatalogResponse
 from .types.delete_catalog_response import DeleteCatalogResponse
 from .types.get_catalog_response import GetCatalogResponse
@@ -677,6 +678,7 @@ class RawCatalogsClient:
         self,
         catalog_id: str,
         *,
+        custom_credit_amounts: typing.Optional[typing.Sequence[CatalogCustomCreditAmount]] = OMIT,
         custom_plan_cta_text: typing.Optional[str] = OMIT,
         custom_plan_cta_url: typing.Optional[str] = OMIT,
         custom_plan_id: typing.Optional[str] = OMIT,
@@ -694,6 +696,9 @@ class RawCatalogsClient:
         ----------
         catalog_id : str
             catalog_id
+
+        custom_credit_amounts : typing.Optional[typing.Sequence[CatalogCustomCreditAmount]]
+            Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off.
 
         custom_plan_cta_text : typing.Optional[str]
 
@@ -727,6 +732,11 @@ class RawCatalogsClient:
             f"catalogs/{encode_path_param(catalog_id)}/configuration",
             method="PUT",
             json={
+                "custom_credit_amounts": convert_and_respect_annotation_metadata(
+                    object_=custom_credit_amounts,
+                    annotation=typing.Sequence[CatalogCustomCreditAmount],
+                    direction="write",
+                ),
                 "custom_plan_cta_text": custom_plan_cta_text,
                 "custom_plan_cta_url": custom_plan_cta_url,
                 "custom_plan_id": custom_plan_id,
@@ -2291,6 +2301,7 @@ class AsyncRawCatalogsClient:
         self,
         catalog_id: str,
         *,
+        custom_credit_amounts: typing.Optional[typing.Sequence[CatalogCustomCreditAmount]] = OMIT,
         custom_plan_cta_text: typing.Optional[str] = OMIT,
         custom_plan_cta_url: typing.Optional[str] = OMIT,
         custom_plan_id: typing.Optional[str] = OMIT,
@@ -2308,6 +2319,9 @@ class AsyncRawCatalogsClient:
         ----------
         catalog_id : str
             catalog_id
+
+        custom_credit_amounts : typing.Optional[typing.Sequence[CatalogCustomCreditAmount]]
+            Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off.
 
         custom_plan_cta_text : typing.Optional[str]
 
@@ -2341,6 +2355,11 @@ class AsyncRawCatalogsClient:
             f"catalogs/{encode_path_param(catalog_id)}/configuration",
             method="PUT",
             json={
+                "custom_credit_amounts": convert_and_respect_annotation_metadata(
+                    object_=custom_credit_amounts,
+                    annotation=typing.Sequence[CatalogCustomCreditAmount],
+                    direction="write",
+                ),
                 "custom_plan_cta_text": custom_plan_cta_text,
                 "custom_plan_cta_url": custom_plan_cta_url,
                 "custom_plan_id": custom_plan_id,

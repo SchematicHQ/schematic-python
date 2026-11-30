@@ -16,6 +16,11 @@ class BillingInvoiceWebhook(UniversalBaseModel):
     company_id: str
     contract_id: typing.Optional[str] = None
     currency: Currency
+    discount: int = pydantic.Field()
+    """
+    What discounts took off the subtotal, before tax.
+    """
+
     due_date: typing.Optional[dt.datetime] = None
     id: str
     number: typing.Optional[str] = None

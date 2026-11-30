@@ -5,6 +5,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .billing_applied_discount_response_data import BillingAppliedDiscountResponseData
 from .billing_invoice_terms_response_data import BillingInvoiceTermsResponseData
 from .billing_native_subscription_change_response_data import BillingNativeSubscriptionChangeResponseData
 from .billing_native_subscription_line_response_data import BillingNativeSubscriptionLineResponseData
@@ -23,6 +24,11 @@ class BillingNativeSubscriptionResponseData(UniversalBaseModel):
     cancel_at: typing.Optional[dt.datetime] = None
     company_id: str
     currency: Currency
+    discounts: typing.List[BillingAppliedDiscountResponseData] = pydantic.Field()
+    """
+    Every discount the subscription has carried, oldest first, with where each is in its duration.
+    """
+
     id: str
     lines: typing.List[BillingNativeSubscriptionLineResponseData] = pydantic.Field()
     """

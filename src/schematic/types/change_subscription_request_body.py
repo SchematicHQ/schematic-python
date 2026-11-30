@@ -9,6 +9,7 @@ from .currency import Currency
 from .update_add_on_request_body import UpdateAddOnRequestBody
 from .update_auto_topup_override_request_body import UpdateAutoTopupOverrideRequestBody
 from .update_credit_bundle_request_body import UpdateCreditBundleRequestBody
+from .update_custom_credit_amount_request_body import UpdateCustomCreditAmountRequestBody
 from .update_pay_in_advance_request_body import UpdatePayInAdvanceRequestBody
 
 
@@ -21,6 +22,11 @@ class ChangeSubscriptionRequestBody(UniversalBaseModel):
     currency: typing.Optional[Currency] = pydantic.Field(default=None)
     """
     ISO 4217 currency this cart is being built in. Prices are still selected by id; this records the intent, and a cart that prices in another currency is reported as a problem.
+    """
+
+    custom_credit_amounts: typing.List[UpdateCustomCreditAmountRequestBody] = pydantic.Field()
+    """
+    Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.
     """
 
     custom_field_values: typing.List[CheckoutFieldValue]
