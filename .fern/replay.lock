@@ -156,7 +156,13 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 5.41.28
-current_generation: 168fd13768e84980cda5d30af8da1d01144afdb1
+  - commit_sha: 1a1d90c1b7d401b725e66ed2cdcb9cda8f868018
+    tree_hash: 2734e9fb8d950e8c52629411f580e91b0d2cc969
+    timestamp: 2026-11-30T10:03:28.524Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 5.41.28
+current_generation: 1a1d90c1b7d401b725e66ed2cdcb9cda8f868018
 patches: []
 dismissals:
   - patch_id: patch-f12c60b5
