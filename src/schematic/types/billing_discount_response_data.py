@@ -5,6 +5,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .billing_discount_amount_response_data import BillingDiscountAmountResponseData
 from .currency import Currency
 from .discount_duration import DiscountDuration
 from .discount_kind import DiscountKind
@@ -17,9 +18,14 @@ class BillingDiscountResponseData(UniversalBaseModel):
     For a fixed discount, the amount off in minor units of currency.
     """
 
+    applied_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    How many subscriptions the discount was applied to, ended ones included. Set when listing or reading discounts.
+    """
+
     applies_to: DiscountTarget = pydantic.Field()
     """
-    What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+    What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.
     """
 
     archived_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
@@ -34,6 +40,11 @@ class BillingDiscountResponseData(UniversalBaseModel):
     A note for dashboard users.
     """
 
+    discounted_to_date: typing.List[BillingDiscountAmountResponseData] = pydantic.Field()
+    """
+    What the discount has taken off invoices, one total per currency, in minor units. Filled when listing or reading discounts.
+    """
+
     duration: DiscountDuration
     duration_periods: typing.Optional[int] = pydantic.Field(default=None)
     """
@@ -42,6 +53,11 @@ class BillingDiscountResponseData(UniversalBaseModel):
 
     id: str
     kind: DiscountKind
+    line_key: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    For a discount on one line, the line: feature:<feature_id>, addon:<add_on_id>, credit:<credit_id>:grant_billed or credit:<credit_id>:arrears.
+    """
+
     name: str
     percent_off: typing.Optional[float] = pydantic.Field(default=None)
     """

@@ -2,4 +2,4 @@
 
 import typing
 
-DiscountTarget = typing.Union[typing.Literal["base", "subscription"], typing.Any]
+DiscountTarget = typing.Union[typing.Literal["base", "line", "subscription"], typing.Any]

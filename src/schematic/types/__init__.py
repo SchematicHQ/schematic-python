@@ -47,7 +47,11 @@ if typing.TYPE_CHECKING:
     from .billing_customer_response_data import BillingCustomerResponseData
     from .billing_customer_subscription import BillingCustomerSubscription
     from .billing_customer_with_subscriptions_response_data import BillingCustomerWithSubscriptionsResponseData
+    from .billing_discount_amount_response_data import BillingDiscountAmountResponseData
+    from .billing_discount_application_response_data import BillingDiscountApplicationResponseData
+    from .billing_discount_invoice_response_data import BillingDiscountInvoiceResponseData
     from .billing_discount_response_data import BillingDiscountResponseData
+    from .billing_discount_usage_response_data import BillingDiscountUsageResponseData
     from .billing_invoice_address_response_data import BillingInvoiceAddressResponseData
     from .billing_invoice_billing_details_response_data import BillingInvoiceBillingDetailsResponseData
     from .billing_invoice_detail_response_data import BillingInvoiceDetailResponseData
@@ -60,6 +64,7 @@ if typing.TYPE_CHECKING:
     from .billing_linked_resource_response_data import BillingLinkedResourceResponseData
     from .billing_meter_response_data import BillingMeterResponseData
     from .billing_moved_to_default_plan_response_data import BillingMovedToDefaultPlanResponseData
+    from .billing_native_included_credit_response_data import BillingNativeIncludedCreditResponseData
     from .billing_native_subscription_change_response_data import BillingNativeSubscriptionChangeResponseData
     from .billing_native_subscription_line_response_data import BillingNativeSubscriptionLineResponseData
     from .billing_native_subscription_response_data import BillingNativeSubscriptionResponseData
@@ -157,6 +162,7 @@ if typing.TYPE_CHECKING:
     from .checkout_subscription import CheckoutSubscription
     from .claimed_stripe_sandbox_keys_response_data import ClaimedStripeSandboxKeysResponseData
     from .clerk_integration_config import ClerkIntegrationConfig
+    from .client_app_name import ClientAppName
     from .collector import Collector
     from .company_billing_address_view import CompanyBillingAddressView
     from .company_billing_checkout_settings import CompanyBillingCheckoutSettings
@@ -170,6 +176,7 @@ if typing.TYPE_CHECKING:
     from .company_billing_profile_response_data import CompanyBillingProfileResponseData
     from .company_credit_balance import CompanyCreditBalance
     from .company_credit_balance_response_data import CompanyCreditBalanceResponseData
+    from .company_credit_overdraft_response_data import CompanyCreditOverdraftResponseData
     from .company_detail_response_data import CompanyDetailResponseData
     from .company_event_period_metrics_response_data import CompanyEventPeriodMetricsResponseData
     from .company_feature_usage_export_metadata import CompanyFeatureUsageExportMetadata
@@ -187,6 +194,7 @@ if typing.TYPE_CHECKING:
     from .company_membership_response_data import CompanyMembershipResponseData
     from .company_override_note_response_data import CompanyOverrideNoteResponseData
     from .company_override_response_data import CompanyOverrideResponseData
+    from .company_parent_response_data import CompanyParentResponseData
     from .company_plan_credit_grant_view import CompanyPlanCreditGrantView
     from .company_plan_detail_response_data import CompanyPlanDetailResponseData
     from .company_plan_invalid_reason import CompanyPlanInvalidReason
@@ -221,6 +229,7 @@ if typing.TYPE_CHECKING:
     from .contract_billing_details_request_body import ContractBillingDetailsRequestBody
     from .contract_postpaid_credit_response_data import ContractPostpaidCreditResponseData
     from .contract_postpaid_response_data import ContractPostpaidResponseData
+    from .contract_stripe_unpaid_response_data import ContractStripeUnpaidResponseData
     from .count_response import CountResponse
     from .coupon_request_body import CouponRequestBody
     from .create_billing_plan_credit_grant_request_body import CreateBillingPlanCreditGrantRequestBody
@@ -263,6 +272,7 @@ if typing.TYPE_CHECKING:
     from .credit_ledger_export_metadata_event_type import CreditLedgerExportMetadataEventType
     from .credit_ledger_source_type import CreditLedgerSourceType
     from .credit_model_rate import CreditModelRate
+    from .credit_overdraft_limit_source import CreditOverdraftLimitSource
     from .credit_reservation_response_data import CreditReservationResponseData
     from .credit_spend_policy import CreditSpendPolicy
     from .credit_spend_policy_response_data import CreditSpendPolicyResponseData
@@ -432,6 +442,8 @@ if typing.TYPE_CHECKING:
     from .migration_error_code import MigrationErrorCode
     from .migration_proration_behavior import MigrationProrationBehavior
     from .mrr_response_data import MrrResponseData
+    from .native_publish_preview_discount_response_data import NativePublishPreviewDiscountResponseData
+    from .native_publish_preview_response_data import NativePublishPreviewResponseData
     from .onboarding_milestone import OnboardingMilestone
     from .onboarding_milestone_view import OnboardingMilestoneView
     from .onboarding_path import OnboardingPath
@@ -445,6 +457,7 @@ if typing.TYPE_CHECKING:
     from .ordered_plans_in_group import OrderedPlansInGroup
     from .otlp_environment_settings_response_data import OtlpEnvironmentSettingsResponseData
     from .payment_gating import PaymentGating
+    from .payment_gating_source import PaymentGatingSource
     from .payment_method_billing_details_request_body import PaymentMethodBillingDetailsRequestBody
     from .payment_method_request_body import PaymentMethodRequestBody
     from .payment_method_response_data import PaymentMethodResponseData
@@ -574,6 +587,7 @@ if typing.TYPE_CHECKING:
     from .scheduled_downgrade_config_behavior import ScheduledDowngradeConfigBehavior
     from .scheduled_downgrade_response_data import ScheduledDowngradeResponseData
     from .segment_status_resp import SegmentStatusResp
+    from .set_discount import SetDiscount
     from .skipped_entitlement_error_response_data import SkippedEntitlementErrorResponseData
     from .skipped_entitlement_response_data import SkippedEntitlementResponseData
     from .slack_connect_invite_status import SlackConnectInviteStatus
@@ -586,6 +600,7 @@ if typing.TYPE_CHECKING:
     from .stripe_sandbox_install_response_data import StripeSandboxInstallResponseData
     from .stripe_sandbox_keys_response_data import StripeSandboxKeysResponseData
     from .subscription_change_action import SubscriptionChangeAction
+    from .subscription_conflict_response_data import SubscriptionConflictResponseData
     from .subscription_status import SubscriptionStatus
     from .subscription_trait_update import SubscriptionTraitUpdate
     from .subscription_type import SubscriptionType
@@ -645,10 +660,12 @@ if typing.TYPE_CHECKING:
     from .webhook_response_data import WebhookResponseData
     from .webhook_status import WebhookStatus
     from .webhook_url import WebhookUrl
+    from .who_am_i_client_response_data import WhoAmIClientResponseData
     from .who_am_i_response_data import WhoAmIResponseData
     from .work_os_integration_config import WorkOsIntegrationConfig
     from .zuora_callout_signing_secret import ZuoraCalloutSigningSecret
     from .zuora_connection_health import ZuoraConnectionHealth
+    from .zuora_credit_bundle_mapping import ZuoraCreditBundleMapping
     from .zuora_integration_config import ZuoraIntegrationConfig
     from .zuora_notification import ZuoraNotification
     from .zuora_notifications import ZuoraNotifications
@@ -694,7 +711,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BillingCustomerResponseData": ".billing_customer_response_data",
     "BillingCustomerSubscription": ".billing_customer_subscription",
     "BillingCustomerWithSubscriptionsResponseData": ".billing_customer_with_subscriptions_response_data",
+    "BillingDiscountAmountResponseData": ".billing_discount_amount_response_data",
+    "BillingDiscountApplicationResponseData": ".billing_discount_application_response_data",
+    "BillingDiscountInvoiceResponseData": ".billing_discount_invoice_response_data",
     "BillingDiscountResponseData": ".billing_discount_response_data",
+    "BillingDiscountUsageResponseData": ".billing_discount_usage_response_data",
     "BillingInvoiceAddressResponseData": ".billing_invoice_address_response_data",
     "BillingInvoiceBillingDetailsResponseData": ".billing_invoice_billing_details_response_data",
     "BillingInvoiceDetailResponseData": ".billing_invoice_detail_response_data",
@@ -707,6 +728,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BillingLinkedResourceResponseData": ".billing_linked_resource_response_data",
     "BillingMeterResponseData": ".billing_meter_response_data",
     "BillingMovedToDefaultPlanResponseData": ".billing_moved_to_default_plan_response_data",
+    "BillingNativeIncludedCreditResponseData": ".billing_native_included_credit_response_data",
     "BillingNativeSubscriptionChangeResponseData": ".billing_native_subscription_change_response_data",
     "BillingNativeSubscriptionLineResponseData": ".billing_native_subscription_line_response_data",
     "BillingNativeSubscriptionResponseData": ".billing_native_subscription_response_data",
@@ -802,6 +824,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CheckoutSubscription": ".checkout_subscription",
     "ClaimedStripeSandboxKeysResponseData": ".claimed_stripe_sandbox_keys_response_data",
     "ClerkIntegrationConfig": ".clerk_integration_config",
+    "ClientAppName": ".client_app_name",
     "Collector": ".collector",
     "CompanyBillingAddressView": ".company_billing_address_view",
     "CompanyBillingCheckoutSettings": ".company_billing_checkout_settings",
@@ -815,6 +838,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CompanyBillingProfileResponseData": ".company_billing_profile_response_data",
     "CompanyCreditBalance": ".company_credit_balance",
     "CompanyCreditBalanceResponseData": ".company_credit_balance_response_data",
+    "CompanyCreditOverdraftResponseData": ".company_credit_overdraft_response_data",
     "CompanyDetailResponseData": ".company_detail_response_data",
     "CompanyEventPeriodMetricsResponseData": ".company_event_period_metrics_response_data",
     "CompanyFeatureUsageExportMetadata": ".company_feature_usage_export_metadata",
@@ -828,6 +852,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CompanyMembershipResponseData": ".company_membership_response_data",
     "CompanyOverrideNoteResponseData": ".company_override_note_response_data",
     "CompanyOverrideResponseData": ".company_override_response_data",
+    "CompanyParentResponseData": ".company_parent_response_data",
     "CompanyPlanCreditGrantView": ".company_plan_credit_grant_view",
     "CompanyPlanDetailResponseData": ".company_plan_detail_response_data",
     "CompanyPlanInvalidReason": ".company_plan_invalid_reason",
@@ -862,6 +887,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ContractBillingDetailsRequestBody": ".contract_billing_details_request_body",
     "ContractPostpaidCreditResponseData": ".contract_postpaid_credit_response_data",
     "ContractPostpaidResponseData": ".contract_postpaid_response_data",
+    "ContractStripeUnpaidResponseData": ".contract_stripe_unpaid_response_data",
     "CountResponse": ".count_response",
     "CouponRequestBody": ".coupon_request_body",
     "CreateBillingPlanCreditGrantRequestBody": ".create_billing_plan_credit_grant_request_body",
@@ -904,6 +930,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreditLedgerExportMetadataEventType": ".credit_ledger_export_metadata_event_type",
     "CreditLedgerSourceType": ".credit_ledger_source_type",
     "CreditModelRate": ".credit_model_rate",
+    "CreditOverdraftLimitSource": ".credit_overdraft_limit_source",
     "CreditReservationResponseData": ".credit_reservation_response_data",
     "CreditSpendPolicy": ".credit_spend_policy",
     "CreditSpendPolicyResponseData": ".credit_spend_policy_response_data",
@@ -1069,6 +1096,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MigrationErrorCode": ".migration_error_code",
     "MigrationProrationBehavior": ".migration_proration_behavior",
     "MrrResponseData": ".mrr_response_data",
+    "NativePublishPreviewDiscountResponseData": ".native_publish_preview_discount_response_data",
+    "NativePublishPreviewResponseData": ".native_publish_preview_response_data",
     "OnboardingMilestone": ".onboarding_milestone",
     "OnboardingMilestoneView": ".onboarding_milestone_view",
     "OnboardingPath": ".onboarding_path",
@@ -1082,6 +1111,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OrderedPlansInGroup": ".ordered_plans_in_group",
     "OtlpEnvironmentSettingsResponseData": ".otlp_environment_settings_response_data",
     "PaymentGating": ".payment_gating",
+    "PaymentGatingSource": ".payment_gating_source",
     "PaymentMethodBillingDetailsRequestBody": ".payment_method_billing_details_request_body",
     "PaymentMethodRequestBody": ".payment_method_request_body",
     "PaymentMethodResponseData": ".payment_method_response_data",
@@ -1211,6 +1241,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ScheduledDowngradeConfigBehavior": ".scheduled_downgrade_config_behavior",
     "ScheduledDowngradeResponseData": ".scheduled_downgrade_response_data",
     "SegmentStatusResp": ".segment_status_resp",
+    "SetDiscount": ".set_discount",
     "SkippedEntitlementErrorResponseData": ".skipped_entitlement_error_response_data",
     "SkippedEntitlementResponseData": ".skipped_entitlement_response_data",
     "SlackConnectInviteStatus": ".slack_connect_invite_status",
@@ -1223,6 +1254,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "StripeSandboxInstallResponseData": ".stripe_sandbox_install_response_data",
     "StripeSandboxKeysResponseData": ".stripe_sandbox_keys_response_data",
     "SubscriptionChangeAction": ".subscription_change_action",
+    "SubscriptionConflictResponseData": ".subscription_conflict_response_data",
     "SubscriptionStatus": ".subscription_status",
     "SubscriptionTraitUpdate": ".subscription_trait_update",
     "SubscriptionType": ".subscription_type",
@@ -1282,10 +1314,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookResponseData": ".webhook_response_data",
     "WebhookStatus": ".webhook_status",
     "WebhookUrl": ".webhook_url",
+    "WhoAmIClientResponseData": ".who_am_i_client_response_data",
     "WhoAmIResponseData": ".who_am_i_response_data",
     "WorkOsIntegrationConfig": ".work_os_integration_config",
     "ZuoraCalloutSigningSecret": ".zuora_callout_signing_secret",
     "ZuoraConnectionHealth": ".zuora_connection_health",
+    "ZuoraCreditBundleMapping": ".zuora_credit_bundle_mapping",
     "ZuoraIntegrationConfig": ".zuora_integration_config",
     "ZuoraNotification": ".zuora_notification",
     "ZuoraNotifications": ".zuora_notifications",
@@ -1355,7 +1389,11 @@ __all__ = [
     "BillingCustomerResponseData",
     "BillingCustomerSubscription",
     "BillingCustomerWithSubscriptionsResponseData",
+    "BillingDiscountAmountResponseData",
+    "BillingDiscountApplicationResponseData",
+    "BillingDiscountInvoiceResponseData",
     "BillingDiscountResponseData",
+    "BillingDiscountUsageResponseData",
     "BillingInvoiceAddressResponseData",
     "BillingInvoiceBillingDetailsResponseData",
     "BillingInvoiceDetailResponseData",
@@ -1368,6 +1406,7 @@ __all__ = [
     "BillingLinkedResourceResponseData",
     "BillingMeterResponseData",
     "BillingMovedToDefaultPlanResponseData",
+    "BillingNativeIncludedCreditResponseData",
     "BillingNativeSubscriptionChangeResponseData",
     "BillingNativeSubscriptionLineResponseData",
     "BillingNativeSubscriptionResponseData",
@@ -1463,6 +1502,7 @@ __all__ = [
     "CheckoutSubscription",
     "ClaimedStripeSandboxKeysResponseData",
     "ClerkIntegrationConfig",
+    "ClientAppName",
     "Collector",
     "CompanyBillingAddressView",
     "CompanyBillingCheckoutSettings",
@@ -1476,6 +1516,7 @@ __all__ = [
     "CompanyBillingProfileResponseData",
     "CompanyCreditBalance",
     "CompanyCreditBalanceResponseData",
+    "CompanyCreditOverdraftResponseData",
     "CompanyDetailResponseData",
     "CompanyEventPeriodMetricsResponseData",
     "CompanyFeatureUsageExportMetadata",
@@ -1489,6 +1530,7 @@ __all__ = [
     "CompanyMembershipResponseData",
     "CompanyOverrideNoteResponseData",
     "CompanyOverrideResponseData",
+    "CompanyParentResponseData",
     "CompanyPlanCreditGrantView",
     "CompanyPlanDetailResponseData",
     "CompanyPlanInvalidReason",
@@ -1523,6 +1565,7 @@ __all__ = [
     "ContractBillingDetailsRequestBody",
     "ContractPostpaidCreditResponseData",
     "ContractPostpaidResponseData",
+    "ContractStripeUnpaidResponseData",
     "CountResponse",
     "CouponRequestBody",
     "CreateBillingPlanCreditGrantRequestBody",
@@ -1565,6 +1608,7 @@ __all__ = [
     "CreditLedgerExportMetadataEventType",
     "CreditLedgerSourceType",
     "CreditModelRate",
+    "CreditOverdraftLimitSource",
     "CreditReservationResponseData",
     "CreditSpendPolicy",
     "CreditSpendPolicyResponseData",
@@ -1730,6 +1774,8 @@ __all__ = [
     "MigrationErrorCode",
     "MigrationProrationBehavior",
     "MrrResponseData",
+    "NativePublishPreviewDiscountResponseData",
+    "NativePublishPreviewResponseData",
     "OnboardingMilestone",
     "OnboardingMilestoneView",
     "OnboardingPath",
@@ -1743,6 +1789,7 @@ __all__ = [
     "OrderedPlansInGroup",
     "OtlpEnvironmentSettingsResponseData",
     "PaymentGating",
+    "PaymentGatingSource",
     "PaymentMethodBillingDetailsRequestBody",
     "PaymentMethodRequestBody",
     "PaymentMethodResponseData",
@@ -1872,6 +1919,7 @@ __all__ = [
     "ScheduledDowngradeConfigBehavior",
     "ScheduledDowngradeResponseData",
     "SegmentStatusResp",
+    "SetDiscount",
     "SkippedEntitlementErrorResponseData",
     "SkippedEntitlementResponseData",
     "SlackConnectInviteStatus",
@@ -1884,6 +1932,7 @@ __all__ = [
     "StripeSandboxInstallResponseData",
     "StripeSandboxKeysResponseData",
     "SubscriptionChangeAction",
+    "SubscriptionConflictResponseData",
     "SubscriptionStatus",
     "SubscriptionTraitUpdate",
     "SubscriptionType",
@@ -1943,10 +1992,12 @@ __all__ = [
     "WebhookResponseData",
     "WebhookStatus",
     "WebhookUrl",
+    "WhoAmIClientResponseData",
     "WhoAmIResponseData",
     "WorkOsIntegrationConfig",
     "ZuoraCalloutSigningSecret",
     "ZuoraConnectionHealth",
+    "ZuoraCreditBundleMapping",
     "ZuoraIntegrationConfig",
     "ZuoraNotification",
     "ZuoraNotifications",

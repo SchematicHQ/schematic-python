@@ -11,6 +11,7 @@ from ..types.currency import Currency
 from ..types.customer_billing_address import CustomerBillingAddress
 from ..types.plan_price_cadence import PlanPriceCadence
 from ..types.plan_selection import PlanSelection
+from ..types.set_discount import SetDiscount
 from ..types.tax_id_input import TaxIdInput
 from ..types.update_add_on_request_body import UpdateAddOnRequestBody
 from ..types.update_auto_topup_override_request_body import UpdateAutoTopupOverrideRequestBody
@@ -503,6 +504,7 @@ class CheckoutClient:
         coupon_external_id: typing.Optional[str] = OMIT,
         currency: typing.Optional[Currency] = OMIT,
         days_until_due: typing.Optional[int] = OMIT,
+        discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         paid_outside_stripe: typing.Optional[bool] = OMIT,
         payment_method_external_id: typing.Optional[str] = OMIT,
         promo_code: typing.Optional[str] = OMIT,
@@ -562,6 +564,9 @@ class CheckoutClient:
 
         days_until_due : typing.Optional[int]
             Payment terms in days for an invoiced subscription. Defaults to 30.
+
+        discounts : typing.Optional[typing.Sequence[SetDiscount]]
+            For a company Schematic bills, the whole set of discounts the subscription carries from the next period: discounts left out end then and new ones start then. Leave empty to keep its discounts as they are.
 
         paid_outside_stripe : typing.Optional[bool]
             If true, the first invoice is recorded in Stripe as paid outside Stripe and the company gets the plan straight away. Requires collection_method to be send_invoice, and the invoice is not emailed. Defaults to false.
@@ -649,6 +654,7 @@ class CheckoutClient:
             coupon_external_id=coupon_external_id,
             currency=currency,
             days_until_due=days_until_due,
+            discounts=discounts,
             paid_outside_stripe=paid_outside_stripe,
             payment_method_external_id=payment_method_external_id,
             promo_code=promo_code,
@@ -682,6 +688,7 @@ class CheckoutClient:
         coupon_external_id: typing.Optional[str] = OMIT,
         currency: typing.Optional[Currency] = OMIT,
         days_until_due: typing.Optional[int] = OMIT,
+        discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         paid_outside_stripe: typing.Optional[bool] = OMIT,
         payment_method_external_id: typing.Optional[str] = OMIT,
         promo_code: typing.Optional[str] = OMIT,
@@ -741,6 +748,9 @@ class CheckoutClient:
 
         days_until_due : typing.Optional[int]
             Payment terms in days for an invoiced subscription. Defaults to 30.
+
+        discounts : typing.Optional[typing.Sequence[SetDiscount]]
+            For a company Schematic bills, the whole set of discounts the subscription carries from the next period: discounts left out end then and new ones start then. Leave empty to keep its discounts as they are.
 
         paid_outside_stripe : typing.Optional[bool]
             If true, the first invoice is recorded in Stripe as paid outside Stripe and the company gets the plan straight away. Requires collection_method to be send_invoice, and the invoice is not emailed. Defaults to false.
@@ -828,6 +838,7 @@ class CheckoutClient:
             coupon_external_id=coupon_external_id,
             currency=currency,
             days_until_due=days_until_due,
+            discounts=discounts,
             paid_outside_stripe=paid_outside_stripe,
             payment_method_external_id=payment_method_external_id,
             promo_code=promo_code,
@@ -1520,6 +1531,7 @@ class AsyncCheckoutClient:
         coupon_external_id: typing.Optional[str] = OMIT,
         currency: typing.Optional[Currency] = OMIT,
         days_until_due: typing.Optional[int] = OMIT,
+        discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         paid_outside_stripe: typing.Optional[bool] = OMIT,
         payment_method_external_id: typing.Optional[str] = OMIT,
         promo_code: typing.Optional[str] = OMIT,
@@ -1579,6 +1591,9 @@ class AsyncCheckoutClient:
 
         days_until_due : typing.Optional[int]
             Payment terms in days for an invoiced subscription. Defaults to 30.
+
+        discounts : typing.Optional[typing.Sequence[SetDiscount]]
+            For a company Schematic bills, the whole set of discounts the subscription carries from the next period: discounts left out end then and new ones start then. Leave empty to keep its discounts as they are.
 
         paid_outside_stripe : typing.Optional[bool]
             If true, the first invoice is recorded in Stripe as paid outside Stripe and the company gets the plan straight away. Requires collection_method to be send_invoice, and the invoice is not emailed. Defaults to false.
@@ -1674,6 +1689,7 @@ class AsyncCheckoutClient:
             coupon_external_id=coupon_external_id,
             currency=currency,
             days_until_due=days_until_due,
+            discounts=discounts,
             paid_outside_stripe=paid_outside_stripe,
             payment_method_external_id=payment_method_external_id,
             promo_code=promo_code,
@@ -1707,6 +1723,7 @@ class AsyncCheckoutClient:
         coupon_external_id: typing.Optional[str] = OMIT,
         currency: typing.Optional[Currency] = OMIT,
         days_until_due: typing.Optional[int] = OMIT,
+        discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         paid_outside_stripe: typing.Optional[bool] = OMIT,
         payment_method_external_id: typing.Optional[str] = OMIT,
         promo_code: typing.Optional[str] = OMIT,
@@ -1766,6 +1783,9 @@ class AsyncCheckoutClient:
 
         days_until_due : typing.Optional[int]
             Payment terms in days for an invoiced subscription. Defaults to 30.
+
+        discounts : typing.Optional[typing.Sequence[SetDiscount]]
+            For a company Schematic bills, the whole set of discounts the subscription carries from the next period: discounts left out end then and new ones start then. Leave empty to keep its discounts as they are.
 
         paid_outside_stripe : typing.Optional[bool]
             If true, the first invoice is recorded in Stripe as paid outside Stripe and the company gets the plan straight away. Requires collection_method to be send_invoice, and the invoice is not emailed. Defaults to false.
@@ -1861,6 +1881,7 @@ class AsyncCheckoutClient:
             coupon_external_id=coupon_external_id,
             currency=currency,
             days_until_due=days_until_due,
+            discounts=discounts,
             paid_outside_stripe=paid_outside_stripe,
             payment_method_external_id=payment_method_external_id,
             promo_code=promo_code,

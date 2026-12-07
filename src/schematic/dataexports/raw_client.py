@@ -160,6 +160,7 @@ class RawDataexportsClient:
         export_type: DataExportType,
         output_file_type: DataExportOutputFileType,
         metadata: typing.Optional[DataExportMetadata] = OMIT,
+        notification_email_recipient_email_addresses: typing.Optional[typing.Sequence[str]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateDataExportResponse]:
         """
@@ -170,6 +171,9 @@ class RawDataexportsClient:
         output_file_type : DataExportOutputFileType
 
         metadata : typing.Optional[DataExportMetadata]
+
+        notification_email_recipient_email_addresses : typing.Optional[typing.Sequence[str]]
+            Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -187,6 +191,7 @@ class RawDataexportsClient:
                 "metadata": convert_and_respect_annotation_metadata(
                     object_=metadata, annotation=DataExportMetadata, direction="write"
                 ),
+                "notification_email_recipient_email_addresses": notification_email_recipient_email_addresses,
                 "output_file_type": output_file_type,
             },
             headers={
@@ -586,6 +591,7 @@ class AsyncRawDataexportsClient:
         export_type: DataExportType,
         output_file_type: DataExportOutputFileType,
         metadata: typing.Optional[DataExportMetadata] = OMIT,
+        notification_email_recipient_email_addresses: typing.Optional[typing.Sequence[str]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreateDataExportResponse]:
         """
@@ -596,6 +602,9 @@ class AsyncRawDataexportsClient:
         output_file_type : DataExportOutputFileType
 
         metadata : typing.Optional[DataExportMetadata]
+
+        notification_email_recipient_email_addresses : typing.Optional[typing.Sequence[str]]
+            Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -613,6 +622,7 @@ class AsyncRawDataexportsClient:
                 "metadata": convert_and_respect_annotation_metadata(
                     object_=metadata, annotation=DataExportMetadata, direction="write"
                 ),
+                "notification_email_recipient_email_addresses": notification_email_recipient_email_addresses,
                 "output_file_type": output_file_type,
             },
             headers={

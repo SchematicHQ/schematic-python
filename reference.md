@@ -1239,7 +1239,7 @@ client.accounts.get_who_am_i()
 </details>
 
 ## billing
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L107-L154">list_coupons</a>(...) -> ListCouponsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L110-L157">list_coupons</a>(...) -> ListCouponsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1325,7 +1325,7 @@ client.billing.list_coupons(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L156-L229">upsert_billing_coupon</a>(...) -> UpsertBillingCouponResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L159-L232">upsert_billing_coupon</a>(...) -> UpsertBillingCouponResponse</code></summary>
 <dl>
 <dd>
 
@@ -1455,7 +1455,7 @@ client.billing.upsert_billing_coupon(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L231-L260">delete_billing_coupon</a>(...) -> DeleteBillingCouponResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L234-L263">delete_billing_coupon</a>(...) -> DeleteBillingCouponResponse</code></summary>
 <dl>
 <dd>
 
@@ -1514,7 +1514,7 @@ client.billing.delete_billing_coupon(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L262-L291">delete_billing_customer</a>(...) -> DeleteBillingCustomerResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L265-L294">delete_billing_customer</a>(...) -> DeleteBillingCustomerResponse</code></summary>
 <dl>
 <dd>
 
@@ -1573,7 +1573,7 @@ client.billing.delete_billing_customer(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L293-L354">upsert_billing_customer</a>(...) -> UpsertBillingCustomerResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L296-L357">upsert_billing_customer</a>(...) -> UpsertBillingCustomerResponse</code></summary>
 <dl>
 <dd>
 
@@ -1685,7 +1685,7 @@ client.billing.upsert_billing_customer(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L356-L417">list_customers_with_subscriptions</a>(...) -> ListCustomersWithSubscriptionsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L359-L420">list_customers_with_subscriptions</a>(...) -> ListCustomersWithSubscriptionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1791,7 +1791,7 @@ client.billing.list_customers_with_subscriptions(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L419-L480">count_customers</a>(...) -> CountCustomersResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L422-L483">count_customers</a>(...) -> CountCustomersResponse</code></summary>
 <dl>
 <dd>
 
@@ -1897,7 +1897,7 @@ client.billing.count_customers(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L482-L531">list_discounts</a>(...) -> ListDiscountsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L485-L534">list_discounts</a>(...) -> ListDiscountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1983,7 +1983,7 @@ client.billing.list_discounts(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L533-L608">create_discount</a>(...) -> CreateDiscountResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L536-L616">create_discount</a>(...) -> CreateDiscountResponse</code></summary>
 <dl>
 <dd>
 
@@ -2045,7 +2045,66 @@ client.billing.create_discount(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L610-L691">update_discount</a>(...) -> UpdateDiscountResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L618-L647">get_discount</a>(...) -> GetDiscountResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.billing.get_discount(
+    discount_id="discount_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**discount_id:** `str` — discount_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L649-L735">update_discount</a>(...) -> UpdateDiscountResponse</code></summary>
 <dl>
 <dd>
 
@@ -2116,7 +2175,7 @@ client.billing.update_discount(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L693-L722">archive_discount</a>(...) -> ArchiveDiscountResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L737-L766">archive_discount</a>(...) -> ArchiveDiscountResponse</code></summary>
 <dl>
 <dd>
 
@@ -2175,7 +2234,66 @@ client.billing.archive_discount(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L724-L773">count_discounts</a>(...) -> CountDiscountsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L768-L797">get_discount_usage</a>(...) -> GetDiscountUsageResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.billing.get_discount_usage(
+    discount_id="discount_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**discount_id:** `str` — discount_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L799-L848">count_discounts</a>(...) -> CountDiscountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2261,7 +2379,7 @@ client.billing.count_discounts(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L775-L831">list_invoices</a>(...) -> ListInvoicesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L850-L906">list_invoices</a>(...) -> ListInvoicesResponse</code></summary>
 <dl>
 <dd>
 
@@ -2356,7 +2474,7 @@ client.billing.list_invoices(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L833-L933">upsert_invoice</a>(...) -> UpsertInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L908-L1008">upsert_invoice</a>(...) -> UpsertInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -2541,7 +2659,7 @@ client.billing.upsert_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L935-L964">delete_billing_invoice</a>(...) -> DeleteBillingInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1010-L1039">delete_billing_invoice</a>(...) -> DeleteBillingInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -2600,7 +2718,7 @@ client.billing.delete_billing_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L966-L1009">list_meters</a>(...) -> ListMetersResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1041-L1084">list_meters</a>(...) -> ListMetersResponse</code></summary>
 <dl>
 <dd>
 
@@ -2677,7 +2795,7 @@ client.billing.list_meters(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1011-L1064">upsert_billing_meter</a>(...) -> UpsertBillingMeterResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1086-L1139">upsert_billing_meter</a>(...) -> UpsertBillingMeterResponse</code></summary>
 <dl>
 <dd>
 
@@ -2771,7 +2889,7 @@ client.billing.upsert_billing_meter(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1066-L1117">list_payment_methods</a>(...) -> ListPaymentMethodsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1141-L1192">list_payment_methods</a>(...) -> ListPaymentMethodsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2857,7 +2975,7 @@ client.billing.list_payment_methods(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1119-L1203">upsert_payment_method</a>(...) -> UpsertPaymentMethodResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1194-L1278">upsert_payment_method</a>(...) -> UpsertPaymentMethodResponse</code></summary>
 <dl>
 <dd>
 
@@ -3014,7 +3132,7 @@ client.billing.upsert_payment_method(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1205-L1234">delete_payment_method_by_external_id</a>(...) -> DeletePaymentMethodByExternalIdResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1280-L1309">delete_payment_method_by_external_id</a>(...) -> DeletePaymentMethodByExternalIdResponse</code></summary>
 <dl>
 <dd>
 
@@ -3073,7 +3191,7 @@ client.billing.delete_payment_method_by_external_id(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1236-L1364">list_billing_prices</a>(...) -> ListBillingPricesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1311-L1439">list_billing_prices</a>(...) -> ListBillingPricesResponse</code></summary>
 <dl>
 <dd>
 
@@ -3289,7 +3407,7 @@ client.billing.list_billing_prices(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1366-L1477">upsert_billing_price</a>(...) -> UpsertBillingPriceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1441-L1552">upsert_billing_price</a>(...) -> UpsertBillingPriceResponse</code></summary>
 <dl>
 <dd>
 
@@ -3489,7 +3607,7 @@ client.billing.upsert_billing_price(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1479-L1508">delete_billing_product</a>(...) -> DeleteBillingProductResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1554-L1583">delete_billing_product</a>(...) -> DeleteBillingProductResponse</code></summary>
 <dl>
 <dd>
 
@@ -3548,7 +3666,7 @@ client.billing.delete_billing_product(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1510-L1638">list_billing_product_prices</a>(...) -> ListBillingProductPricesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1585-L1713">list_billing_product_prices</a>(...) -> ListBillingProductPricesResponse</code></summary>
 <dl>
 <dd>
 
@@ -3764,7 +3882,7 @@ client.billing.list_billing_product_prices(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1640-L1669">delete_product_price</a>(...) -> DeleteProductPriceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1715-L1744">delete_product_price</a>(...) -> DeleteProductPriceResponse</code></summary>
 <dl>
 <dd>
 
@@ -3823,7 +3941,7 @@ client.billing.delete_product_price(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1671-L1722">upsert_billing_product</a>(...) -> UpsertBillingProductResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1746-L1797">upsert_billing_product</a>(...) -> UpsertBillingProductResponse</code></summary>
 <dl>
 <dd>
 
@@ -3915,7 +4033,7 @@ client.billing.upsert_billing_product(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1724-L1826">list_billing_products</a>(...) -> ListBillingProductsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1799-L1901">list_billing_products</a>(...) -> ListBillingProductsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4084,7 +4202,7 @@ client.billing.list_billing_products(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1828-L1930">count_billing_products</a>(...) -> CountBillingProductsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1903-L2005">count_billing_products</a>(...) -> CountBillingProductsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4253,7 +4371,7 @@ client.billing.count_billing_products(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1932-L1988">list_company_billing_profiles</a>(...) -> ListCompanyBillingProfilesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2007-L2063">list_company_billing_profiles</a>(...) -> ListCompanyBillingProfilesResponse</code></summary>
 <dl>
 <dd>
 
@@ -4348,7 +4466,7 @@ client.billing.list_company_billing_profiles(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1990-L2078">update_company_billing_profile</a>(...) -> UpdateCompanyBillingProfileResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2065-L2153">update_company_billing_profile</a>(...) -> UpdateCompanyBillingProfileResponse</code></summary>
 <dl>
 <dd>
 
@@ -4512,7 +4630,7 @@ client.billing.update_company_billing_profile(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2080-L2109">get_company_contract</a>(...) -> GetCompanyContractResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2155-L2184">get_company_contract</a>(...) -> GetCompanyContractResponse</code></summary>
 <dl>
 <dd>
 
@@ -4571,7 +4689,7 @@ client.billing.get_company_contract(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2111-L2140">download_contract_document</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2186-L2215">download_contract_document</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -4630,7 +4748,7 @@ client.billing.download_contract_document(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2142-L2176">upload_contract_document</a>(...) -> UploadContractDocumentResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2217-L2251">upload_contract_document</a>(...) -> UploadContractDocumentResponse</code></summary>
 <dl>
 <dd>
 
@@ -4698,7 +4816,7 @@ client.billing.upload_contract_document(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2178-L2207">delete_contract_document</a>(...) -> DeleteContractDocumentResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2253-L2282">delete_contract_document</a>(...) -> DeleteContractDocumentResponse</code></summary>
 <dl>
 <dd>
 
@@ -4757,7 +4875,7 @@ client.billing.delete_contract_document(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2209-L2233">get_billing_settings</a>() -> GetBillingSettingsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2284-L2308">get_billing_settings</a>() -> GetBillingSettingsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4806,7 +4924,7 @@ client.billing.get_billing_settings()
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2235-L2276">update_billing_settings</a>(...) -> UpdateBillingSettingsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2310-L2357">update_billing_settings</a>(...) -> UpdateBillingSettingsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4851,7 +4969,7 @@ client.billing.update_billing_settings()
 <dl>
 <dd>
 
-**default_provider_type:** `typing.Optional[BillingProviderType]` 
+**default_provider_type:** `typing.Optional[BillingProviderType]` — The provider that bills new plans and contracts when nothing else names one. Stripe needs a Stripe connection that bills, and Schematic needs Schematic Billing on. Send null to use the connected provider.
     
 </dd>
 </dl>
@@ -4860,6 +4978,14 @@ client.billing.update_billing_settings()
 <dd>
 
 **invoice_reply_to_email:** `typing.Optional[str]` — Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**schematic_billing_enabled:** `typing.Optional[bool]` — Whether Schematic can bill new plans in this environment. Turning it off stops new Schematic-billed plans. Companies Schematic already bills stay on Schematic.
     
 </dd>
 </dl>
@@ -4879,7 +5005,7 @@ client.billing.update_billing_settings()
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2278-L2443">upsert_billing_subscription</a>(...) -> UpsertBillingSubscriptionResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2359-L2529">upsert_billing_subscription</a>(...) -> UpsertBillingSubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -5031,6 +5157,14 @@ client.billing.upsert_billing_subscription(
 <dl>
 <dd>
 
+**cancellation_reason:** `typing.Optional[str]` — Why the provider canceled the subscription, such as payment_failed.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **company_id:** `typing.Optional[str]` 
     
 </dd>
@@ -5155,7 +5289,7 @@ client.billing.upsert_billing_subscription(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2445-L2474">get_company_native_subscription</a>(...) -> GetCompanyNativeSubscriptionResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2531-L2560">get_company_native_subscription</a>(...) -> GetCompanyNativeSubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -5214,7 +5348,7 @@ client.billing.get_company_native_subscription(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2476-L2518">apply_company_discount</a>(...) -> ApplyCompanyDiscountResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2562-L2604">apply_company_discount</a>(...) -> ApplyCompanyDiscountResponse</code></summary>
 <dl>
 <dd>
 
@@ -5290,7 +5424,7 @@ client.billing.apply_company_discount(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2520-L2554">end_applied_discount</a>(...)</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2606-L2640">end_applied_discount</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -5358,7 +5492,7 @@ client.billing.end_applied_discount(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2556-L2585">move_to_default_plan</a>(...) -> MoveToDefaultPlanResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2642-L2671">move_to_default_plan</a>(...) -> MoveToDefaultPlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -5417,7 +5551,66 @@ client.billing.move_to_default_plan(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2587-L2616">get_company_trial</a>(...) -> GetCompanyTrialResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2673-L2702">move_stripe_to_default_plan</a>(...) -> MoveStripeToDefaultPlanResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.billing.move_stripe_to_default_plan(
+    company_id="company_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**company_id:** `str` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2704-L2733">get_company_trial</a>(...) -> GetCompanyTrialResponse</code></summary>
 <dl>
 <dd>
 
@@ -5476,7 +5669,7 @@ client.billing.get_company_trial(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2618-L2679">start_company_trial</a>(...) -> StartCompanyTrialResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2735-L2796">start_company_trial</a>(...) -> StartCompanyTrialResponse</code></summary>
 <dl>
 <dd>
 
@@ -5577,7 +5770,7 @@ client.billing.start_company_trial(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2681-L2722">update_company_trial</a>(...) -> UpdateCompanyTrialResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2798-L2839">update_company_trial</a>(...) -> UpdateCompanyTrialResponse</code></summary>
 <dl>
 <dd>
 
@@ -5652,7 +5845,7 @@ client.billing.update_company_trial(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2724-L2753">convert_company_trial</a>(...) -> ConvertCompanyTrialResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2841-L2870">convert_company_trial</a>(...) -> ConvertCompanyTrialResponse</code></summary>
 <dl>
 <dd>
 
@@ -5711,7 +5904,7 @@ client.billing.convert_company_trial(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2755-L2784">end_company_trial</a>(...) -> EndCompanyTrialResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2872-L2901">end_company_trial</a>(...) -> EndCompanyTrialResponse</code></summary>
 <dl>
 <dd>
 
@@ -5770,7 +5963,7 @@ client.billing.end_company_trial(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2786-L2815">get_company_upcoming_invoices</a>(...) -> GetCompanyUpcomingInvoicesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2903-L2932">get_company_upcoming_invoices</a>(...) -> GetCompanyUpcomingInvoicesResponse</code></summary>
 <dl>
 <dd>
 
@@ -5829,7 +6022,7 @@ client.billing.get_company_upcoming_invoices(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2817-L2896">list_billing_invoices</a>(...) -> ListBillingInvoicesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2934-L3013">list_billing_invoices</a>(...) -> ListBillingInvoicesResponse</code></summary>
 <dl>
 <dd>
 
@@ -5960,7 +6153,7 @@ client.billing.list_billing_invoices(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2898-L2927">get_billing_invoice</a>(...) -> GetBillingInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3015-L3044">get_billing_invoice</a>(...) -> GetBillingInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -6019,7 +6212,7 @@ client.billing.get_billing_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2929-L2958">charge_native_invoice</a>(...) -> ChargeNativeInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3046-L3075">charge_native_invoice</a>(...) -> ChargeNativeInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -6078,7 +6271,7 @@ client.billing.charge_native_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2960-L2989">export_native_invoice</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3077-L3106">export_native_invoice</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -6137,7 +6330,7 @@ client.billing.export_native_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2991-L3020">finalize_native_invoice</a>(...) -> FinalizeNativeInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3108-L3137">finalize_native_invoice</a>(...) -> FinalizeNativeInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -6196,7 +6389,7 @@ client.billing.finalize_native_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3022-L3051">reissue_native_invoice_link</a>(...) -> ReissueNativeInvoiceLinkResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3139-L3168">reissue_native_invoice_link</a>(...) -> ReissueNativeInvoiceLinkResponse</code></summary>
 <dl>
 <dd>
 
@@ -6255,7 +6448,7 @@ client.billing.reissue_native_invoice_link(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3053-L3082">revoke_native_invoice_link</a>(...) -> RevokeNativeInvoiceLinkResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3170-L3199">revoke_native_invoice_link</a>(...) -> RevokeNativeInvoiceLinkResponse</code></summary>
 <dl>
 <dd>
 
@@ -6314,7 +6507,7 @@ client.billing.revoke_native_invoice_link(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3084-L3140">mark_billing_invoice_paid</a>(...) -> MarkBillingInvoicePaidResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3201-L3257">mark_billing_invoice_paid</a>(...) -> MarkBillingInvoicePaidResponse</code></summary>
 <dl>
 <dd>
 
@@ -6406,7 +6599,7 @@ client.billing.mark_billing_invoice_paid(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3142-L3171">download_native_invoice_pdf</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3259-L3288">download_native_invoice_pdf</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -6465,7 +6658,7 @@ client.billing.download_native_invoice_pdf(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3173-L3202">void_native_invoice</a>(...) -> VoidNativeInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3290-L3319">void_native_invoice</a>(...) -> VoidNativeInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -6524,7 +6717,7 @@ client.billing.void_native_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3204-L3283">count_billing_invoices</a>(...) -> CountBillingInvoicesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3321-L3400">count_billing_invoices</a>(...) -> CountBillingInvoicesResponse</code></summary>
 <dl>
 <dd>
 
@@ -6656,7 +6849,7 @@ client.billing.count_billing_invoices(
 </details>
 
 ## credits
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L98-L145">list_billing_credits</a>(...) -> ListBillingCreditsResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L100-L147">list_billing_credits</a>(...) -> ListBillingCreditsResponse</code></summary>
 <dl>
 <dd>
 
@@ -6744,7 +6937,7 @@ client.credits.list_billing_credits(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L147-L231">create_billing_credit</a>(...) -> CreateBillingCreditResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L149-L233">create_billing_credit</a>(...) -> CreateBillingCreditResponse</code></summary>
 <dl>
 <dd>
 
@@ -6901,7 +7094,7 @@ client.credits.create_billing_credit(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L233-L262">get_single_billing_credit</a>(...) -> GetSingleBillingCreditResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L235-L264">get_single_billing_credit</a>(...) -> GetSingleBillingCreditResponse</code></summary>
 <dl>
 <dd>
 
@@ -6960,7 +7153,7 @@ client.credits.get_single_billing_credit(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L264-L349">update_billing_credit</a>(...) -> UpdateBillingCreditResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L266-L351">update_billing_credit</a>(...) -> UpdateBillingCreditResponse</code></summary>
 <dl>
 <dd>
 
@@ -7117,7 +7310,7 @@ client.credits.update_billing_credit(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L351-L380">soft_delete_billing_credit</a>(...) -> SoftDeleteBillingCreditResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L353-L382">soft_delete_billing_credit</a>(...) -> SoftDeleteBillingCreditResponse</code></summary>
 <dl>
 <dd>
 
@@ -7176,7 +7369,7 @@ client.credits.soft_delete_billing_credit(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L382-L412">list_company_credit_balances</a>(...) -> ListCompanyCreditBalancesResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L384-L414">list_company_credit_balances</a>(...) -> ListCompanyCreditBalancesResponse</code></summary>
 <dl>
 <dd>
 
@@ -7235,7 +7428,7 @@ client.credits.list_company_credit_balances(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L414-L469">get_credit_balance_time_series</a>(...) -> GetCreditBalanceTimeSeriesResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L416-L471">get_credit_balance_time_series</a>(...) -> GetCreditBalanceTimeSeriesResponse</code></summary>
 <dl>
 <dd>
 
@@ -7322,7 +7515,7 @@ client.credits.get_credit_balance_time_series(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L471-L531">list_credit_bundles</a>(...) -> ListCreditBundlesResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L473-L533">list_credit_bundles</a>(...) -> ListCreditBundlesResponse</code></summary>
 <dl>
 <dd>
 
@@ -7428,7 +7621,7 @@ client.credits.list_credit_bundles(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L533-L619">create_credit_bundle</a>(...) -> CreateCreditBundleResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L535-L621">create_credit_bundle</a>(...) -> CreateCreditBundleResponse</code></summary>
 <dl>
 <dd>
 
@@ -7586,7 +7779,7 @@ client.credits.create_credit_bundle(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L621-L650">get_credit_bundle</a>(...) -> GetCreditBundleResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L623-L652">get_credit_bundle</a>(...) -> GetCreditBundleResponse</code></summary>
 <dl>
 <dd>
 
@@ -7645,7 +7838,7 @@ client.credits.get_credit_bundle(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L652-L730">update_credit_bundle_details</a>(...) -> UpdateCreditBundleDetailsResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L654-L732">update_credit_bundle_details</a>(...) -> UpdateCreditBundleDetailsResponse</code></summary>
 <dl>
 <dd>
 
@@ -7786,7 +7979,7 @@ client.credits.update_credit_bundle_details(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L732-L761">delete_credit_bundle</a>(...) -> DeleteCreditBundleResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L734-L763">delete_credit_bundle</a>(...) -> DeleteCreditBundleResponse</code></summary>
 <dl>
 <dd>
 
@@ -7845,7 +8038,7 @@ client.credits.delete_credit_bundle(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L763-L823">count_credit_bundles</a>(...) -> CountCreditBundlesResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L765-L825">count_credit_bundles</a>(...) -> CountCreditBundlesResponse</code></summary>
 <dl>
 <dd>
 
@@ -7951,7 +8144,210 @@ client.credits.count_credit_bundles(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L825-L872">count_billing_credits</a>(...) -> CountBillingCreditsResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L827-L858">list_company_credit_overdrafts</a>(...) -> ListCompanyCreditOverdraftsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.credits.list_company_credit_overdrafts(
+    company_id="company_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**company_id:** `str` — The company whose overdraft limits to list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L860-L903">save_company_credit_overdraft</a>(...) -> SaveCompanyCreditOverdraftResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.credits.save_company_credit_overdraft(
+    company_id="company_id",
+    credit_id="credit_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**company_id:** `str` — The company the limit applies to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credit_id:** `str` — The credit the limit applies to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**overdraft_limit:** `typing.Optional[float]` — The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L905-L939">delete_company_credit_overdraft</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.credits.delete_company_credit_overdraft(
+    company_id="company_id",
+    credit_id="credit_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**company_id:** `str` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credit_id:** `str` — credit_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L941-L988">count_billing_credits</a>(...) -> CountBillingCreditsResponse</code></summary>
 <dl>
 <dd>
 
@@ -8039,7 +8435,7 @@ client.credits.count_billing_credits(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L874-L909">zero_out_grant</a>(...) -> ZeroOutGrantResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L990-L1025">zero_out_grant</a>(...) -> ZeroOutGrantResponse</code></summary>
 <dl>
 <dd>
 
@@ -8106,7 +8502,7 @@ client.credits.zero_out_grant(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L911-L996">grant_billing_credits_to_company</a>(...) -> GrantBillingCreditsToCompanyResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1027-L1112">grant_billing_credits_to_company</a>(...) -> GrantBillingCreditsToCompanyResponse</code></summary>
 <dl>
 <dd>
 
@@ -8264,7 +8660,7 @@ client.credits.grant_billing_credits_to_company(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L998-L1049">count_company_grants</a>(...) -> CountCompanyGrantsResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1114-L1165">count_company_grants</a>(...) -> CountCompanyGrantsResponse</code></summary>
 <dl>
 <dd>
 
@@ -8359,7 +8755,7 @@ client.credits.count_company_grants(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1051-L1102">list_company_grants</a>(...) -> ListCompanyGrantsResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1167-L1218">list_company_grants</a>(...) -> ListCompanyGrantsResponse</code></summary>
 <dl>
 <dd>
 
@@ -8454,7 +8850,7 @@ client.credits.list_company_grants(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1104-L1151">count_billing_credits_grants</a>(...) -> CountBillingCreditsGrantsResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1220-L1267">count_billing_credits_grants</a>(...) -> CountBillingCreditsGrantsResponse</code></summary>
 <dl>
 <dd>
 
@@ -8542,7 +8938,7 @@ client.credits.count_billing_credits_grants(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1153-L1200">list_grants_for_credit</a>(...) -> ListGrantsForCreditResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1269-L1316">list_grants_for_credit</a>(...) -> ListGrantsForCreditResponse</code></summary>
 <dl>
 <dd>
 
@@ -8630,7 +9026,7 @@ client.credits.list_grants_for_credit(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1202-L1256">acquire_credit_lease</a>(...) -> AcquireCreditLeaseResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1318-L1372">acquire_credit_lease</a>(...) -> AcquireCreditLeaseResponse</code></summary>
 <dl>
 <dd>
 
@@ -8723,7 +9119,7 @@ client.credits.acquire_credit_lease(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1258-L1313">extend_credit_lease</a>(...) -> ExtendCreditLeaseResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1374-L1429">extend_credit_lease</a>(...) -> ExtendCreditLeaseResponse</code></summary>
 <dl>
 <dd>
 
@@ -8815,7 +9211,7 @@ client.credits.extend_credit_lease(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1315-L1344">release_credit_lease</a>(...) -> ReleaseCreditLeaseResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1431-L1460">release_credit_lease</a>(...) -> ReleaseCreditLeaseResponse</code></summary>
 <dl>
 <dd>
 
@@ -8874,7 +9270,7 @@ client.credits.release_credit_lease(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1346-L1417">list_billing_plan_credit_grants</a>(...) -> ListBillingPlanCreditGrantsResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1462-L1533">list_billing_plan_credit_grants</a>(...) -> ListBillingPlanCreditGrantsResponse</code></summary>
 <dl>
 <dd>
 
@@ -9002,7 +9398,7 @@ client.credits.list_billing_plan_credit_grants(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1419-L1622">create_billing_plan_credit_grant</a>(...) -> CreateBillingPlanCreditGrantResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1535-L1748">create_billing_plan_credit_grant</a>(...) -> CreateBillingPlanCreditGrantResponse</code></summary>
 <dl>
 <dd>
 
@@ -9065,7 +9461,7 @@ client.credits.create_billing_plan_credit_grant(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1624-L1655">get_single_billing_plan_credit_grant</a>(...) -> GetSingleBillingPlanCreditGrantResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1750-L1781">get_single_billing_plan_credit_grant</a>(...) -> GetSingleBillingPlanCreditGrantResponse</code></summary>
 <dl>
 <dd>
 
@@ -9124,7 +9520,7 @@ client.credits.get_single_billing_plan_credit_grant(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1657-L1851">update_billing_plan_credit_grant</a>(...) -> UpdateBillingPlanCreditGrantResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1783-L1987">update_billing_plan_credit_grant</a>(...) -> UpdateBillingPlanCreditGrantResponse</code></summary>
 <dl>
 <dd>
 
@@ -9193,7 +9589,7 @@ client.credits.update_billing_plan_credit_grant(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1853-L1891">delete_billing_plan_credit_grant</a>(...) -> DeleteBillingPlanCreditGrantResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1989-L2027">delete_billing_plan_credit_grant</a>(...) -> DeleteBillingPlanCreditGrantResponse</code></summary>
 <dl>
 <dd>
 
@@ -9261,7 +9657,7 @@ client.credits.delete_billing_plan_credit_grant(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1893-L1964">count_billing_plan_credit_grants</a>(...) -> CountBillingPlanCreditGrantsResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2029-L2100">count_billing_plan_credit_grants</a>(...) -> CountBillingPlanCreditGrantsResponse</code></summary>
 <dl>
 <dd>
 
@@ -9389,7 +9785,7 @@ client.credits.count_billing_plan_credit_grants(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L1966-L2021">reserve_credits</a>(...) -> ReserveCreditsResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2102-L2157">reserve_credits</a>(...) -> ReserveCreditsResponse</code></summary>
 <dl>
 <dd>
 
@@ -9482,7 +9878,7 @@ client.credits.reserve_credits(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2023-L2052">release_credit_reservation</a>(...) -> ReleaseCreditReservationResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2159-L2188">release_credit_reservation</a>(...) -> ReleaseCreditReservationResponse</code></summary>
 <dl>
 <dd>
 
@@ -9541,7 +9937,7 @@ client.credits.release_credit_reservation(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2054-L2120">list_credit_spend_policies</a>(...) -> ListCreditSpendPoliciesResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2190-L2256">list_credit_spend_policies</a>(...) -> ListCreditSpendPoliciesResponse</code></summary>
 <dl>
 <dd>
 
@@ -9656,7 +10052,7 @@ client.credits.list_credit_spend_policies(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2122-L2185">create_credit_spend_policy</a>(...) -> CreateCreditSpendPolicyResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2258-L2321">create_credit_spend_policy</a>(...) -> CreateCreditSpendPolicyResponse</code></summary>
 <dl>
 <dd>
 
@@ -9763,7 +10159,7 @@ client.credits.create_credit_spend_policy(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2187-L2216">get_credit_spend_policy</a>(...) -> GetCreditSpendPolicyResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2323-L2352">get_credit_spend_policy</a>(...) -> GetCreditSpendPolicyResponse</code></summary>
 <dl>
 <dd>
 
@@ -9822,7 +10218,7 @@ client.credits.get_credit_spend_policy(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2218-L2269">update_credit_spend_policy</a>(...) -> UpdateCreditSpendPolicyResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2354-L2405">update_credit_spend_policy</a>(...) -> UpdateCreditSpendPolicyResponse</code></summary>
 <dl>
 <dd>
 
@@ -9913,7 +10309,7 @@ client.credits.update_credit_spend_policy(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2271-L2300">delete_credit_spend_policy</a>(...) -> DeleteCreditSpendPolicyResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2407-L2436">delete_credit_spend_policy</a>(...) -> DeleteCreditSpendPolicyResponse</code></summary>
 <dl>
 <dd>
 
@@ -9972,7 +10368,7 @@ client.credits.delete_credit_spend_policy(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2302-L2368">count_credit_spend_policies</a>(...) -> CountCreditSpendPoliciesResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2438-L2504">count_credit_spend_policies</a>(...) -> CountCreditSpendPoliciesResponse</code></summary>
 <dl>
 <dd>
 
@@ -10087,7 +10483,7 @@ client.credits.count_credit_spend_policies(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2370-L2414">get_credit_spend_policy_usage</a>(...) -> GetCreditSpendPolicyUsageResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2506-L2550">get_credit_spend_policy_usage</a>(...) -> GetCreditSpendPolicyUsageResponse</code></summary>
 <dl>
 <dd>
 
@@ -10166,7 +10562,7 @@ client.credits.get_credit_spend_policy_usage(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2416-L2493">list_credit_event_ledger</a>(...) -> ListCreditEventLedgerResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2552-L2629">list_credit_event_ledger</a>(...) -> ListCreditEventLedgerResponse</code></summary>
 <dl>
 <dd>
 
@@ -10297,7 +10693,7 @@ client.credits.list_credit_event_ledger(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2495-L2524">get_credit_event_ledger_entry</a>(...) -> GetCreditEventLedgerEntryResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2631-L2660">get_credit_event_ledger_entry</a>(...) -> GetCreditEventLedgerEntryResponse</code></summary>
 <dl>
 <dd>
 
@@ -10356,7 +10752,7 @@ client.credits.get_credit_event_ledger_entry(
 </dl>
 </details>
 
-<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2526-L2603">count_credit_event_ledger</a>(...) -> CountCreditEventLedgerResponse</code></summary>
+<details><summary><code>client.credits.<a href="src/schematic/credits/client.py#L2662-L2739">count_credit_event_ledger</a>(...) -> CountCreditEventLedgerResponse</code></summary>
 <dl>
 <dd>
 
@@ -11606,7 +12002,7 @@ client.catalogs.get_public_catalog_by_id(
 </details>
 
 ## checkout
-<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L52-L195">internal</a>(...) -> CheckoutInternalResponse</code></summary>
+<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L53-L196">internal</a>(...) -> CheckoutInternalResponse</code></summary>
 <dl>
 <dd>
 
@@ -11704,7 +12100,7 @@ client.checkout.internal(
 </dl>
 </details>
 
-<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L197-L243">get_checkout_data</a>(...) -> GetCheckoutDataResponse</code></summary>
+<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L198-L244">get_checkout_data</a>(...) -> GetCheckoutDataResponse</code></summary>
 <dl>
 <dd>
 
@@ -11787,7 +12183,7 @@ client.checkout.get_checkout_data(
 </dl>
 </details>
 
-<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L245-L388">preview_checkout_internal</a>(...) -> PreviewCheckoutInternalResponse</code></summary>
+<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L246-L389">preview_checkout_internal</a>(...) -> PreviewCheckoutInternalResponse</code></summary>
 <dl>
 <dd>
 
@@ -11885,7 +12281,7 @@ client.checkout.preview_checkout_internal(
 </dl>
 </details>
 
-<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L390-L419">get_company_billing_details</a>(...) -> GetCompanyBillingDetailsResponse</code></summary>
+<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L391-L420">get_company_billing_details</a>(...) -> GetCompanyBillingDetailsResponse</code></summary>
 <dl>
 <dd>
 
@@ -11944,7 +12340,7 @@ client.checkout.get_company_billing_details(
 </dl>
 </details>
 
-<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L421-L482">update_company_billing_details</a>(...) -> UpdateCompanyBillingDetailsResponse</code></summary>
+<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L422-L483">update_company_billing_details</a>(...) -> UpdateCompanyBillingDetailsResponse</code></summary>
 <dl>
 <dd>
 
@@ -12049,7 +12445,7 @@ client.checkout.update_company_billing_details(
 </dl>
 </details>
 
-<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L484-L661">manage_plan</a>(...) -> ManagePlanResponse</code></summary>
+<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L485-L667">manage_plan</a>(...) -> ManagePlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -12131,7 +12527,7 @@ client.checkout.manage_plan(
 </dl>
 </details>
 
-<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L663-L840">preview_manage_plan</a>(...) -> PreviewManagePlanResponse</code></summary>
+<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L669-L851">preview_manage_plan</a>(...) -> PreviewManagePlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -12213,7 +12609,7 @@ client.checkout.preview_manage_plan(
 </dl>
 </details>
 
-<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L842-L886">cancel_subscription</a>(...) -> CancelSubscriptionResponse</code></summary>
+<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L853-L897">cancel_subscription</a>(...) -> CancelSubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -12288,7 +12684,7 @@ client.checkout.cancel_subscription(
 </dl>
 </details>
 
-<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L888-L933">pause_subscription</a>(...) -> PauseSubscriptionResponse</code></summary>
+<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L899-L944">pause_subscription</a>(...) -> PauseSubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -12364,7 +12760,7 @@ client.checkout.pause_subscription(
 </dl>
 </details>
 
-<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L935-L972">resume_subscription</a>(...) -> ResumeSubscriptionResponse</code></summary>
+<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L946-L983">resume_subscription</a>(...) -> ResumeSubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -12431,7 +12827,7 @@ client.checkout.resume_subscription(
 </dl>
 </details>
 
-<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L974-L1011">update_customer_subscription_trial_end</a>(...) -> UpdateCustomerSubscriptionTrialEndResponse</code></summary>
+<details><summary><code>client.checkout.<a href="src/schematic/checkout/client.py#L985-L1022">update_customer_subscription_trial_end</a>(...) -> UpdateCustomerSubscriptionTrialEndResponse</code></summary>
 <dl>
 <dd>
 
@@ -12499,7 +12895,7 @@ client.checkout.update_customer_subscription_trial_end(
 </details>
 
 ## companies
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L84-L247">list_companies</a>(...) -> ListCompaniesResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L86-L267">list_companies</a>(...) -> ListCompaniesResponse</code></summary>
 <dl>
 <dd>
 
@@ -12522,14 +12918,17 @@ client = Schematic(
 
 client.companies.list_companies(
     cancel_at_period_end=True,
+    company_type="company_type",
     credit_type_ids=[
         "credit_type_ids"
     ],
+    exclude_children=True,
     has_scheduled_downgrade=True,
     ids=[
         "ids"
     ],
     monetized_subscriptions=True,
+    parent_id="parent_id",
     plan_id="plan_id",
     plan_ids=[
         "plan_ids"
@@ -12579,7 +12978,23 @@ client.companies.list_companies(
 <dl>
 <dd>
 
+**company_type:** `typing.Optional[str]` — Filter companies by their type label
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **credit_type_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**exclude_children:** `typing.Optional[bool]` — If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
     
 </dd>
 </dl>
@@ -12604,6 +13019,14 @@ client.companies.list_companies(
 <dd>
 
 **monetized_subscriptions:** `typing.Optional[bool]` — Filter companies that have monetized subscriptions
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parent_id:** `typing.Optional[str]` — Filter to the children of this company (starts with comp_)
     
 </dd>
 </dl>
@@ -12759,7 +13182,7 @@ client.companies.list_companies(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L249-L325">upsert_company</a>(...) -> UpsertCompanyResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L269-L360">upsert_company</a>(...) -> UpsertCompanyResponse</code></summary>
 <dl>
 <dd>
 
@@ -12820,7 +13243,7 @@ client.companies.upsert_company(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L327-L356">get_company</a>(...) -> GetCompanyResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L362-L391">get_company</a>(...) -> GetCompanyResponse</code></summary>
 <dl>
 <dd>
 
@@ -12879,7 +13302,7 @@ client.companies.get_company(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L358-L400">delete_company</a>(...) -> DeleteCompanyResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L393-L435">delete_company</a>(...) -> DeleteCompanyResponse</code></summary>
 <dl>
 <dd>
 
@@ -12956,7 +13379,7 @@ client.companies.delete_company(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L402-L452">get_company_inference_cost</a>(...) -> GetCompanyInferenceCostResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L437-L487">get_company_inference_cost</a>(...) -> GetCompanyInferenceCostResponse</code></summary>
 <dl>
 <dd>
 
@@ -13034,7 +13457,7 @@ client.companies.get_company_inference_cost(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L454-L513">get_company_inference_usage</a>(...) -> GetCompanyInferenceUsageResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L489-L548">get_company_inference_usage</a>(...) -> GetCompanyInferenceUsageResponse</code></summary>
 <dl>
 <dd>
 
@@ -13121,7 +13544,141 @@ client.companies.get_company_inference_usage(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L515-L678">count_companies</a>(...) -> CountCompaniesResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L550-L592">set_company_parent</a>(...) -> SetCompanyParentResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.companies.set_company_parent(
+    company_id="company_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**company_id:** `str` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parent_company_id:** `typing.Optional[str]` — The ID of the parent company (starts with comp_). Send this or parent_keys.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parent_keys:** `typing.Optional[typing.Dict[str, str]]` — Keys that identify the parent company. Send this or parent_company_id.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L594-L623">clear_company_parent</a>(...) -> ClearCompanyParentResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.companies.clear_company_parent(
+    company_id="company_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**company_id:** `str` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L625-L806">count_companies</a>(...) -> CountCompaniesResponse</code></summary>
 <dl>
 <dd>
 
@@ -13144,14 +13701,17 @@ client = Schematic(
 
 client.companies.count_companies(
     cancel_at_period_end=True,
+    company_type="company_type",
     credit_type_ids=[
         "credit_type_ids"
     ],
+    exclude_children=True,
     has_scheduled_downgrade=True,
     ids=[
         "ids"
     ],
     monetized_subscriptions=True,
+    parent_id="parent_id",
     plan_id="plan_id",
     plan_ids=[
         "plan_ids"
@@ -13201,7 +13761,23 @@ client.companies.count_companies(
 <dl>
 <dd>
 
+**company_type:** `typing.Optional[str]` — Filter companies by their type label
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **credit_type_ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**exclude_children:** `typing.Optional[bool]` — If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
     
 </dd>
 </dl>
@@ -13226,6 +13802,14 @@ client.companies.count_companies(
 <dd>
 
 **monetized_subscriptions:** `typing.Optional[bool]` — Filter companies that have monetized subscriptions
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parent_id:** `typing.Optional[str]` — Filter to the children of this company (starts with comp_)
     
 </dd>
 </dl>
@@ -13381,7 +13965,7 @@ client.companies.count_companies(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L680-L756">create_company</a>(...) -> CreateCompanyResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L808-L899">create_company</a>(...) -> CreateCompanyResponse</code></summary>
 <dl>
 <dd>
 
@@ -13442,7 +14026,7 @@ client.companies.create_company(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L758-L786">delete_company_by_keys</a>(...) -> DeleteCompanyByKeysResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L901-L929">delete_company_by_keys</a>(...) -> DeleteCompanyByKeysResponse</code></summary>
 <dl>
 <dd>
 
@@ -13503,7 +14087,7 @@ client.companies.delete_company_by_keys(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L788-L823">lookup_company</a>(...) -> LookupCompanyResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L931-L966">lookup_company</a>(...) -> LookupCompanyResponse</code></summary>
 <dl>
 <dd>
 
@@ -13582,7 +14166,7 @@ client.companies.lookup_company(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L825-L853">get_company_billing_entity</a>(...) -> GetCompanyBillingEntityResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L968-L996">get_company_billing_entity</a>(...) -> GetCompanyBillingEntityResponse</code></summary>
 <dl>
 <dd>
 
@@ -13641,7 +14225,7 @@ client.companies.get_company_billing_entity(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L855-L884">get_billing_entity_settings</a>(...) -> GetBillingEntitySettingsResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L998-L1027">get_billing_entity_settings</a>(...) -> GetBillingEntitySettingsResponse</code></summary>
 <dl>
 <dd>
 
@@ -13700,7 +14284,7 @@ client.companies.get_billing_entity_settings(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L886-L924">update_billing_entity_settings</a>(...) -> UpdateBillingEntitySettingsResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1029-L1067">update_billing_entity_settings</a>(...) -> UpdateBillingEntitySettingsResponse</code></summary>
 <dl>
 <dd>
 
@@ -13767,7 +14351,7 @@ client.companies.update_billing_entity_settings(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L926-L956">get_billing_entity_child_subscriptions</a>(...) -> GetBillingEntityChildSubscriptionsResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1069-L1099">get_billing_entity_child_subscriptions</a>(...) -> GetBillingEntityChildSubscriptionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -13826,7 +14410,7 @@ client.companies.get_billing_entity_child_subscriptions(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L958-L1005">list_company_memberships</a>(...) -> ListCompanyMembershipsResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1101-L1148">list_company_memberships</a>(...) -> ListCompanyMembershipsResponse</code></summary>
 <dl>
 <dd>
 
@@ -13912,7 +14496,7 @@ client.companies.list_company_memberships(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1007-L1040">get_or_create_company_membership</a>(...) -> GetOrCreateCompanyMembershipResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1150-L1183">get_or_create_company_membership</a>(...) -> GetOrCreateCompanyMembershipResponse</code></summary>
 <dl>
 <dd>
 
@@ -13980,7 +14564,7 @@ client.companies.get_or_create_company_membership(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1042-L1071">delete_company_membership</a>(...) -> DeleteCompanyMembershipResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1185-L1214">delete_company_membership</a>(...) -> DeleteCompanyMembershipResponse</code></summary>
 <dl>
 <dd>
 
@@ -14039,7 +14623,7 @@ client.companies.delete_company_membership(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1073-L1120">get_active_company_subscription</a>(...) -> GetActiveCompanySubscriptionResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1216-L1263">get_active_company_subscription</a>(...) -> GetActiveCompanySubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -14127,7 +14711,7 @@ client.companies.get_active_company_subscription(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1122-L1173">upsert_company_trait</a>(...) -> UpsertCompanyTraitResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1265-L1316">upsert_company_trait</a>(...) -> UpsertCompanyTraitResponse</code></summary>
 <dl>
 <dd>
 
@@ -14189,7 +14773,7 @@ client.companies.upsert_company_trait(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1175-L1226">list_entity_key_definitions</a>(...) -> ListEntityKeyDefinitionsResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1318-L1369">list_entity_key_definitions</a>(...) -> ListEntityKeyDefinitionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -14286,7 +14870,7 @@ client.companies.list_entity_key_definitions(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1228-L1259">delete_entity_key_definition</a>(...) -> DeleteEntityKeyDefinitionResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1371-L1402">delete_entity_key_definition</a>(...) -> DeleteEntityKeyDefinitionResponse</code></summary>
 <dl>
 <dd>
 
@@ -14345,7 +14929,7 @@ client.companies.delete_entity_key_definition(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1261-L1312">count_entity_key_definitions</a>(...) -> CountEntityKeyDefinitionsResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1404-L1455">count_entity_key_definitions</a>(...) -> CountEntityKeyDefinitionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -14442,7 +15026,7 @@ client.companies.count_entity_key_definitions(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1314-L1365">count_entity_keys</a>(...) -> CountEntityKeysResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1457-L1508">count_entity_keys</a>(...) -> CountEntityKeysResponse</code></summary>
 <dl>
 <dd>
 
@@ -14528,7 +15112,7 @@ client.companies.count_entity_keys(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1367-L1433">list_entity_trait_definitions</a>(...) -> ListEntityTraitDefinitionsResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1510-L1576">list_entity_trait_definitions</a>(...) -> ListEntityTraitDefinitionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -14645,7 +15229,7 @@ client.companies.list_entity_trait_definitions(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1435-L1483">get_or_create_entity_trait_definition</a>(...) -> GetOrCreateEntityTraitDefinitionResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1578-L1626">get_or_create_entity_trait_definition</a>(...) -> GetOrCreateEntityTraitDefinitionResponse</code></summary>
 <dl>
 <dd>
 
@@ -14732,7 +15316,7 @@ client.companies.get_or_create_entity_trait_definition(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1485-L1516">get_entity_trait_definition</a>(...) -> GetEntityTraitDefinitionResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1628-L1659">get_entity_trait_definition</a>(...) -> GetEntityTraitDefinitionResponse</code></summary>
 <dl>
 <dd>
 
@@ -14791,7 +15375,7 @@ client.companies.get_entity_trait_definition(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1518-L1562">update_entity_trait_definition</a>(...) -> UpdateEntityTraitDefinitionResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1661-L1705">update_entity_trait_definition</a>(...) -> UpdateEntityTraitDefinitionResponse</code></summary>
 <dl>
 <dd>
 
@@ -14867,7 +15451,7 @@ client.companies.update_entity_trait_definition(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1564-L1595">delete_entity_trait_definition</a>(...) -> DeleteEntityTraitDefinitionResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1707-L1738">delete_entity_trait_definition</a>(...) -> DeleteEntityTraitDefinitionResponse</code></summary>
 <dl>
 <dd>
 
@@ -14926,7 +15510,7 @@ client.companies.delete_entity_trait_definition(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1597-L1628">get_entity_trait_definition_usage</a>(...) -> GetEntityTraitDefinitionUsageResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1740-L1771">get_entity_trait_definition_usage</a>(...) -> GetEntityTraitDefinitionUsageResponse</code></summary>
 <dl>
 <dd>
 
@@ -14985,7 +15569,7 @@ client.companies.get_entity_trait_definition_usage(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1630-L1696">count_entity_trait_definitions</a>(...) -> CountEntityTraitDefinitionsResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1773-L1839">count_entity_trait_definitions</a>(...) -> CountEntityTraitDefinitionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -15102,7 +15686,7 @@ client.companies.count_entity_trait_definitions(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1698-L1745">get_entity_trait_values</a>(...) -> GetEntityTraitValuesResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1841-L1888">get_entity_trait_values</a>(...) -> GetEntityTraitValuesResponse</code></summary>
 <dl>
 <dd>
 
@@ -15188,7 +15772,7 @@ client.companies.get_entity_trait_values(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1747-L1798">count_entity_traits</a>(...) -> CountEntityTraitsResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1890-L1941">count_entity_traits</a>(...) -> CountEntityTraitsResponse</code></summary>
 <dl>
 <dd>
 
@@ -15274,7 +15858,7 @@ client.companies.count_entity_traits(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1800-L1861">list_plan_changes</a>(...) -> ListPlanChangesResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1943-L2004">list_plan_changes</a>(...) -> ListPlanChangesResponse</code></summary>
 <dl>
 <dd>
 
@@ -15380,7 +15964,7 @@ client.companies.list_plan_changes(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1863-L1892">get_plan_change</a>(...) -> GetPlanChangeResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2006-L2035">get_plan_change</a>(...) -> GetPlanChangeResponse</code></summary>
 <dl>
 <dd>
 
@@ -15439,7 +16023,7 @@ client.companies.get_plan_change(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1894-L1955">list_plan_traits</a>(...) -> ListPlanTraitsResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2037-L2098">list_plan_traits</a>(...) -> ListPlanTraitsResponse</code></summary>
 <dl>
 <dd>
 
@@ -15547,7 +16131,7 @@ client.companies.list_plan_traits(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1957-L1986">get_plan_trait</a>(...) -> GetPlanTraitResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2100-L2129">get_plan_trait</a>(...) -> GetPlanTraitResponse</code></summary>
 <dl>
 <dd>
 
@@ -15606,7 +16190,7 @@ client.companies.get_plan_trait(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L1988-L2037">update_plan_traits_bulk</a>(...) -> UpdatePlanTraitsBulkResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2131-L2180">update_plan_traits_bulk</a>(...) -> UpdatePlanTraitsBulkResponse</code></summary>
 <dl>
 <dd>
 
@@ -15688,7 +16272,7 @@ client.companies.update_plan_traits_bulk(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2039-L2100">count_plan_traits</a>(...) -> CountPlanTraitsResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2182-L2243">count_plan_traits</a>(...) -> CountPlanTraitsResponse</code></summary>
 <dl>
 <dd>
 
@@ -15796,7 +16380,7 @@ client.companies.count_plan_traits(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2102-L2153">upsert_user_trait</a>(...) -> UpsertUserTraitResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2245-L2296">upsert_user_trait</a>(...) -> UpsertUserTraitResponse</code></summary>
 <dl>
 <dd>
 
@@ -15858,7 +16442,7 @@ client.companies.upsert_user_trait(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2155-L2232">list_users</a>(...) -> ListUsersResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2298-L2375">list_users</a>(...) -> ListUsersResponse</code></summary>
 <dl>
 <dd>
 
@@ -15982,7 +16566,7 @@ client.companies.list_users(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2234-L2316">upsert_user</a>(...) -> UpsertUserResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2377-L2459">upsert_user</a>(...) -> UpsertUserResponse</code></summary>
 <dl>
 <dd>
 
@@ -16043,7 +16627,7 @@ client.companies.upsert_user(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2318-L2345">get_user</a>(...) -> GetUserResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2461-L2488">get_user</a>(...) -> GetUserResponse</code></summary>
 <dl>
 <dd>
 
@@ -16102,7 +16686,7 @@ client.companies.get_user(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2347-L2376">delete_user</a>(...) -> DeleteUserResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2490-L2519">delete_user</a>(...) -> DeleteUserResponse</code></summary>
 <dl>
 <dd>
 
@@ -16161,7 +16745,7 @@ client.companies.delete_user(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2378-L2443">count_users</a>(...) -> CountUsersResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2521-L2586">count_users</a>(...) -> CountUsersResponse</code></summary>
 <dl>
 <dd>
 
@@ -16267,7 +16851,7 @@ client.companies.count_users(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2445-L2527">create_user</a>(...) -> CreateUserResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2588-L2670">create_user</a>(...) -> CreateUserResponse</code></summary>
 <dl>
 <dd>
 
@@ -16328,7 +16912,7 @@ client.companies.create_user(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2529-L2557">delete_user_by_keys</a>(...) -> DeleteUserByKeysResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2672-L2700">delete_user_by_keys</a>(...) -> DeleteUserByKeysResponse</code></summary>
 <dl>
 <dd>
 
@@ -16389,7 +16973,7 @@ client.companies.delete_user_by_keys(
 </dl>
 </details>
 
-<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2559-L2588">lookup_user</a>(...) -> LookupUserResponse</code></summary>
+<details><summary><code>client.companies.<a href="src/schematic/companies/client.py#L2702-L2731">lookup_user</a>(...) -> LookupUserResponse</code></summary>
 <dl>
 <dd>
 
@@ -19784,7 +20368,7 @@ client.entitlements.get_company_user_usage_metrics(
 </dl>
 </details>
 
-<details><summary><code>client.entitlements.<a href="src/schematic/entitlements/client.py#L1992-L2069">list_company_user_usage</a>(...) -> ListCompanyUserUsageResponse</code></summary>
+<details><summary><code>client.entitlements.<a href="src/schematic/entitlements/client.py#L1992-L2075">list_company_user_usage</a>(...) -> ListCompanyUserUsageResponse</code></summary>
 <dl>
 <dd>
 
@@ -19808,9 +20392,10 @@ client = Schematic(
 
 client.entitlements.list_company_user_usage(
     company_id="company_id",
+    currency="aed",
     end_time=datetime.datetime.fromisoformat("2024-01-15T09:30:00+00:00"),
     feature_id="feature_id",
-    metric="credits",
+    metric="cost",
     limit=1000000,
     offset=1000000,
     start_time=datetime.datetime.fromisoformat("2024-01-15T09:30:00+00:00"),
@@ -19839,6 +20424,14 @@ client.entitlements.list_company_user_usage(
 <dd>
 
 **metric:** `UserUsageMetric` — Which metric to break usage down by
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currency:** `typing.Optional[Currency]` — Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
     
 </dd>
 </dl>
@@ -19898,7 +20491,7 @@ client.entitlements.list_company_user_usage(
 </dl>
 </details>
 
-<details><summary><code>client.entitlements.<a href="src/schematic/entitlements/client.py#L2071-L2148">count_company_user_usage</a>(...) -> CountCompanyUserUsageResponse</code></summary>
+<details><summary><code>client.entitlements.<a href="src/schematic/entitlements/client.py#L2077-L2160">count_company_user_usage</a>(...) -> CountCompanyUserUsageResponse</code></summary>
 <dl>
 <dd>
 
@@ -19922,9 +20515,10 @@ client = Schematic(
 
 client.entitlements.count_company_user_usage(
     company_id="company_id",
+    currency="aed",
     end_time=datetime.datetime.fromisoformat("2024-01-15T09:30:00+00:00"),
     feature_id="feature_id",
-    metric="credits",
+    metric="cost",
     limit=1000000,
     offset=1000000,
     start_time=datetime.datetime.fromisoformat("2024-01-15T09:30:00+00:00"),
@@ -19953,6 +20547,14 @@ client.entitlements.count_company_user_usage(
 <dd>
 
 **metric:** `UserUsageMetric` — Which metric to break usage down by
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currency:** `typing.Optional[Currency]` — Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
     
 </dd>
 </dl>
@@ -20012,7 +20614,7 @@ client.entitlements.count_company_user_usage(
 </dl>
 </details>
 
-<details><summary><code>client.entitlements.<a href="src/schematic/entitlements/client.py#L2150-L2209">get_user_usage_detail</a>(...) -> GetUserUsageDetailResponse</code></summary>
+<details><summary><code>client.entitlements.<a href="src/schematic/entitlements/client.py#L2162-L2221">get_user_usage_detail</a>(...) -> GetUserUsageDetailResponse</code></summary>
 <dl>
 <dd>
 
@@ -20100,7 +20702,7 @@ client.entitlements.get_user_usage_detail(
 </details>
 
 ## plans
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L68-L109">update_company_plans</a>(...) -> UpdateCompanyPlansResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L70-L111">update_company_plans</a>(...) -> UpdateCompanyPlansResponse</code></summary>
 <dl>
 <dd>
 
@@ -20178,7 +20780,7 @@ client.plans.update_company_plans(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L111-L198">list_custom_plan_billings</a>(...) -> ListCustomPlanBillingsResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L113-L200">list_custom_plan_billings</a>(...) -> ListCustomPlanBillingsResponse</code></summary>
 <dl>
 <dd>
 
@@ -20313,7 +20915,7 @@ client.plans.list_custom_plan_billings(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L200-L238">mark_custom_plan_billing_paid</a>(...) -> MarkCustomPlanBillingPaidResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L202-L240">mark_custom_plan_billing_paid</a>(...) -> MarkCustomPlanBillingPaidResponse</code></summary>
 <dl>
 <dd>
 
@@ -20383,7 +20985,7 @@ client.plans.mark_custom_plan_billing_paid(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L240-L313">retry_custom_plan_billing</a>(...) -> RetryCustomPlanBillingResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L242-L315">retry_custom_plan_billing</a>(...) -> RetryCustomPlanBillingResponse</code></summary>
 <dl>
 <dd>
 
@@ -20507,7 +21109,7 @@ client.plans.retry_custom_plan_billing(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L315-L370">create_custom_plan</a>(...) -> CreateCustomPlanResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L317-L372">create_custom_plan</a>(...) -> CreateCustomPlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -20607,7 +21209,7 @@ client.plans.create_custom_plan(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L372-L518">list_plans</a>(...) -> ListPlansResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L374-L520">list_plans</a>(...) -> ListPlansResponse</code></summary>
 <dl>
 <dd>
 
@@ -20839,7 +21441,7 @@ client.plans.list_plans(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L520-L563">create_plan</a>(...) -> CreatePlanResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L522-L565">create_plan</a>(...) -> CreatePlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -20899,7 +21501,7 @@ client.plans.create_plan(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L565-L602">get_plan</a>(...) -> GetPlanResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L567-L604">get_plan</a>(...) -> GetPlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -20967,7 +21569,7 @@ client.plans.get_plan(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L604-L648">update_plan</a>(...) -> UpdatePlanResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L606-L650">update_plan</a>(...) -> UpdatePlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -21035,7 +21637,7 @@ client.plans.update_plan(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L650-L679">delete_plan</a>(...) -> DeletePlanResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L652-L681">delete_plan</a>(...) -> DeletePlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -21094,7 +21696,7 @@ client.plans.delete_plan(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L681-L778">upsert_billing_product_plan</a>(...) -> UpsertBillingProductPlanResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L683-L780">upsert_billing_product_plan</a>(...) -> UpsertBillingProductPlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -21163,7 +21765,7 @@ client.plans.upsert_billing_product_plan(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L780-L841">upsert_plan_for_billing_product</a>(...) -> UpsertPlanForBillingProductResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L782-L843">upsert_plan_for_billing_product</a>(...) -> UpsertPlanForBillingProductResponse</code></summary>
 <dl>
 <dd>
 
@@ -21273,7 +21875,7 @@ client.plans.upsert_plan_for_billing_product(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L843-L892">list_billing_product_match_companies</a>(...) -> ListBillingProductMatchCompaniesResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L845-L894">list_billing_product_match_companies</a>(...) -> ListBillingProductMatchCompaniesResponse</code></summary>
 <dl>
 <dd>
 
@@ -21359,7 +21961,7 @@ client.plans.list_billing_product_match_companies(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L894-L943">count_billing_product_match_companies</a>(...) -> CountBillingProductMatchCompaniesResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L896-L945">count_billing_product_match_companies</a>(...) -> CountBillingProductMatchCompaniesResponse</code></summary>
 <dl>
 <dd>
 
@@ -21445,7 +22047,7 @@ client.plans.count_billing_product_match_companies(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L945-L1091">count_plans</a>(...) -> CountPlansResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L947-L1093">count_plans</a>(...) -> CountPlansResponse</code></summary>
 <dl>
 <dd>
 
@@ -21677,7 +22279,7 @@ client.plans.count_plans(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1093-L1130">list_plan_issues</a>(...) -> ListPlanIssuesResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1095-L1132">list_plan_issues</a>(...) -> ListPlanIssuesResponse</code></summary>
 <dl>
 <dd>
 
@@ -21745,7 +22347,7 @@ client.plans.list_plan_issues(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1132-L1170">delete_plan_version</a>(...) -> DeletePlanVersionResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1134-L1172">delete_plan_version</a>(...) -> DeletePlanVersionResponse</code></summary>
 <dl>
 <dd>
 
@@ -21813,7 +22415,7 @@ client.plans.delete_plan_version(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1172-L1211">get_plan_version_diff</a>(...) -> GetPlanVersionDiffResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1174-L1213">get_plan_version_diff</a>(...) -> GetPlanVersionDiffResponse</code></summary>
 <dl>
 <dd>
 
@@ -21881,7 +22483,78 @@ client.plans.get_plan_version_diff(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1213-L1368">publish_plan_version</a>(...) -> PublishPlanVersionResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1215-L1375">preview_native_publish</a>(...) -> PreviewNativePublishResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.plans.preview_native_publish(
+    plan_version_id="plan_version_id",
+    excluded_company_ids=[
+        "excluded_company_ids"
+    ],
+    migration_strategy="end_of_billing_period",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**plan_version_id:** `str` — plan_version_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `PublishPlanVersionRequestBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1377-L1537">publish_plan_version</a>(...) -> PublishPlanVersionResponse</code></summary>
 <dl>
 <dd>
 
@@ -21952,7 +22625,7 @@ client.plans.publish_plan_version(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1370-L1525">preview_publish_plan_version</a>(...) -> PreviewPublishPlanVersionResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1539-L1699">preview_publish_plan_version</a>(...) -> PreviewPublishPlanVersionResponse</code></summary>
 <dl>
 <dd>
 
@@ -23377,7 +24050,7 @@ client.dataexports.list_data_exports(
 </dl>
 </details>
 
-<details><summary><code>client.dataexports.<a href="src/schematic/dataexports/client.py#L84-L127">create_data_export</a>(...) -> CreateDataExportResponse</code></summary>
+<details><summary><code>client.dataexports.<a href="src/schematic/dataexports/client.py#L84-L132">create_data_export</a>(...) -> CreateDataExportResponse</code></summary>
 <dl>
 <dd>
 
@@ -23441,6 +24114,14 @@ client.dataexports.create_data_export(
 <dl>
 <dd>
 
+**notification_email_recipient_email_addresses:** `typing.Optional[typing.List[str]]` — Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -23453,7 +24134,7 @@ client.dataexports.create_data_export(
 </dl>
 </details>
 
-<details><summary><code>client.dataexports.<a href="src/schematic/dataexports/client.py#L129-L158">get_data_export</a>(...) -> GetDataExportResponse</code></summary>
+<details><summary><code>client.dataexports.<a href="src/schematic/dataexports/client.py#L134-L163">get_data_export</a>(...) -> GetDataExportResponse</code></summary>
 <dl>
 <dd>
 
@@ -23512,7 +24193,7 @@ client.dataexports.get_data_export(
 </dl>
 </details>
 
-<details><summary><code>client.dataexports.<a href="src/schematic/dataexports/client.py#L160-L189">get_data_export_artifact</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.dataexports.<a href="src/schematic/dataexports/client.py#L165-L194">get_data_export_artifact</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -26809,7 +27490,7 @@ client.insights.get_environment_trait_usage_time_series(
 </details>
 
 ## integrationsapi
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L48-L77">run_integration</a>(...) -> RunIntegrationResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L52-L81">run_integration</a>(...) -> RunIntegrationResponse</code></summary>
 <dl>
 <dd>
 
@@ -26868,7 +27549,7 @@ client.integrationsapi.run_integration(
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L79-L145">list_integrations</a>(...) -> ListIntegrationsResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L83-L149">list_integrations</a>(...) -> ListIntegrationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -26983,7 +27664,7 @@ client.integrationsapi.list_integrations(
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L147-L176">get_integration_webhook_url</a>(...) -> GetIntegrationWebhookUrlResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L151-L180">get_integration_webhook_url</a>(...) -> GetIntegrationWebhookUrlResponse</code></summary>
 <dl>
 <dd>
 
@@ -27042,7 +27723,7 @@ client.integrationsapi.get_integration_webhook_url(
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L178-L232">install_integration</a>(...) -> InstallIntegrationResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L182-L236">install_integration</a>(...) -> InstallIntegrationResponse</code></summary>
 <dl>
 <dd>
 
@@ -27101,7 +27782,7 @@ client.integrationsapi.install_integration(
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L234-L276">start_data_import</a>(...) -> StartDataImportResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L238-L280">start_data_import</a>(...) -> StartDataImportResponse</code></summary>
 <dl>
 <dd>
 
@@ -27176,7 +27857,7 @@ client.integrationsapi.start_data_import(
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L278-L302">load_sample_data_set</a>() -> LoadSampleDataSetResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L282-L306">load_sample_data_set</a>() -> LoadSampleDataSetResponse</code></summary>
 <dl>
 <dd>
 
@@ -27225,7 +27906,64 @@ client.integrationsapi.load_sample_data_set()
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L304-L328">get_stripe_sandbox_claim_link</a>() -> GetStripeSandboxClaimLinkResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L308-L337">set_stripe_payments_only</a>(...) -> SetStripePaymentsOnlyResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.integrationsapi.set_stripe_payments_only()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**payments_only:** `typing.Optional[bool]` — True to have Stripe only collect payments on the invoices Schematic issues. False to have Stripe bill as well.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L339-L363">get_stripe_sandbox_claim_link</a>() -> GetStripeSandboxClaimLinkResponse</code></summary>
 <dl>
 <dd>
 
@@ -27274,7 +28012,7 @@ client.integrationsapi.get_stripe_sandbox_claim_link()
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L330-L354">get_stripe_sandbox_keys</a>() -> GetStripeSandboxKeysResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L365-L389">get_stripe_sandbox_keys</a>() -> GetStripeSandboxKeysResponse</code></summary>
 <dl>
 <dd>
 
@@ -27323,7 +28061,7 @@ client.integrationsapi.get_stripe_sandbox_keys()
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L356-L384">claim_stripe_sandbox_keys</a>(...) -> ClaimStripeSandboxKeysResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L391-L419">claim_stripe_sandbox_keys</a>(...) -> ClaimStripeSandboxKeysResponse</code></summary>
 <dl>
 <dd>
 
@@ -27382,7 +28120,7 @@ client.integrationsapi.claim_stripe_sandbox_keys(
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L386-L440">assume_stripe_installed</a>(...) -> AssumeStripeInstalledResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L421-L475">assume_stripe_installed</a>(...) -> AssumeStripeInstalledResponse</code></summary>
 <dl>
 <dd>
 
@@ -27441,7 +28179,7 @@ client.integrationsapi.assume_stripe_installed(
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L442-L496">install_stripe</a>(...) -> InstallStripeResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L477-L531">install_stripe</a>(...) -> InstallStripeResponse</code></summary>
 <dl>
 <dd>
 
@@ -27500,7 +28238,7 @@ client.integrationsapi.install_stripe(
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L498-L540">install_stripe_claimable_sandbox</a>(...) -> InstallStripeClaimableSandboxResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L533-L575">install_stripe_claimable_sandbox</a>(...) -> InstallStripeClaimableSandboxResponse</code></summary>
 <dl>
 <dd>
 
@@ -27583,7 +28321,7 @@ client.integrationsapi.install_stripe_claimable_sandbox(
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L542-L566">list_stripe_sandbox_countries</a>() -> ListStripeSandboxCountriesResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L577-L601">list_stripe_sandbox_countries</a>() -> ListStripeSandboxCountriesResponse</code></summary>
 <dl>
 <dd>
 
@@ -27632,7 +28370,7 @@ client.integrationsapi.list_stripe_sandbox_countries()
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L568-L597">uninstall_integration</a>(...) -> UninstallIntegrationResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L603-L632">uninstall_integration</a>(...) -> UninstallIntegrationResponse</code></summary>
 <dl>
 <dd>
 
@@ -27691,7 +28429,7 @@ client.integrationsapi.uninstall_integration(
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L599-L623">get_zuora_callout_signing_secret</a>() -> GetZuoraCalloutSigningSecretResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L634-L658">get_zuora_callout_signing_secret</a>() -> GetZuoraCalloutSigningSecretResponse</code></summary>
 <dl>
 <dd>
 
@@ -27740,7 +28478,202 @@ client.integrationsapi.get_zuora_callout_signing_secret()
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L625-L649">get_zuora_connection_health</a>() -> GetZuoraConnectionHealthResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L660-L699">list_zuora_credit_bundle_mappings</a>(...) -> ListZuoraCreditBundleMappingsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.integrationsapi.list_zuora_credit_bundle_mappings(
+    limit=1000000,
+    offset=1000000,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — Page limit (default 100)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**offset:** `typing.Optional[int]` — Page offset (default 0)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L701-L736">upsert_zuora_credit_bundle_mapping</a>(...) -> UpsertZuoraCreditBundleMappingResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.integrationsapi.upsert_zuora_credit_bundle_mapping(
+    credit_bundle_id="credit_bundle_id",
+    rate_plan_id="rate_plan_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**credit_bundle_id:** `str` — The credit bundle a payment for the rate plan grants
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rate_plan_id:** `str` — ID of the Zuora product rate plan the credit pack is sold as
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L738-L767">delete_zuora_credit_bundle_mapping</a>(...) -> DeleteZuoraCreditBundleMappingResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from schematic import Schematic
+from schematic.environment import SchematicEnvironment
+
+client = Schematic(
+    api_key="<value>",
+    environment=SchematicEnvironment.DEFAULT,
+)
+
+client.integrationsapi.delete_zuora_credit_bundle_mapping(
+    mapping_id="mapping_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**mapping_id:** `str` — mapping_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L769-L793">get_zuora_connection_health</a>() -> GetZuoraConnectionHealthResponse</code></summary>
 <dl>
 <dd>
 
@@ -27789,7 +28722,7 @@ client.integrationsapi.get_zuora_connection_health()
 </dl>
 </details>
 
-<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L651-L675">get_zuora_notifications</a>() -> GetZuoraNotificationsResponse</code></summary>
+<details><summary><code>client.integrationsapi.<a href="src/schematic/integrationsapi/client.py#L795-L819">get_zuora_notifications</a>() -> GetZuoraNotificationsResponse</code></summary>
 <dl>
 <dd>
 

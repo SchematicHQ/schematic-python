@@ -15,7 +15,7 @@ class RenewalDestinationRequestBody(UniversalBaseModel):
 
     plan_id: str = pydantic.Field()
     """
-    A published standard base plan in the plan group, priced in the custom plan's currency.
+    A published standard base plan, priced in the custom plan's currency.
     """
 
     if IS_PYDANTIC_V2:

@@ -87,6 +87,7 @@ class DataexportsClient:
         export_type: DataExportType,
         output_file_type: DataExportOutputFileType,
         metadata: typing.Optional[DataExportMetadata] = OMIT,
+        notification_email_recipient_email_addresses: typing.Optional[typing.Sequence[str]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateDataExportResponse:
         """
@@ -97,6 +98,9 @@ class DataexportsClient:
         output_file_type : DataExportOutputFileType
 
         metadata : typing.Optional[DataExportMetadata]
+
+        notification_email_recipient_email_addresses : typing.Optional[typing.Sequence[str]]
+            Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -122,6 +126,7 @@ class DataexportsClient:
             export_type=export_type,
             output_file_type=output_file_type,
             metadata=metadata,
+            notification_email_recipient_email_addresses=notification_email_recipient_email_addresses,
             request_options=request_options,
         )
         return _response.data
@@ -267,6 +272,7 @@ class AsyncDataexportsClient:
         export_type: DataExportType,
         output_file_type: DataExportOutputFileType,
         metadata: typing.Optional[DataExportMetadata] = OMIT,
+        notification_email_recipient_email_addresses: typing.Optional[typing.Sequence[str]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateDataExportResponse:
         """
@@ -277,6 +283,9 @@ class AsyncDataexportsClient:
         output_file_type : DataExportOutputFileType
 
         metadata : typing.Optional[DataExportMetadata]
+
+        notification_email_recipient_email_addresses : typing.Optional[typing.Sequence[str]]
+            Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -310,6 +319,7 @@ class AsyncDataexportsClient:
             export_type=export_type,
             output_file_type=output_file_type,
             metadata=metadata,
+            notification_email_recipient_email_addresses=notification_email_recipient_email_addresses,
             request_options=request_options,
         )
         return _response.data

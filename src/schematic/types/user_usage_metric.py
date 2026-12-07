@@ -2,4 +2,4 @@
 
 import typing
 
-UserUsageMetric = typing.Union[typing.Literal["credits", "feature"], typing.Any]
+UserUsageMetric = typing.Union[typing.Literal["cost", "credits", "feature"], typing.Any]

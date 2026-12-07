@@ -18,7 +18,7 @@ class UpsertDiscountRequestBody(UniversalBaseModel):
 
     applies_to: DiscountTarget = pydantic.Field()
     """
-    What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+    What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.
     """
 
     currency: typing.Optional[Currency] = pydantic.Field(default=None)
@@ -38,6 +38,11 @@ class UpsertDiscountRequestBody(UniversalBaseModel):
     """
 
     kind: DiscountKind
+    line_key: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    For a discount on one line, the line: feature:<feature_id> for the plan's line for that feature, such as seats, addon:<add_on_id> for an add-on's price, one-time charges included, credit:<credit_id>:grant_billed for the plan's grant of a credit billed per credit, or credit:<credit_id>:arrears for that credit's usage billed in arrears past its grant. It follows the subscription through plan changes.
+    """
+
     name: str
     percent_off: typing.Optional[float] = pydantic.Field(default=None)
     """

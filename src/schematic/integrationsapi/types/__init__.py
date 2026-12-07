@@ -8,6 +8,7 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .assume_stripe_installed_response import AssumeStripeInstalledResponse
     from .claim_stripe_sandbox_keys_response import ClaimStripeSandboxKeysResponse
+    from .delete_zuora_credit_bundle_mapping_response import DeleteZuoraCreditBundleMappingResponse
     from .get_integration_webhook_url_response import GetIntegrationWebhookUrlResponse
     from .get_stripe_sandbox_claim_link_response import GetStripeSandboxClaimLinkResponse
     from .get_stripe_sandbox_keys_response import GetStripeSandboxKeysResponse
@@ -20,13 +21,18 @@ if typing.TYPE_CHECKING:
     from .list_integrations_params import ListIntegrationsParams
     from .list_integrations_response import ListIntegrationsResponse
     from .list_stripe_sandbox_countries_response import ListStripeSandboxCountriesResponse
+    from .list_zuora_credit_bundle_mappings_params import ListZuoraCreditBundleMappingsParams
+    from .list_zuora_credit_bundle_mappings_response import ListZuoraCreditBundleMappingsResponse
     from .load_sample_data_set_response import LoadSampleDataSetResponse
     from .run_integration_response import RunIntegrationResponse
+    from .set_stripe_payments_only_response import SetStripePaymentsOnlyResponse
     from .start_data_import_response import StartDataImportResponse
     from .uninstall_integration_response import UninstallIntegrationResponse
+    from .upsert_zuora_credit_bundle_mapping_response import UpsertZuoraCreditBundleMappingResponse
 _dynamic_imports: typing.Dict[str, str] = {
     "AssumeStripeInstalledResponse": ".assume_stripe_installed_response",
     "ClaimStripeSandboxKeysResponse": ".claim_stripe_sandbox_keys_response",
+    "DeleteZuoraCreditBundleMappingResponse": ".delete_zuora_credit_bundle_mapping_response",
     "GetIntegrationWebhookUrlResponse": ".get_integration_webhook_url_response",
     "GetStripeSandboxClaimLinkResponse": ".get_stripe_sandbox_claim_link_response",
     "GetStripeSandboxKeysResponse": ".get_stripe_sandbox_keys_response",
@@ -39,10 +45,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListIntegrationsParams": ".list_integrations_params",
     "ListIntegrationsResponse": ".list_integrations_response",
     "ListStripeSandboxCountriesResponse": ".list_stripe_sandbox_countries_response",
+    "ListZuoraCreditBundleMappingsParams": ".list_zuora_credit_bundle_mappings_params",
+    "ListZuoraCreditBundleMappingsResponse": ".list_zuora_credit_bundle_mappings_response",
     "LoadSampleDataSetResponse": ".load_sample_data_set_response",
     "RunIntegrationResponse": ".run_integration_response",
+    "SetStripePaymentsOnlyResponse": ".set_stripe_payments_only_response",
     "StartDataImportResponse": ".start_data_import_response",
     "UninstallIntegrationResponse": ".uninstall_integration_response",
+    "UpsertZuoraCreditBundleMappingResponse": ".upsert_zuora_credit_bundle_mapping_response",
 }
 
 
@@ -70,6 +80,7 @@ def __dir__():
 __all__ = [
     "AssumeStripeInstalledResponse",
     "ClaimStripeSandboxKeysResponse",
+    "DeleteZuoraCreditBundleMappingResponse",
     "GetIntegrationWebhookUrlResponse",
     "GetStripeSandboxClaimLinkResponse",
     "GetStripeSandboxKeysResponse",
@@ -82,8 +93,12 @@ __all__ = [
     "ListIntegrationsParams",
     "ListIntegrationsResponse",
     "ListStripeSandboxCountriesResponse",
+    "ListZuoraCreditBundleMappingsParams",
+    "ListZuoraCreditBundleMappingsResponse",
     "LoadSampleDataSetResponse",
     "RunIntegrationResponse",
+    "SetStripePaymentsOnlyResponse",
     "StartDataImportResponse",
     "UninstallIntegrationResponse",
+    "UpsertZuoraCreditBundleMappingResponse",
 ]

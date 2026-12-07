@@ -34,6 +34,8 @@ if typing.TYPE_CHECKING:
     from .get_company_native_subscription_response import GetCompanyNativeSubscriptionResponse
     from .get_company_trial_response import GetCompanyTrialResponse
     from .get_company_upcoming_invoices_response import GetCompanyUpcomingInvoicesResponse
+    from .get_discount_response import GetDiscountResponse
+    from .get_discount_usage_response import GetDiscountUsageResponse
     from .list_billing_invoices_params import ListBillingInvoicesParams
     from .list_billing_invoices_response import ListBillingInvoicesResponse
     from .list_billing_prices_params import ListBillingPricesParams
@@ -57,6 +59,7 @@ if typing.TYPE_CHECKING:
     from .list_payment_methods_params import ListPaymentMethodsParams
     from .list_payment_methods_response import ListPaymentMethodsResponse
     from .mark_billing_invoice_paid_response import MarkBillingInvoicePaidResponse
+    from .move_stripe_to_default_plan_response import MoveStripeToDefaultPlanResponse
     from .move_to_default_plan_response import MoveToDefaultPlanResponse
     from .reissue_native_invoice_link_response import ReissueNativeInvoiceLinkResponse
     from .revoke_native_invoice_link_response import RevokeNativeInvoiceLinkResponse
@@ -104,6 +107,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetCompanyNativeSubscriptionResponse": ".get_company_native_subscription_response",
     "GetCompanyTrialResponse": ".get_company_trial_response",
     "GetCompanyUpcomingInvoicesResponse": ".get_company_upcoming_invoices_response",
+    "GetDiscountResponse": ".get_discount_response",
+    "GetDiscountUsageResponse": ".get_discount_usage_response",
     "ListBillingInvoicesParams": ".list_billing_invoices_params",
     "ListBillingInvoicesResponse": ".list_billing_invoices_response",
     "ListBillingPricesParams": ".list_billing_prices_params",
@@ -127,6 +132,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListPaymentMethodsParams": ".list_payment_methods_params",
     "ListPaymentMethodsResponse": ".list_payment_methods_response",
     "MarkBillingInvoicePaidResponse": ".mark_billing_invoice_paid_response",
+    "MoveStripeToDefaultPlanResponse": ".move_stripe_to_default_plan_response",
     "MoveToDefaultPlanResponse": ".move_to_default_plan_response",
     "ReissueNativeInvoiceLinkResponse": ".reissue_native_invoice_link_response",
     "RevokeNativeInvoiceLinkResponse": ".revoke_native_invoice_link_response",
@@ -198,6 +204,8 @@ __all__ = [
     "GetCompanyNativeSubscriptionResponse",
     "GetCompanyTrialResponse",
     "GetCompanyUpcomingInvoicesResponse",
+    "GetDiscountResponse",
+    "GetDiscountUsageResponse",
     "ListBillingInvoicesParams",
     "ListBillingInvoicesResponse",
     "ListBillingPricesParams",
@@ -221,6 +229,7 @@ __all__ = [
     "ListPaymentMethodsParams",
     "ListPaymentMethodsResponse",
     "MarkBillingInvoicePaidResponse",
+    "MoveStripeToDefaultPlanResponse",
     "MoveToDefaultPlanResponse",
     "ReissueNativeInvoiceLinkResponse",
     "RevokeNativeInvoiceLinkResponse",

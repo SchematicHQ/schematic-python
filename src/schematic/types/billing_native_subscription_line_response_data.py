@@ -5,6 +5,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .billing_native_included_credit_response_data import BillingNativeIncludedCreditResponseData
 from .billing_product_price_interval import BillingProductPriceInterval
 from .billing_tiers_mode import BillingTiersMode
 from .charge_timing import ChargeTiming
@@ -46,7 +47,17 @@ class BillingNativeSubscriptionLineResponseData(UniversalBaseModel):
     """
 
     id: str
+    included_credits: typing.List[BillingNativeIncludedCreditResponseData] = pydantic.Field()
+    """
+    The credits the plan grants inside its price, which are no line of their own. Empty except on the base line.
+    """
+
     kind: LineKind
+    line_key: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    What a discount on just this line names it by: feature:<feature_id>, addon:<add_on_id> or credit:<credit_id>:grant_billed. Null on the plan's own price.
+    """
+
     quantity: int
     source_id: str = pydantic.Field()
     """

@@ -22,7 +22,6 @@ class DataExportMetadata_AuditLog(UniversalBaseModel):
     export_type: typing.Literal["audit-log"] = "audit-log"
     actor_type: typing.Optional[str] = None
     end_time: typing.Optional[dt.datetime] = None
-    notification_email_recipient_email_addresses: typing.Optional[typing.List[str]] = None
     q: typing.Optional[str] = None
     start_time: typing.Optional[dt.datetime] = None
 
@@ -46,7 +45,6 @@ class DataExportMetadata_CompanyFeatureUsage(UniversalBaseModel):
     feature_ids: typing.Optional[typing.List[str]] = None
     has_scheduled_downgrade: typing.Optional[bool] = None
     monetized_subscriptions: typing.Optional[bool] = None
-    notification_email_recipient_email_addresses: typing.Optional[typing.List[str]] = None
     plan_id: typing.Optional[str] = None
     plan_ids: typing.Optional[typing.List[str]] = None
     plan_version_id: typing.Optional[str] = None
@@ -77,7 +75,6 @@ class DataExportMetadata_CreditBalance(UniversalBaseModel):
     export_type: typing.Literal["credit-balance"] = "credit-balance"
     billing_credit_id: typing.Optional[str] = None
     company_id: typing.Optional[str] = None
-    notification_email_recipient_email_addresses: typing.Optional[typing.List[str]] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -96,7 +93,6 @@ class DataExportMetadata_CreditLedger(UniversalBaseModel):
     end_time: typing.Optional[dt.datetime] = None
     event_type: typing.Optional[CreditLedgerExportMetadataEventType] = None
     feature_id: typing.Optional[str] = None
-    notification_email_recipient_email_addresses: typing.Optional[typing.List[str]] = None
     source_event_id: typing.Optional[str] = None
     start_time: typing.Optional[dt.datetime] = None
 
@@ -117,7 +113,6 @@ class DataExportMetadata_Event(UniversalBaseModel):
     event_subtype: typing.Optional[str] = None
     event_types: typing.Optional[typing.List[EventExportMetadataEventTypesItem]] = None
     flag_id: typing.Optional[str] = None
-    notification_email_recipient_email_addresses: typing.Optional[typing.List[str]] = None
     start_time: typing.Optional[dt.datetime] = None
     user_id: typing.Optional[str] = None
 
@@ -137,7 +132,6 @@ class DataExportMetadata_User(UniversalBaseModel):
     entity_key_definition_ids: typing.Optional[typing.List[str]] = None
     entity_trait_definition_ids: typing.Optional[typing.List[str]] = None
     ids: typing.Optional[typing.List[str]] = None
-    notification_email_recipient_email_addresses: typing.Optional[typing.List[str]] = None
     plan_id: typing.Optional[str] = None
     q: typing.Optional[str] = None
 

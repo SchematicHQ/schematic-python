@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .billing_subscription_view import BillingSubscriptionView
 from .company_billing_profile_response_data import CompanyBillingProfileResponseData
 from .company_event_period_metrics_response_data import CompanyEventPeriodMetricsResponseData
+from .company_parent_response_data import CompanyParentResponseData
 from .company_plan_with_billing_sub_view import CompanyPlanWithBillingSubView
 from .custom_plan_billing_response_data import CustomPlanBillingResponseData
 from .entity_key_detail_response_data import EntityKeyDetailResponseData
@@ -18,6 +19,7 @@ from .payment_method_response_data import PaymentMethodResponseData
 from .pending_migration_response_data import PendingMigrationResponseData
 from .rule import Rule
 from .scheduled_downgrade_response_data import ScheduledDowngradeResponseData
+from .subscription_conflict_response_data import SubscriptionConflictResponseData
 
 
 class CompanyDetailResponseData(UniversalBaseModel):
@@ -28,6 +30,16 @@ class CompanyDetailResponseData(UniversalBaseModel):
     billing_profiles: typing.Optional[typing.List[CompanyBillingProfileResponseData]] = None
     billing_subscription: typing.Optional[BillingSubscriptionView] = None
     billing_subscriptions: typing.List[BillingSubscriptionView]
+    children_count: int = pydantic.Field()
+    """
+    How many companies have this company as their parent.
+    """
+
+    company_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    A label for the kind of company this is, such as account or store.
+    """
+
     created_at: dt.datetime
     custom_plan_billings: typing.List[CustomPlanBillingResponseData]
     default_payment_method: typing.Optional[PaymentMethodResponseData] = None
@@ -40,12 +52,24 @@ class CompanyDetailResponseData(UniversalBaseModel):
     logo_url: typing.Optional[str] = None
     metrics: typing.List[CompanyEventPeriodMetricsResponseData]
     name: str
+    parent: typing.Optional[CompanyParentResponseData] = pydantic.Field(default=None)
+    """
+    The company this company belongs to. Null when it has no parent.
+    """
+
     payment_methods: typing.List[PaymentMethodResponseData]
     pending_migration: typing.Optional[PendingMigrationResponseData] = None
     plan: typing.Optional[CompanyPlanWithBillingSubView] = None
     plans: typing.List[GenericPreviewObject]
     rules: typing.List[Rule]
     scheduled_downgrade: typing.Optional[ScheduledDowngradeResponseData] = None
+    subscription_conflicts: typing.Optional[typing.List[SubscriptionConflictResponseData]] = pydantic.Field(
+        default=None
+    )
+    """
+    What the company's subscriptions disagree on, such as two base plans. Absent when they agree.
+    """
+
     traits: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
     """
     A map of trait names to trait values

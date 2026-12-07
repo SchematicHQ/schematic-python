@@ -9,6 +9,7 @@ if typing.TYPE_CHECKING:
     from .types import (
         AssumeStripeInstalledResponse,
         ClaimStripeSandboxKeysResponse,
+        DeleteZuoraCreditBundleMappingResponse,
         GetIntegrationWebhookUrlResponse,
         GetStripeSandboxClaimLinkResponse,
         GetStripeSandboxKeysResponse,
@@ -21,14 +22,19 @@ if typing.TYPE_CHECKING:
         ListIntegrationsParams,
         ListIntegrationsResponse,
         ListStripeSandboxCountriesResponse,
+        ListZuoraCreditBundleMappingsParams,
+        ListZuoraCreditBundleMappingsResponse,
         LoadSampleDataSetResponse,
         RunIntegrationResponse,
+        SetStripePaymentsOnlyResponse,
         StartDataImportResponse,
         UninstallIntegrationResponse,
+        UpsertZuoraCreditBundleMappingResponse,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "AssumeStripeInstalledResponse": ".types",
     "ClaimStripeSandboxKeysResponse": ".types",
+    "DeleteZuoraCreditBundleMappingResponse": ".types",
     "GetIntegrationWebhookUrlResponse": ".types",
     "GetStripeSandboxClaimLinkResponse": ".types",
     "GetStripeSandboxKeysResponse": ".types",
@@ -41,10 +47,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListIntegrationsParams": ".types",
     "ListIntegrationsResponse": ".types",
     "ListStripeSandboxCountriesResponse": ".types",
+    "ListZuoraCreditBundleMappingsParams": ".types",
+    "ListZuoraCreditBundleMappingsResponse": ".types",
     "LoadSampleDataSetResponse": ".types",
     "RunIntegrationResponse": ".types",
+    "SetStripePaymentsOnlyResponse": ".types",
     "StartDataImportResponse": ".types",
     "UninstallIntegrationResponse": ".types",
+    "UpsertZuoraCreditBundleMappingResponse": ".types",
 }
 
 
@@ -72,6 +82,7 @@ def __dir__():
 __all__ = [
     "AssumeStripeInstalledResponse",
     "ClaimStripeSandboxKeysResponse",
+    "DeleteZuoraCreditBundleMappingResponse",
     "GetIntegrationWebhookUrlResponse",
     "GetStripeSandboxClaimLinkResponse",
     "GetStripeSandboxKeysResponse",
@@ -84,8 +95,12 @@ __all__ = [
     "ListIntegrationsParams",
     "ListIntegrationsResponse",
     "ListStripeSandboxCountriesResponse",
+    "ListZuoraCreditBundleMappingsParams",
+    "ListZuoraCreditBundleMappingsResponse",
     "LoadSampleDataSetResponse",
     "RunIntegrationResponse",
+    "SetStripePaymentsOnlyResponse",
     "StartDataImportResponse",
     "UninstallIntegrationResponse",
+    "UpsertZuoraCreditBundleMappingResponse",
 ]

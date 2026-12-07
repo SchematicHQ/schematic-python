@@ -34,11 +34,6 @@ class CreditLedgerExportMetadata(UniversalBaseModel):
     Restrict the export to ledger entries for this feature ID (starting with 'feat_')
     """
 
-    notification_email_recipient_email_addresses: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
-    """
-    Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-    """
-
     source_event_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Restrict the export to ledger entries drawn by this track or inference event, using the event ID that POST /events returned for it

@@ -16,6 +16,11 @@ class BillingSettingsResponseData(UniversalBaseModel):
     Where a payer's reply to an invoice email goes. Null until set, and Schematic sends no invoice email while it is null.
     """
 
+    schematic_billing_enabled: bool = pydantic.Field()
+    """
+    Whether Schematic can bill new plans in this environment.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

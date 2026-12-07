@@ -6,10 +6,21 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .currency import Currency
+from .discount_target import DiscountTarget
 
 
 class PreviewSubscriptionDiscountResponseData(UniversalBaseModel):
     amount_off: typing.Optional[int] = None
+    amount_off_per_period: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    For a discount Schematic bills, what it takes off a full period of the lines it reduces, in minor units. Usage billed in arrears is left out.
+    """
+
+    applies_to: typing.Optional[DiscountTarget] = pydantic.Field(default=None)
+    """
+    For a discount Schematic bills, what it reduces: the plan base price, one line, or the whole subscription.
+    """
+
     coupon_name: str
     currency: typing.Optional[Currency] = None
     customer_facing_code: typing.Optional[str] = None
@@ -17,6 +28,11 @@ class PreviewSubscriptionDiscountResponseData(UniversalBaseModel):
     duration_in_months: typing.Optional[int] = None
     ended_at: typing.Optional[dt.datetime] = None
     is_active: bool
+    line_key: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    For a discount Schematic bills on one line, the line: feature:<feature_id>, addon:<add_on_id>, credit:<credit_id>:grant_billed or credit:<credit_id>:arrears.
+    """
+
     percent_off: typing.Optional[float] = None
     promo_code_external_id: typing.Optional[str] = None
     started_at: dt.datetime

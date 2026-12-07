@@ -6,6 +6,7 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .clear_company_parent_response import ClearCompanyParentResponse
     from .count_companies_params import CountCompaniesParams
     from .count_companies_response import CountCompaniesResponse
     from .count_entity_key_definitions_params import CountEntityKeyDefinitionsParams
@@ -69,6 +70,7 @@ if typing.TYPE_CHECKING:
     from .lookup_company_response import LookupCompanyResponse
     from .lookup_user_params import LookupUserParams
     from .lookup_user_response import LookupUserResponse
+    from .set_company_parent_response import SetCompanyParentResponse
     from .update_billing_entity_settings_response import UpdateBillingEntitySettingsResponse
     from .update_entity_trait_definition_response import UpdateEntityTraitDefinitionResponse
     from .update_plan_traits_bulk_response import UpdatePlanTraitsBulkResponse
@@ -77,6 +79,7 @@ if typing.TYPE_CHECKING:
     from .upsert_user_response import UpsertUserResponse
     from .upsert_user_trait_response import UpsertUserTraitResponse
 _dynamic_imports: typing.Dict[str, str] = {
+    "ClearCompanyParentResponse": ".clear_company_parent_response",
     "CountCompaniesParams": ".count_companies_params",
     "CountCompaniesResponse": ".count_companies_response",
     "CountEntityKeyDefinitionsParams": ".count_entity_key_definitions_params",
@@ -140,6 +143,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LookupCompanyResponse": ".lookup_company_response",
     "LookupUserParams": ".lookup_user_params",
     "LookupUserResponse": ".lookup_user_response",
+    "SetCompanyParentResponse": ".set_company_parent_response",
     "UpdateBillingEntitySettingsResponse": ".update_billing_entity_settings_response",
     "UpdateEntityTraitDefinitionResponse": ".update_entity_trait_definition_response",
     "UpdatePlanTraitsBulkResponse": ".update_plan_traits_bulk_response",
@@ -172,6 +176,7 @@ def __dir__():
 
 
 __all__ = [
+    "ClearCompanyParentResponse",
     "CountCompaniesParams",
     "CountCompaniesResponse",
     "CountEntityKeyDefinitionsParams",
@@ -235,6 +240,7 @@ __all__ = [
     "LookupCompanyResponse",
     "LookupUserParams",
     "LookupUserResponse",
+    "SetCompanyParentResponse",
     "UpdateBillingEntitySettingsResponse",
     "UpdateEntityTraitDefinitionResponse",
     "UpdatePlanTraitsBulkResponse",

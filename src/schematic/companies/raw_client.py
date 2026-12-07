@@ -27,6 +27,7 @@ from ..types.subscription_status import SubscriptionStatus
 from ..types.subscription_type import SubscriptionType
 from ..types.trait_type import TraitType
 from ..types.update_plan_trait_trait_request_body import UpdatePlanTraitTraitRequestBody
+from .types.clear_company_parent_response import ClearCompanyParentResponse
 from .types.count_companies_response import CountCompaniesResponse
 from .types.count_entity_key_definitions_response import CountEntityKeyDefinitionsResponse
 from .types.count_entity_keys_response import CountEntityKeysResponse
@@ -67,6 +68,7 @@ from .types.list_plan_traits_response import ListPlanTraitsResponse
 from .types.list_users_response import ListUsersResponse
 from .types.lookup_company_response import LookupCompanyResponse
 from .types.lookup_user_response import LookupUserResponse
+from .types.set_company_parent_response import SetCompanyParentResponse
 from .types.update_billing_entity_settings_response import UpdateBillingEntitySettingsResponse
 from .types.update_entity_trait_definition_response import UpdateEntityTraitDefinitionResponse
 from .types.update_plan_traits_bulk_response import UpdatePlanTraitsBulkResponse
@@ -88,10 +90,13 @@ class RawCompaniesClient:
         self,
         *,
         cancel_at_period_end: typing.Optional[bool] = None,
+        company_type: typing.Optional[str] = None,
         credit_type_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        exclude_children: typing.Optional[bool] = None,
         has_scheduled_downgrade: typing.Optional[bool] = None,
         ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         monetized_subscriptions: typing.Optional[bool] = None,
+        parent_id: typing.Optional[str] = None,
         plan_id: typing.Optional[str] = None,
         plan_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         plan_version_id: typing.Optional[str] = None,
@@ -119,8 +124,14 @@ class RawCompaniesClient:
         cancel_at_period_end : typing.Optional[bool]
             If true, filter companies with an active subscription that is set to cancel at the end of the current period; if false, filter companies without one
 
+        company_type : typing.Optional[str]
+            Filter companies by their type label
+
         credit_type_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+
+        exclude_children : typing.Optional[bool]
+            If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
 
         has_scheduled_downgrade : typing.Optional[bool]
             If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not
@@ -130,6 +141,9 @@ class RawCompaniesClient:
 
         monetized_subscriptions : typing.Optional[bool]
             Filter companies that have monetized subscriptions
+
+        parent_id : typing.Optional[str]
+            Filter to the children of this company (starts with comp_)
 
         plan_id : typing.Optional[str]
             Filter companies by plan ID (starts with plan_)
@@ -195,10 +209,13 @@ class RawCompaniesClient:
             method="GET",
             params={
                 "cancel_at_period_end": cancel_at_period_end,
+                "company_type": company_type,
                 "credit_type_ids": credit_type_ids,
+                "exclude_children": exclude_children,
                 "has_scheduled_downgrade": has_scheduled_downgrade,
                 "ids": ids,
                 "monetized_subscriptions": monetized_subscriptions,
+                "parent_id": parent_id,
                 "plan_id": plan_id,
                 "plan_ids": plan_ids,
                 "plan_version_id": plan_version_id,
@@ -303,9 +320,12 @@ class RawCompaniesClient:
         keys: typing.Dict[str, str],
         base_plan_id: typing.Optional[str] = OMIT,
         base_plan_price_id: typing.Optional[str] = OMIT,
+        company_type: typing.Optional[str] = OMIT,
         id: typing.Optional[str] = OMIT,
         last_seen_at: typing.Optional[dt.datetime] = OMIT,
         name: typing.Optional[str] = OMIT,
+        parent_company_id: typing.Optional[str] = OMIT,
+        parent_keys: typing.Optional[typing.Dict[str, str]] = OMIT,
         prevent_key_remap: typing.Optional[bool] = OMIT,
         remove_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         traits: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -324,12 +344,21 @@ class RawCompaniesClient:
         base_plan_price_id : typing.Optional[str]
             The Schematic price to provision for base_plan_id (starts with bilpp_). Required and must be $0 for a billing-linked plan; omit for a plan that is not billing-linked.
 
+        company_type : typing.Optional[str]
+            A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged.
+
         id : typing.Optional[str]
             If you know the Schematic ID, you can use that here instead of keys
 
         last_seen_at : typing.Optional[dt.datetime]
 
         name : typing.Optional[str]
+
+        parent_company_id : typing.Optional[str]
+            Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged.
+
+        parent_keys : typing.Optional[typing.Dict[str, str]]
+            Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged.
 
         prevent_key_remap : typing.Optional[bool]
 
@@ -355,10 +384,13 @@ class RawCompaniesClient:
             json={
                 "base_plan_id": base_plan_id,
                 "base_plan_price_id": base_plan_price_id,
+                "company_type": company_type,
                 "id": id,
                 "keys": keys,
                 "last_seen_at": last_seen_at,
                 "name": name,
+                "parent_company_id": parent_company_id,
+                "parent_keys": parent_keys,
                 "prevent_key_remap": prevent_key_remap,
                 "remove_keys": remove_keys,
                 "traits": traits,
@@ -863,14 +895,236 @@ class RawCompaniesClient:
             status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
         )
 
+    def set_company_parent(
+        self,
+        company_id: str,
+        *,
+        parent_company_id: typing.Optional[str] = OMIT,
+        parent_keys: typing.Optional[typing.Dict[str, str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[SetCompanyParentResponse]:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        parent_company_id : typing.Optional[str]
+            The ID of the parent company (starts with comp_). Send this or parent_keys.
+
+        parent_keys : typing.Optional[typing.Dict[str, str]]
+            Keys that identify the parent company. Send this or parent_company_id.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[SetCompanyParentResponse]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"companies/{encode_path_param(company_id)}/parent",
+            method="PUT",
+            json={
+                "parent_company_id": parent_company_id,
+                "parent_keys": parent_keys,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SetCompanyParentResponse,
+                    parse_obj_as(
+                        type_=SetCompanyParentResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    def clear_company_parent(
+        self, company_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[ClearCompanyParentResponse]:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[ClearCompanyParentResponse]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"companies/{encode_path_param(company_id)}/parent",
+            method="DELETE",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ClearCompanyParentResponse,
+                    parse_obj_as(
+                        type_=ClearCompanyParentResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
     def count_companies(
         self,
         *,
         cancel_at_period_end: typing.Optional[bool] = None,
+        company_type: typing.Optional[str] = None,
         credit_type_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        exclude_children: typing.Optional[bool] = None,
         has_scheduled_downgrade: typing.Optional[bool] = None,
         ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         monetized_subscriptions: typing.Optional[bool] = None,
+        parent_id: typing.Optional[str] = None,
         plan_id: typing.Optional[str] = None,
         plan_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         plan_version_id: typing.Optional[str] = None,
@@ -898,8 +1152,14 @@ class RawCompaniesClient:
         cancel_at_period_end : typing.Optional[bool]
             If true, filter companies with an active subscription that is set to cancel at the end of the current period; if false, filter companies without one
 
+        company_type : typing.Optional[str]
+            Filter companies by their type label
+
         credit_type_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+
+        exclude_children : typing.Optional[bool]
+            If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
 
         has_scheduled_downgrade : typing.Optional[bool]
             If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not
@@ -909,6 +1169,9 @@ class RawCompaniesClient:
 
         monetized_subscriptions : typing.Optional[bool]
             Filter companies that have monetized subscriptions
+
+        parent_id : typing.Optional[str]
+            Filter to the children of this company (starts with comp_)
 
         plan_id : typing.Optional[str]
             Filter companies by plan ID (starts with plan_)
@@ -974,10 +1237,13 @@ class RawCompaniesClient:
             method="GET",
             params={
                 "cancel_at_period_end": cancel_at_period_end,
+                "company_type": company_type,
                 "credit_type_ids": credit_type_ids,
+                "exclude_children": exclude_children,
                 "has_scheduled_downgrade": has_scheduled_downgrade,
                 "ids": ids,
                 "monetized_subscriptions": monetized_subscriptions,
+                "parent_id": parent_id,
                 "plan_id": plan_id,
                 "plan_ids": plan_ids,
                 "plan_version_id": plan_version_id,
@@ -1082,9 +1348,12 @@ class RawCompaniesClient:
         keys: typing.Dict[str, str],
         base_plan_id: typing.Optional[str] = OMIT,
         base_plan_price_id: typing.Optional[str] = OMIT,
+        company_type: typing.Optional[str] = OMIT,
         id: typing.Optional[str] = OMIT,
         last_seen_at: typing.Optional[dt.datetime] = OMIT,
         name: typing.Optional[str] = OMIT,
+        parent_company_id: typing.Optional[str] = OMIT,
+        parent_keys: typing.Optional[typing.Dict[str, str]] = OMIT,
         prevent_key_remap: typing.Optional[bool] = OMIT,
         remove_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         traits: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -1103,12 +1372,21 @@ class RawCompaniesClient:
         base_plan_price_id : typing.Optional[str]
             The Schematic price to provision for base_plan_id (starts with bilpp_). Required and must be $0 for a billing-linked plan; omit for a plan that is not billing-linked.
 
+        company_type : typing.Optional[str]
+            A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged.
+
         id : typing.Optional[str]
             If you know the Schematic ID, you can use that here instead of keys
 
         last_seen_at : typing.Optional[dt.datetime]
 
         name : typing.Optional[str]
+
+        parent_company_id : typing.Optional[str]
+            Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged.
+
+        parent_keys : typing.Optional[typing.Dict[str, str]]
+            Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged.
 
         prevent_key_remap : typing.Optional[bool]
 
@@ -1134,10 +1412,13 @@ class RawCompaniesClient:
             json={
                 "base_plan_id": base_plan_id,
                 "base_plan_price_id": base_plan_price_id,
+                "company_type": company_type,
                 "id": id,
                 "keys": keys,
                 "last_seen_at": last_seen_at,
                 "name": name,
+                "parent_company_id": parent_company_id,
+                "parent_keys": parent_keys,
                 "prevent_key_remap": prevent_key_remap,
                 "remove_keys": remove_keys,
                 "traits": traits,
@@ -5686,10 +5967,13 @@ class AsyncRawCompaniesClient:
         self,
         *,
         cancel_at_period_end: typing.Optional[bool] = None,
+        company_type: typing.Optional[str] = None,
         credit_type_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        exclude_children: typing.Optional[bool] = None,
         has_scheduled_downgrade: typing.Optional[bool] = None,
         ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         monetized_subscriptions: typing.Optional[bool] = None,
+        parent_id: typing.Optional[str] = None,
         plan_id: typing.Optional[str] = None,
         plan_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         plan_version_id: typing.Optional[str] = None,
@@ -5717,8 +6001,14 @@ class AsyncRawCompaniesClient:
         cancel_at_period_end : typing.Optional[bool]
             If true, filter companies with an active subscription that is set to cancel at the end of the current period; if false, filter companies without one
 
+        company_type : typing.Optional[str]
+            Filter companies by their type label
+
         credit_type_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+
+        exclude_children : typing.Optional[bool]
+            If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
 
         has_scheduled_downgrade : typing.Optional[bool]
             If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not
@@ -5728,6 +6018,9 @@ class AsyncRawCompaniesClient:
 
         monetized_subscriptions : typing.Optional[bool]
             Filter companies that have monetized subscriptions
+
+        parent_id : typing.Optional[str]
+            Filter to the children of this company (starts with comp_)
 
         plan_id : typing.Optional[str]
             Filter companies by plan ID (starts with plan_)
@@ -5793,10 +6086,13 @@ class AsyncRawCompaniesClient:
             method="GET",
             params={
                 "cancel_at_period_end": cancel_at_period_end,
+                "company_type": company_type,
                 "credit_type_ids": credit_type_ids,
+                "exclude_children": exclude_children,
                 "has_scheduled_downgrade": has_scheduled_downgrade,
                 "ids": ids,
                 "monetized_subscriptions": monetized_subscriptions,
+                "parent_id": parent_id,
                 "plan_id": plan_id,
                 "plan_ids": plan_ids,
                 "plan_version_id": plan_version_id,
@@ -5901,9 +6197,12 @@ class AsyncRawCompaniesClient:
         keys: typing.Dict[str, str],
         base_plan_id: typing.Optional[str] = OMIT,
         base_plan_price_id: typing.Optional[str] = OMIT,
+        company_type: typing.Optional[str] = OMIT,
         id: typing.Optional[str] = OMIT,
         last_seen_at: typing.Optional[dt.datetime] = OMIT,
         name: typing.Optional[str] = OMIT,
+        parent_company_id: typing.Optional[str] = OMIT,
+        parent_keys: typing.Optional[typing.Dict[str, str]] = OMIT,
         prevent_key_remap: typing.Optional[bool] = OMIT,
         remove_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         traits: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -5922,12 +6221,21 @@ class AsyncRawCompaniesClient:
         base_plan_price_id : typing.Optional[str]
             The Schematic price to provision for base_plan_id (starts with bilpp_). Required and must be $0 for a billing-linked plan; omit for a plan that is not billing-linked.
 
+        company_type : typing.Optional[str]
+            A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged.
+
         id : typing.Optional[str]
             If you know the Schematic ID, you can use that here instead of keys
 
         last_seen_at : typing.Optional[dt.datetime]
 
         name : typing.Optional[str]
+
+        parent_company_id : typing.Optional[str]
+            Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged.
+
+        parent_keys : typing.Optional[typing.Dict[str, str]]
+            Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged.
 
         prevent_key_remap : typing.Optional[bool]
 
@@ -5953,10 +6261,13 @@ class AsyncRawCompaniesClient:
             json={
                 "base_plan_id": base_plan_id,
                 "base_plan_price_id": base_plan_price_id,
+                "company_type": company_type,
                 "id": id,
                 "keys": keys,
                 "last_seen_at": last_seen_at,
                 "name": name,
+                "parent_company_id": parent_company_id,
+                "parent_keys": parent_keys,
                 "prevent_key_remap": prevent_key_remap,
                 "remove_keys": remove_keys,
                 "traits": traits,
@@ -6461,14 +6772,236 @@ class AsyncRawCompaniesClient:
             status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
         )
 
+    async def set_company_parent(
+        self,
+        company_id: str,
+        *,
+        parent_company_id: typing.Optional[str] = OMIT,
+        parent_keys: typing.Optional[typing.Dict[str, str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[SetCompanyParentResponse]:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        parent_company_id : typing.Optional[str]
+            The ID of the parent company (starts with comp_). Send this or parent_keys.
+
+        parent_keys : typing.Optional[typing.Dict[str, str]]
+            Keys that identify the parent company. Send this or parent_company_id.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[SetCompanyParentResponse]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"companies/{encode_path_param(company_id)}/parent",
+            method="PUT",
+            json={
+                "parent_company_id": parent_company_id,
+                "parent_keys": parent_keys,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SetCompanyParentResponse,
+                    parse_obj_as(
+                        type_=SetCompanyParentResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    async def clear_company_parent(
+        self, company_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[ClearCompanyParentResponse]:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[ClearCompanyParentResponse]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"companies/{encode_path_param(company_id)}/parent",
+            method="DELETE",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ClearCompanyParentResponse,
+                    parse_obj_as(
+                        type_=ClearCompanyParentResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
     async def count_companies(
         self,
         *,
         cancel_at_period_end: typing.Optional[bool] = None,
+        company_type: typing.Optional[str] = None,
         credit_type_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        exclude_children: typing.Optional[bool] = None,
         has_scheduled_downgrade: typing.Optional[bool] = None,
         ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         monetized_subscriptions: typing.Optional[bool] = None,
+        parent_id: typing.Optional[str] = None,
         plan_id: typing.Optional[str] = None,
         plan_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         plan_version_id: typing.Optional[str] = None,
@@ -6496,8 +7029,14 @@ class AsyncRawCompaniesClient:
         cancel_at_period_end : typing.Optional[bool]
             If true, filter companies with an active subscription that is set to cancel at the end of the current period; if false, filter companies without one
 
+        company_type : typing.Optional[str]
+            Filter companies by their type label
+
         credit_type_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+
+        exclude_children : typing.Optional[bool]
+            If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
 
         has_scheduled_downgrade : typing.Optional[bool]
             If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not
@@ -6507,6 +7046,9 @@ class AsyncRawCompaniesClient:
 
         monetized_subscriptions : typing.Optional[bool]
             Filter companies that have monetized subscriptions
+
+        parent_id : typing.Optional[str]
+            Filter to the children of this company (starts with comp_)
 
         plan_id : typing.Optional[str]
             Filter companies by plan ID (starts with plan_)
@@ -6572,10 +7114,13 @@ class AsyncRawCompaniesClient:
             method="GET",
             params={
                 "cancel_at_period_end": cancel_at_period_end,
+                "company_type": company_type,
                 "credit_type_ids": credit_type_ids,
+                "exclude_children": exclude_children,
                 "has_scheduled_downgrade": has_scheduled_downgrade,
                 "ids": ids,
                 "monetized_subscriptions": monetized_subscriptions,
+                "parent_id": parent_id,
                 "plan_id": plan_id,
                 "plan_ids": plan_ids,
                 "plan_version_id": plan_version_id,
@@ -6680,9 +7225,12 @@ class AsyncRawCompaniesClient:
         keys: typing.Dict[str, str],
         base_plan_id: typing.Optional[str] = OMIT,
         base_plan_price_id: typing.Optional[str] = OMIT,
+        company_type: typing.Optional[str] = OMIT,
         id: typing.Optional[str] = OMIT,
         last_seen_at: typing.Optional[dt.datetime] = OMIT,
         name: typing.Optional[str] = OMIT,
+        parent_company_id: typing.Optional[str] = OMIT,
+        parent_keys: typing.Optional[typing.Dict[str, str]] = OMIT,
         prevent_key_remap: typing.Optional[bool] = OMIT,
         remove_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         traits: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -6701,12 +7249,21 @@ class AsyncRawCompaniesClient:
         base_plan_price_id : typing.Optional[str]
             The Schematic price to provision for base_plan_id (starts with bilpp_). Required and must be $0 for a billing-linked plan; omit for a plan that is not billing-linked.
 
+        company_type : typing.Optional[str]
+            A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged.
+
         id : typing.Optional[str]
             If you know the Schematic ID, you can use that here instead of keys
 
         last_seen_at : typing.Optional[dt.datetime]
 
         name : typing.Optional[str]
+
+        parent_company_id : typing.Optional[str]
+            Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged.
+
+        parent_keys : typing.Optional[typing.Dict[str, str]]
+            Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged.
 
         prevent_key_remap : typing.Optional[bool]
 
@@ -6732,10 +7289,13 @@ class AsyncRawCompaniesClient:
             json={
                 "base_plan_id": base_plan_id,
                 "base_plan_price_id": base_plan_price_id,
+                "company_type": company_type,
                 "id": id,
                 "keys": keys,
                 "last_seen_at": last_seen_at,
                 "name": name,
+                "parent_company_id": parent_company_id,
+                "parent_keys": parent_keys,
                 "prevent_key_remap": prevent_key_remap,
                 "remove_keys": remove_keys,
                 "traits": traits,

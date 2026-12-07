@@ -3654,6 +3654,7 @@ class RawEntitlementsClient:
         *,
         company_id: str,
         metric: UserUsageMetric,
+        currency: typing.Optional[Currency] = None,
         end_time: typing.Optional[dt.datetime] = None,
         feature_id: typing.Optional[str] = None,
         limit: typing.Optional[int] = None,
@@ -3669,6 +3670,9 @@ class RawEntitlementsClient:
 
         metric : UserUsageMetric
             Which metric to break usage down by
+
+        currency : typing.Optional[Currency]
+            Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
 
         end_time : typing.Optional[dt.datetime]
             End of the usage window (exclusive); defaults to now
@@ -3698,6 +3702,7 @@ class RawEntitlementsClient:
             method="GET",
             params={
                 "company_id": company_id,
+                "currency": currency,
                 "end_time": serialize_datetime(end_time) if end_time is not None else None,
                 "feature_id": feature_id,
                 "metric": metric,
@@ -3779,6 +3784,7 @@ class RawEntitlementsClient:
         *,
         company_id: str,
         metric: UserUsageMetric,
+        currency: typing.Optional[Currency] = None,
         end_time: typing.Optional[dt.datetime] = None,
         feature_id: typing.Optional[str] = None,
         limit: typing.Optional[int] = None,
@@ -3794,6 +3800,9 @@ class RawEntitlementsClient:
 
         metric : UserUsageMetric
             Which metric to break usage down by
+
+        currency : typing.Optional[Currency]
+            Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
 
         end_time : typing.Optional[dt.datetime]
             End of the usage window (exclusive); defaults to now
@@ -3823,6 +3832,7 @@ class RawEntitlementsClient:
             method="GET",
             params={
                 "company_id": company_id,
+                "currency": currency,
                 "end_time": serialize_datetime(end_time) if end_time is not None else None,
                 "feature_id": feature_id,
                 "metric": metric,
@@ -7607,6 +7617,7 @@ class AsyncRawEntitlementsClient:
         *,
         company_id: str,
         metric: UserUsageMetric,
+        currency: typing.Optional[Currency] = None,
         end_time: typing.Optional[dt.datetime] = None,
         feature_id: typing.Optional[str] = None,
         limit: typing.Optional[int] = None,
@@ -7622,6 +7633,9 @@ class AsyncRawEntitlementsClient:
 
         metric : UserUsageMetric
             Which metric to break usage down by
+
+        currency : typing.Optional[Currency]
+            Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
 
         end_time : typing.Optional[dt.datetime]
             End of the usage window (exclusive); defaults to now
@@ -7651,6 +7665,7 @@ class AsyncRawEntitlementsClient:
             method="GET",
             params={
                 "company_id": company_id,
+                "currency": currency,
                 "end_time": serialize_datetime(end_time) if end_time is not None else None,
                 "feature_id": feature_id,
                 "metric": metric,
@@ -7732,6 +7747,7 @@ class AsyncRawEntitlementsClient:
         *,
         company_id: str,
         metric: UserUsageMetric,
+        currency: typing.Optional[Currency] = None,
         end_time: typing.Optional[dt.datetime] = None,
         feature_id: typing.Optional[str] = None,
         limit: typing.Optional[int] = None,
@@ -7747,6 +7763,9 @@ class AsyncRawEntitlementsClient:
 
         metric : UserUsageMetric
             Which metric to break usage down by
+
+        currency : typing.Optional[Currency]
+            Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
 
         end_time : typing.Optional[dt.datetime]
             End of the usage window (exclusive); defaults to now
@@ -7776,6 +7795,7 @@ class AsyncRawEntitlementsClient:
             method="GET",
             params={
                 "company_id": company_id,
+                "currency": currency,
                 "end_time": serialize_datetime(end_time) if end_time is not None else None,
                 "feature_id": feature_id,
                 "metric": metric,

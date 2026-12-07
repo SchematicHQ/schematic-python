@@ -18,11 +18,6 @@ class AuditLogExportMetadata(UniversalBaseModel):
     Restrict the export to audit log entries that started before this time
     """
 
-    notification_email_recipient_email_addresses: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
-    """
-    Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-    """
-
     q: typing.Optional[str] = pydantic.Field(default=None)
     """
     Free-text search over audit log entries

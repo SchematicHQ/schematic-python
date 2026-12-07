@@ -75,6 +75,7 @@ from .types.grant_billing_credits_to_company_response import GrantBillingCredits
 from .types.list_billing_credits_response import ListBillingCreditsResponse
 from .types.list_billing_plan_credit_grants_response import ListBillingPlanCreditGrantsResponse
 from .types.list_company_credit_balances_response import ListCompanyCreditBalancesResponse
+from .types.list_company_credit_overdrafts_response import ListCompanyCreditOverdraftsResponse
 from .types.list_company_grants_response import ListCompanyGrantsResponse
 from .types.list_credit_bundles_response import ListCreditBundlesResponse
 from .types.list_credit_event_ledger_response import ListCreditEventLedgerResponse
@@ -83,6 +84,7 @@ from .types.list_grants_for_credit_response import ListGrantsForCreditResponse
 from .types.release_credit_lease_response import ReleaseCreditLeaseResponse
 from .types.release_credit_reservation_response import ReleaseCreditReservationResponse
 from .types.reserve_credits_response import ReserveCreditsResponse
+from .types.save_company_credit_overdraft_response import SaveCompanyCreditOverdraftResponse
 from .types.soft_delete_billing_credit_response import SoftDeleteBillingCreditResponse
 from .types.update_billing_credit_response import UpdateBillingCreditResponse
 from .types.update_billing_plan_credit_grant_response import UpdateBillingPlanCreditGrantResponse
@@ -1696,6 +1698,324 @@ class RawCreditsClient:
             status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
         )
 
+    def list_company_credit_overdrafts(
+        self, *, company_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[ListCompanyCreditOverdraftsResponse]:
+        """
+        Parameters
+        ----------
+        company_id : str
+            The company whose overdraft limits to list.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[ListCompanyCreditOverdraftsResponse]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "billing/credits/company-overdraft",
+            method="GET",
+            params={
+                "company_id": company_id,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ListCompanyCreditOverdraftsResponse,
+                    parse_obj_as(
+                        type_=ListCompanyCreditOverdraftsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    def save_company_credit_overdraft(
+        self,
+        *,
+        company_id: str,
+        credit_id: str,
+        overdraft_limit: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[SaveCompanyCreditOverdraftResponse]:
+        """
+        Parameters
+        ----------
+        company_id : str
+            The company the limit applies to.
+
+        credit_id : str
+            The credit the limit applies to.
+
+        overdraft_limit : typing.Optional[float]
+            The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[SaveCompanyCreditOverdraftResponse]
+            Created
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "billing/credits/company-overdraft",
+            method="POST",
+            json={
+                "company_id": company_id,
+                "credit_id": credit_id,
+                "overdraft_limit": overdraft_limit,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SaveCompanyCreditOverdraftResponse,
+                    parse_obj_as(
+                        type_=SaveCompanyCreditOverdraftResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    def delete_company_credit_overdraft(
+        self, company_id: str, credit_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[None]:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        credit_id : str
+            credit_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"billing/credits/company-overdraft/{encode_path_param(company_id)}/{encode_path_param(credit_id)}",
+            method="DELETE",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return HttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
     def count_billing_credits(
         self,
         *,
@@ -3110,6 +3430,8 @@ class RawCreditsClient:
         expiry_unit_count: typing.Optional[int] = OMIT,
         license_id: typing.Optional[str] = OMIT,
         overdraft_limit: typing.Optional[float] = OMIT,
+        overdraft_max_limit: typing.Optional[float] = OMIT,
+        overdraft_user_controlled: typing.Optional[bool] = OMIT,
         plan_version_id: typing.Optional[str] = OMIT,
         postpaid_enabled: typing.Optional[bool] = OMIT,
         postpaid_rate_per_unit: typing.Optional[int] = OMIT,
@@ -3186,6 +3508,12 @@ class RawCreditsClient:
         overdraft_limit : typing.Optional[float]
             Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
 
+        overdraft_max_limit : typing.Optional[float]
+            Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Omit to let a company pick any limit.
+
+        overdraft_user_controlled : typing.Optional[bool]
+            Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
+
         plan_version_id : typing.Optional[str]
 
         postpaid_enabled : typing.Optional[bool]
@@ -3255,6 +3583,8 @@ class RawCreditsClient:
                 "expiry_unit_count": expiry_unit_count,
                 "license_id": license_id,
                 "overdraft_limit": overdraft_limit,
+                "overdraft_max_limit": overdraft_max_limit,
+                "overdraft_user_controlled": overdraft_user_controlled,
                 "plan_id": plan_id,
                 "plan_version_id": plan_version_id,
                 "postpaid_enabled": postpaid_enabled,
@@ -3478,6 +3808,8 @@ class RawCreditsClient:
         expiry_unit_count: typing.Optional[int] = OMIT,
         license_id: typing.Optional[str] = OMIT,
         overdraft_limit: typing.Optional[float] = OMIT,
+        overdraft_max_limit: typing.Optional[float] = OMIT,
+        overdraft_user_controlled: typing.Optional[bool] = OMIT,
         postpaid_enabled: typing.Optional[bool] = OMIT,
         postpaid_rate_per_unit: typing.Optional[int] = OMIT,
         postpaid_rate_per_unit_decimal: typing.Optional[str] = OMIT,
@@ -3552,6 +3884,12 @@ class RawCreditsClient:
         overdraft_limit : typing.Optional[float]
             Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Send null to remove the limit.
 
+        overdraft_max_limit : typing.Optional[float]
+            Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.
+
+        overdraft_user_controlled : typing.Optional[bool]
+            Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
+
         postpaid_enabled : typing.Optional[bool]
             Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
 
@@ -3618,6 +3956,8 @@ class RawCreditsClient:
                 "expiry_unit_count": expiry_unit_count,
                 "license_id": license_id,
                 "overdraft_limit": overdraft_limit,
+                "overdraft_max_limit": overdraft_max_limit,
+                "overdraft_user_controlled": overdraft_user_controlled,
                 "postpaid_enabled": postpaid_enabled,
                 "postpaid_rate_per_unit": postpaid_rate_per_unit,
                 "postpaid_rate_per_unit_decimal": postpaid_rate_per_unit_decimal,
@@ -7003,6 +7343,324 @@ class AsyncRawCreditsClient:
             status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
         )
 
+    async def list_company_credit_overdrafts(
+        self, *, company_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[ListCompanyCreditOverdraftsResponse]:
+        """
+        Parameters
+        ----------
+        company_id : str
+            The company whose overdraft limits to list.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[ListCompanyCreditOverdraftsResponse]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "billing/credits/company-overdraft",
+            method="GET",
+            params={
+                "company_id": company_id,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ListCompanyCreditOverdraftsResponse,
+                    parse_obj_as(
+                        type_=ListCompanyCreditOverdraftsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    async def save_company_credit_overdraft(
+        self,
+        *,
+        company_id: str,
+        credit_id: str,
+        overdraft_limit: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[SaveCompanyCreditOverdraftResponse]:
+        """
+        Parameters
+        ----------
+        company_id : str
+            The company the limit applies to.
+
+        credit_id : str
+            The credit the limit applies to.
+
+        overdraft_limit : typing.Optional[float]
+            The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[SaveCompanyCreditOverdraftResponse]
+            Created
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "billing/credits/company-overdraft",
+            method="POST",
+            json={
+                "company_id": company_id,
+                "credit_id": credit_id,
+                "overdraft_limit": overdraft_limit,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SaveCompanyCreditOverdraftResponse,
+                    parse_obj_as(
+                        type_=SaveCompanyCreditOverdraftResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    async def delete_company_credit_overdraft(
+        self, company_id: str, credit_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[None]:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        credit_id : str
+            credit_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"billing/credits/company-overdraft/{encode_path_param(company_id)}/{encode_path_param(credit_id)}",
+            method="DELETE",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
     async def count_billing_credits(
         self,
         *,
@@ -8417,6 +9075,8 @@ class AsyncRawCreditsClient:
         expiry_unit_count: typing.Optional[int] = OMIT,
         license_id: typing.Optional[str] = OMIT,
         overdraft_limit: typing.Optional[float] = OMIT,
+        overdraft_max_limit: typing.Optional[float] = OMIT,
+        overdraft_user_controlled: typing.Optional[bool] = OMIT,
         plan_version_id: typing.Optional[str] = OMIT,
         postpaid_enabled: typing.Optional[bool] = OMIT,
         postpaid_rate_per_unit: typing.Optional[int] = OMIT,
@@ -8493,6 +9153,12 @@ class AsyncRawCreditsClient:
         overdraft_limit : typing.Optional[float]
             Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
 
+        overdraft_max_limit : typing.Optional[float]
+            Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Omit to let a company pick any limit.
+
+        overdraft_user_controlled : typing.Optional[bool]
+            Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
+
         plan_version_id : typing.Optional[str]
 
         postpaid_enabled : typing.Optional[bool]
@@ -8562,6 +9228,8 @@ class AsyncRawCreditsClient:
                 "expiry_unit_count": expiry_unit_count,
                 "license_id": license_id,
                 "overdraft_limit": overdraft_limit,
+                "overdraft_max_limit": overdraft_max_limit,
+                "overdraft_user_controlled": overdraft_user_controlled,
                 "plan_id": plan_id,
                 "plan_version_id": plan_version_id,
                 "postpaid_enabled": postpaid_enabled,
@@ -8785,6 +9453,8 @@ class AsyncRawCreditsClient:
         expiry_unit_count: typing.Optional[int] = OMIT,
         license_id: typing.Optional[str] = OMIT,
         overdraft_limit: typing.Optional[float] = OMIT,
+        overdraft_max_limit: typing.Optional[float] = OMIT,
+        overdraft_user_controlled: typing.Optional[bool] = OMIT,
         postpaid_enabled: typing.Optional[bool] = OMIT,
         postpaid_rate_per_unit: typing.Optional[int] = OMIT,
         postpaid_rate_per_unit_decimal: typing.Optional[str] = OMIT,
@@ -8859,6 +9529,12 @@ class AsyncRawCreditsClient:
         overdraft_limit : typing.Optional[float]
             Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Send null to remove the limit.
 
+        overdraft_max_limit : typing.Optional[float]
+            Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.
+
+        overdraft_user_controlled : typing.Optional[bool]
+            Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
+
         postpaid_enabled : typing.Optional[bool]
             Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
 
@@ -8925,6 +9601,8 @@ class AsyncRawCreditsClient:
                 "expiry_unit_count": expiry_unit_count,
                 "license_id": license_id,
                 "overdraft_limit": overdraft_limit,
+                "overdraft_max_limit": overdraft_max_limit,
+                "overdraft_user_controlled": overdraft_user_controlled,
                 "postpaid_enabled": postpaid_enabled,
                 "postpaid_rate_per_unit": postpaid_rate_per_unit,
                 "postpaid_rate_per_unit_decimal": postpaid_rate_per_unit_decimal,

@@ -72,6 +72,16 @@ class CreateBillingPlanCreditGrantRequestBody(UniversalBaseModel):
     Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
     """
 
+    overdraft_max_limit: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Omit to let a company pick any limit.
+    """
+
+    overdraft_user_controlled: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
+    """
+
     plan_id: str
     plan_version_id: typing.Optional[str] = None
     postpaid_enabled: typing.Optional[bool] = pydantic.Field(default=None)

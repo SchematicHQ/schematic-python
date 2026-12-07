@@ -21,11 +21,6 @@ class CreditBalanceExportMetadata(UniversalBaseModel):
     Restrict the export to balances for this company ID (starting with 'comp_')
     """
 
-    notification_email_recipient_email_addresses: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
-    """
-    Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-    """
-
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

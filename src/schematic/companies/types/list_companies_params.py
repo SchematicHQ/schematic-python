@@ -19,9 +19,19 @@ class ListCompaniesParams(UniversalBaseModel):
     If true, filter companies with an active subscription that is set to cancel at the end of the current period; if false, filter companies without one
     """
 
+    company_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Filter companies by their type label
+    """
+
     credit_type_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
     Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+    """
+
+    exclude_children: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
     """
 
     has_scheduled_downgrade: typing.Optional[bool] = pydantic.Field(default=None)
@@ -47,6 +57,11 @@ class ListCompaniesParams(UniversalBaseModel):
     offset: typing.Optional[int] = pydantic.Field(default=None)
     """
     Page offset (default 0)
+    """
+
+    parent_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Filter to the children of this company (starts with comp_)
     """
 
     plan_id: typing.Optional[str] = pydantic.Field(default=None)
