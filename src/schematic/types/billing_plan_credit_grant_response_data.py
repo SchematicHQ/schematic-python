@@ -100,6 +100,16 @@ class BillingPlanCreditGrantResponseData(UniversalBaseModel):
     Optional limit on how far the balance may go below zero, in credits. A floor on the balance, not an allowance per invoice window: consumption is denied once the balance would fall below minus this figure, and stays denied until a new grant lands or the negative balance is settled. Absent means no limit.
     """
 
+    overdraft_max_limit: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    The highest overdraft limit a company may set for itself, in credits. Absent means a company may pick any limit.
+    """
+
+    overdraft_user_controlled: bool = pydantic.Field()
+    """
+    Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
+    """
+
     plan: typing.Optional[PreviewObjectResponseData] = None
     plan_id: str
     plan_name: str = pydantic.Field()

@@ -14,6 +14,7 @@ from ..types.subscription_type import SubscriptionType
 from ..types.trait_type import TraitType
 from ..types.update_plan_trait_trait_request_body import UpdatePlanTraitTraitRequestBody
 from .raw_client import AsyncRawCompaniesClient, RawCompaniesClient
+from .types.clear_company_parent_response import ClearCompanyParentResponse
 from .types.count_companies_response import CountCompaniesResponse
 from .types.count_entity_key_definitions_response import CountEntityKeyDefinitionsResponse
 from .types.count_entity_keys_response import CountEntityKeysResponse
@@ -54,6 +55,7 @@ from .types.list_plan_traits_response import ListPlanTraitsResponse
 from .types.list_users_response import ListUsersResponse
 from .types.lookup_company_response import LookupCompanyResponse
 from .types.lookup_user_response import LookupUserResponse
+from .types.set_company_parent_response import SetCompanyParentResponse
 from .types.update_billing_entity_settings_response import UpdateBillingEntitySettingsResponse
 from .types.update_entity_trait_definition_response import UpdateEntityTraitDefinitionResponse
 from .types.update_plan_traits_bulk_response import UpdatePlanTraitsBulkResponse
@@ -85,10 +87,13 @@ class CompaniesClient:
         self,
         *,
         cancel_at_period_end: typing.Optional[bool] = None,
+        company_type: typing.Optional[str] = None,
         credit_type_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        exclude_children: typing.Optional[bool] = None,
         has_scheduled_downgrade: typing.Optional[bool] = None,
         ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         monetized_subscriptions: typing.Optional[bool] = None,
+        parent_id: typing.Optional[str] = None,
         plan_id: typing.Optional[str] = None,
         plan_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         plan_version_id: typing.Optional[str] = None,
@@ -116,8 +121,14 @@ class CompaniesClient:
         cancel_at_period_end : typing.Optional[bool]
             If true, filter companies with an active subscription that is set to cancel at the end of the current period; if false, filter companies without one
 
+        company_type : typing.Optional[str]
+            Filter companies by their type label
+
         credit_type_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+
+        exclude_children : typing.Optional[bool]
+            If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
 
         has_scheduled_downgrade : typing.Optional[bool]
             If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not
@@ -127,6 +138,9 @@ class CompaniesClient:
 
         monetized_subscriptions : typing.Optional[bool]
             Filter companies that have monetized subscriptions
+
+        parent_id : typing.Optional[str]
+            Filter to the children of this company (starts with comp_)
 
         plan_id : typing.Optional[str]
             Filter companies by plan ID (starts with plan_)
@@ -196,10 +210,13 @@ class CompaniesClient:
         )
         client.companies.list_companies(
             cancel_at_period_end=True,
+            company_type="company_type",
             credit_type_ids=["credit_type_ids"],
+            exclude_children=True,
             has_scheduled_downgrade=True,
             ids=["ids"],
             monetized_subscriptions=True,
+            parent_id="parent_id",
             plan_id="plan_id",
             plan_ids=["plan_ids"],
             plan_version_id="plan_version_id",
@@ -221,10 +238,13 @@ class CompaniesClient:
         """
         _response = self._raw_client.list_companies(
             cancel_at_period_end=cancel_at_period_end,
+            company_type=company_type,
             credit_type_ids=credit_type_ids,
+            exclude_children=exclude_children,
             has_scheduled_downgrade=has_scheduled_downgrade,
             ids=ids,
             monetized_subscriptions=monetized_subscriptions,
+            parent_id=parent_id,
             plan_id=plan_id,
             plan_ids=plan_ids,
             plan_version_id=plan_version_id,
@@ -252,9 +272,12 @@ class CompaniesClient:
         keys: typing.Dict[str, str],
         base_plan_id: typing.Optional[str] = OMIT,
         base_plan_price_id: typing.Optional[str] = OMIT,
+        company_type: typing.Optional[str] = OMIT,
         id: typing.Optional[str] = OMIT,
         last_seen_at: typing.Optional[dt.datetime] = OMIT,
         name: typing.Optional[str] = OMIT,
+        parent_company_id: typing.Optional[str] = OMIT,
+        parent_keys: typing.Optional[typing.Dict[str, str]] = OMIT,
         prevent_key_remap: typing.Optional[bool] = OMIT,
         remove_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         traits: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -273,12 +296,21 @@ class CompaniesClient:
         base_plan_price_id : typing.Optional[str]
             The Schematic price to provision for base_plan_id (starts with bilpp_). Required and must be $0 for a billing-linked plan; omit for a plan that is not billing-linked.
 
+        company_type : typing.Optional[str]
+            A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged.
+
         id : typing.Optional[str]
             If you know the Schematic ID, you can use that here instead of keys
 
         last_seen_at : typing.Optional[dt.datetime]
 
         name : typing.Optional[str]
+
+        parent_company_id : typing.Optional[str]
+            Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged.
+
+        parent_keys : typing.Optional[typing.Dict[str, str]]
+            Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged.
 
         prevent_key_remap : typing.Optional[bool]
 
@@ -313,9 +345,12 @@ class CompaniesClient:
             keys=keys,
             base_plan_id=base_plan_id,
             base_plan_price_id=base_plan_price_id,
+            company_type=company_type,
             id=id,
             last_seen_at=last_seen_at,
             name=name,
+            parent_company_id=parent_company_id,
+            parent_keys=parent_keys,
             prevent_key_remap=prevent_key_remap,
             remove_keys=remove_keys,
             traits=traits,
@@ -512,14 +547,92 @@ class CompaniesClient:
         )
         return _response.data
 
+    def set_company_parent(
+        self,
+        company_id: str,
+        *,
+        parent_company_id: typing.Optional[str] = OMIT,
+        parent_keys: typing.Optional[typing.Dict[str, str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SetCompanyParentResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        parent_company_id : typing.Optional[str]
+            The ID of the parent company (starts with comp_). Send this or parent_keys.
+
+        parent_keys : typing.Optional[typing.Dict[str, str]]
+            Keys that identify the parent company. Send this or parent_company_id.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetCompanyParentResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.companies.set_company_parent(
+            company_id="company_id",
+        )
+        """
+        _response = self._raw_client.set_company_parent(
+            company_id, parent_company_id=parent_company_id, parent_keys=parent_keys, request_options=request_options
+        )
+        return _response.data
+
+    def clear_company_parent(
+        self, company_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ClearCompanyParentResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ClearCompanyParentResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.companies.clear_company_parent(
+            company_id="company_id",
+        )
+        """
+        _response = self._raw_client.clear_company_parent(company_id, request_options=request_options)
+        return _response.data
+
     def count_companies(
         self,
         *,
         cancel_at_period_end: typing.Optional[bool] = None,
+        company_type: typing.Optional[str] = None,
         credit_type_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        exclude_children: typing.Optional[bool] = None,
         has_scheduled_downgrade: typing.Optional[bool] = None,
         ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         monetized_subscriptions: typing.Optional[bool] = None,
+        parent_id: typing.Optional[str] = None,
         plan_id: typing.Optional[str] = None,
         plan_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         plan_version_id: typing.Optional[str] = None,
@@ -547,8 +660,14 @@ class CompaniesClient:
         cancel_at_period_end : typing.Optional[bool]
             If true, filter companies with an active subscription that is set to cancel at the end of the current period; if false, filter companies without one
 
+        company_type : typing.Optional[str]
+            Filter companies by their type label
+
         credit_type_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+
+        exclude_children : typing.Optional[bool]
+            If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
 
         has_scheduled_downgrade : typing.Optional[bool]
             If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not
@@ -558,6 +677,9 @@ class CompaniesClient:
 
         monetized_subscriptions : typing.Optional[bool]
             Filter companies that have monetized subscriptions
+
+        parent_id : typing.Optional[str]
+            Filter to the children of this company (starts with comp_)
 
         plan_id : typing.Optional[str]
             Filter companies by plan ID (starts with plan_)
@@ -627,10 +749,13 @@ class CompaniesClient:
         )
         client.companies.count_companies(
             cancel_at_period_end=True,
+            company_type="company_type",
             credit_type_ids=["credit_type_ids"],
+            exclude_children=True,
             has_scheduled_downgrade=True,
             ids=["ids"],
             monetized_subscriptions=True,
+            parent_id="parent_id",
             plan_id="plan_id",
             plan_ids=["plan_ids"],
             plan_version_id="plan_version_id",
@@ -652,10 +777,13 @@ class CompaniesClient:
         """
         _response = self._raw_client.count_companies(
             cancel_at_period_end=cancel_at_period_end,
+            company_type=company_type,
             credit_type_ids=credit_type_ids,
+            exclude_children=exclude_children,
             has_scheduled_downgrade=has_scheduled_downgrade,
             ids=ids,
             monetized_subscriptions=monetized_subscriptions,
+            parent_id=parent_id,
             plan_id=plan_id,
             plan_ids=plan_ids,
             plan_version_id=plan_version_id,
@@ -683,9 +811,12 @@ class CompaniesClient:
         keys: typing.Dict[str, str],
         base_plan_id: typing.Optional[str] = OMIT,
         base_plan_price_id: typing.Optional[str] = OMIT,
+        company_type: typing.Optional[str] = OMIT,
         id: typing.Optional[str] = OMIT,
         last_seen_at: typing.Optional[dt.datetime] = OMIT,
         name: typing.Optional[str] = OMIT,
+        parent_company_id: typing.Optional[str] = OMIT,
+        parent_keys: typing.Optional[typing.Dict[str, str]] = OMIT,
         prevent_key_remap: typing.Optional[bool] = OMIT,
         remove_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         traits: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -704,12 +835,21 @@ class CompaniesClient:
         base_plan_price_id : typing.Optional[str]
             The Schematic price to provision for base_plan_id (starts with bilpp_). Required and must be $0 for a billing-linked plan; omit for a plan that is not billing-linked.
 
+        company_type : typing.Optional[str]
+            A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged.
+
         id : typing.Optional[str]
             If you know the Schematic ID, you can use that here instead of keys
 
         last_seen_at : typing.Optional[dt.datetime]
 
         name : typing.Optional[str]
+
+        parent_company_id : typing.Optional[str]
+            Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged.
+
+        parent_keys : typing.Optional[typing.Dict[str, str]]
+            Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged.
 
         prevent_key_remap : typing.Optional[bool]
 
@@ -744,9 +884,12 @@ class CompaniesClient:
             keys=keys,
             base_plan_id=base_plan_id,
             base_plan_price_id=base_plan_price_id,
+            company_type=company_type,
             id=id,
             last_seen_at=last_seen_at,
             name=name,
+            parent_company_id=parent_company_id,
+            parent_keys=parent_keys,
             prevent_key_remap=prevent_key_remap,
             remove_keys=remove_keys,
             traits=traits,
@@ -2607,10 +2750,13 @@ class AsyncCompaniesClient:
         self,
         *,
         cancel_at_period_end: typing.Optional[bool] = None,
+        company_type: typing.Optional[str] = None,
         credit_type_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        exclude_children: typing.Optional[bool] = None,
         has_scheduled_downgrade: typing.Optional[bool] = None,
         ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         monetized_subscriptions: typing.Optional[bool] = None,
+        parent_id: typing.Optional[str] = None,
         plan_id: typing.Optional[str] = None,
         plan_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         plan_version_id: typing.Optional[str] = None,
@@ -2638,8 +2784,14 @@ class AsyncCompaniesClient:
         cancel_at_period_end : typing.Optional[bool]
             If true, filter companies with an active subscription that is set to cancel at the end of the current period; if false, filter companies without one
 
+        company_type : typing.Optional[str]
+            Filter companies by their type label
+
         credit_type_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+
+        exclude_children : typing.Optional[bool]
+            If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
 
         has_scheduled_downgrade : typing.Optional[bool]
             If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not
@@ -2649,6 +2801,9 @@ class AsyncCompaniesClient:
 
         monetized_subscriptions : typing.Optional[bool]
             Filter companies that have monetized subscriptions
+
+        parent_id : typing.Optional[str]
+            Filter to the children of this company (starts with comp_)
 
         plan_id : typing.Optional[str]
             Filter companies by plan ID (starts with plan_)
@@ -2723,10 +2878,13 @@ class AsyncCompaniesClient:
         async def main() -> None:
             await client.companies.list_companies(
                 cancel_at_period_end=True,
+                company_type="company_type",
                 credit_type_ids=["credit_type_ids"],
+                exclude_children=True,
                 has_scheduled_downgrade=True,
                 ids=["ids"],
                 monetized_subscriptions=True,
+                parent_id="parent_id",
                 plan_id="plan_id",
                 plan_ids=["plan_ids"],
                 plan_version_id="plan_version_id",
@@ -2751,10 +2909,13 @@ class AsyncCompaniesClient:
         """
         _response = await self._raw_client.list_companies(
             cancel_at_period_end=cancel_at_period_end,
+            company_type=company_type,
             credit_type_ids=credit_type_ids,
+            exclude_children=exclude_children,
             has_scheduled_downgrade=has_scheduled_downgrade,
             ids=ids,
             monetized_subscriptions=monetized_subscriptions,
+            parent_id=parent_id,
             plan_id=plan_id,
             plan_ids=plan_ids,
             plan_version_id=plan_version_id,
@@ -2782,9 +2943,12 @@ class AsyncCompaniesClient:
         keys: typing.Dict[str, str],
         base_plan_id: typing.Optional[str] = OMIT,
         base_plan_price_id: typing.Optional[str] = OMIT,
+        company_type: typing.Optional[str] = OMIT,
         id: typing.Optional[str] = OMIT,
         last_seen_at: typing.Optional[dt.datetime] = OMIT,
         name: typing.Optional[str] = OMIT,
+        parent_company_id: typing.Optional[str] = OMIT,
+        parent_keys: typing.Optional[typing.Dict[str, str]] = OMIT,
         prevent_key_remap: typing.Optional[bool] = OMIT,
         remove_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         traits: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -2803,12 +2967,21 @@ class AsyncCompaniesClient:
         base_plan_price_id : typing.Optional[str]
             The Schematic price to provision for base_plan_id (starts with bilpp_). Required and must be $0 for a billing-linked plan; omit for a plan that is not billing-linked.
 
+        company_type : typing.Optional[str]
+            A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged.
+
         id : typing.Optional[str]
             If you know the Schematic ID, you can use that here instead of keys
 
         last_seen_at : typing.Optional[dt.datetime]
 
         name : typing.Optional[str]
+
+        parent_company_id : typing.Optional[str]
+            Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged.
+
+        parent_keys : typing.Optional[typing.Dict[str, str]]
+            Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged.
 
         prevent_key_remap : typing.Optional[bool]
 
@@ -2851,9 +3024,12 @@ class AsyncCompaniesClient:
             keys=keys,
             base_plan_id=base_plan_id,
             base_plan_price_id=base_plan_price_id,
+            company_type=company_type,
             id=id,
             last_seen_at=last_seen_at,
             name=name,
+            parent_company_id=parent_company_id,
+            parent_keys=parent_keys,
             prevent_key_remap=prevent_key_remap,
             remove_keys=remove_keys,
             traits=traits,
@@ -3080,14 +3256,108 @@ class AsyncCompaniesClient:
         )
         return _response.data
 
+    async def set_company_parent(
+        self,
+        company_id: str,
+        *,
+        parent_company_id: typing.Optional[str] = OMIT,
+        parent_keys: typing.Optional[typing.Dict[str, str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SetCompanyParentResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        parent_company_id : typing.Optional[str]
+            The ID of the parent company (starts with comp_). Send this or parent_keys.
+
+        parent_keys : typing.Optional[typing.Dict[str, str]]
+            Keys that identify the parent company. Send this or parent_company_id.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetCompanyParentResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.companies.set_company_parent(
+                company_id="company_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.set_company_parent(
+            company_id, parent_company_id=parent_company_id, parent_keys=parent_keys, request_options=request_options
+        )
+        return _response.data
+
+    async def clear_company_parent(
+        self, company_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ClearCompanyParentResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ClearCompanyParentResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.companies.clear_company_parent(
+                company_id="company_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.clear_company_parent(company_id, request_options=request_options)
+        return _response.data
+
     async def count_companies(
         self,
         *,
         cancel_at_period_end: typing.Optional[bool] = None,
+        company_type: typing.Optional[str] = None,
         credit_type_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        exclude_children: typing.Optional[bool] = None,
         has_scheduled_downgrade: typing.Optional[bool] = None,
         ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         monetized_subscriptions: typing.Optional[bool] = None,
+        parent_id: typing.Optional[str] = None,
         plan_id: typing.Optional[str] = None,
         plan_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         plan_version_id: typing.Optional[str] = None,
@@ -3115,8 +3385,14 @@ class AsyncCompaniesClient:
         cancel_at_period_end : typing.Optional[bool]
             If true, filter companies with an active subscription that is set to cancel at the end of the current period; if false, filter companies without one
 
+        company_type : typing.Optional[str]
+            Filter companies by their type label
+
         credit_type_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Filter companies by one or more credit type IDs (each ID starts with bcrd_)
+
+        exclude_children : typing.Optional[bool]
+            If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
 
         has_scheduled_downgrade : typing.Optional[bool]
             If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not
@@ -3126,6 +3402,9 @@ class AsyncCompaniesClient:
 
         monetized_subscriptions : typing.Optional[bool]
             Filter companies that have monetized subscriptions
+
+        parent_id : typing.Optional[str]
+            Filter to the children of this company (starts with comp_)
 
         plan_id : typing.Optional[str]
             Filter companies by plan ID (starts with plan_)
@@ -3200,10 +3479,13 @@ class AsyncCompaniesClient:
         async def main() -> None:
             await client.companies.count_companies(
                 cancel_at_period_end=True,
+                company_type="company_type",
                 credit_type_ids=["credit_type_ids"],
+                exclude_children=True,
                 has_scheduled_downgrade=True,
                 ids=["ids"],
                 monetized_subscriptions=True,
+                parent_id="parent_id",
                 plan_id="plan_id",
                 plan_ids=["plan_ids"],
                 plan_version_id="plan_version_id",
@@ -3228,10 +3510,13 @@ class AsyncCompaniesClient:
         """
         _response = await self._raw_client.count_companies(
             cancel_at_period_end=cancel_at_period_end,
+            company_type=company_type,
             credit_type_ids=credit_type_ids,
+            exclude_children=exclude_children,
             has_scheduled_downgrade=has_scheduled_downgrade,
             ids=ids,
             monetized_subscriptions=monetized_subscriptions,
+            parent_id=parent_id,
             plan_id=plan_id,
             plan_ids=plan_ids,
             plan_version_id=plan_version_id,
@@ -3259,9 +3544,12 @@ class AsyncCompaniesClient:
         keys: typing.Dict[str, str],
         base_plan_id: typing.Optional[str] = OMIT,
         base_plan_price_id: typing.Optional[str] = OMIT,
+        company_type: typing.Optional[str] = OMIT,
         id: typing.Optional[str] = OMIT,
         last_seen_at: typing.Optional[dt.datetime] = OMIT,
         name: typing.Optional[str] = OMIT,
+        parent_company_id: typing.Optional[str] = OMIT,
+        parent_keys: typing.Optional[typing.Dict[str, str]] = OMIT,
         prevent_key_remap: typing.Optional[bool] = OMIT,
         remove_keys: typing.Optional[typing.Sequence[str]] = OMIT,
         traits: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -3280,12 +3568,21 @@ class AsyncCompaniesClient:
         base_plan_price_id : typing.Optional[str]
             The Schematic price to provision for base_plan_id (starts with bilpp_). Required and must be $0 for a billing-linked plan; omit for a plan that is not billing-linked.
 
+        company_type : typing.Optional[str]
+            A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged.
+
         id : typing.Optional[str]
             If you know the Schematic ID, you can use that here instead of keys
 
         last_seen_at : typing.Optional[dt.datetime]
 
         name : typing.Optional[str]
+
+        parent_company_id : typing.Optional[str]
+            Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged.
+
+        parent_keys : typing.Optional[typing.Dict[str, str]]
+            Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged.
 
         prevent_key_remap : typing.Optional[bool]
 
@@ -3328,9 +3625,12 @@ class AsyncCompaniesClient:
             keys=keys,
             base_plan_id=base_plan_id,
             base_plan_price_id=base_plan_price_id,
+            company_type=company_type,
             id=id,
             last_seen_at=last_seen_at,
             name=name,
+            parent_company_id=parent_company_id,
+            parent_keys=parent_keys,
             prevent_key_remap=prevent_key_remap,
             remove_keys=remove_keys,
             traits=traits,

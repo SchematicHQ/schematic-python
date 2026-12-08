@@ -8,6 +8,11 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class CompanyResponseData(UniversalBaseModel):
+    company_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    A label for the kind of company this is, such as account or store.
+    """
+
     created_at: dt.datetime
     environment_id: str
     id: str

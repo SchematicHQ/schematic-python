@@ -6,6 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .actor_type import ActorType
 from .environment_response_data import EnvironmentResponseData
+from .who_am_i_client_response_data import WhoAmIClientResponseData
 
 
 class WhoAmIResponseData(UniversalBaseModel):
@@ -13,6 +14,7 @@ class WhoAmIResponseData(UniversalBaseModel):
     account_name: str
     actor_type: ActorType
     api_key_id: typing.Optional[str] = None
+    client: typing.Optional[WhoAmIClientResponseData] = None
     environment_id: typing.Optional[str] = None
     environments: typing.List[EnvironmentResponseData]
     onboarding_complete: bool

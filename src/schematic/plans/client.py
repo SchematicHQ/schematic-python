@@ -23,6 +23,7 @@ from ..types.plan_currency_price_request_body import PlanCurrencyPriceRequestBod
 from ..types.plan_icon import PlanIcon
 from ..types.plan_type import PlanType
 from ..types.plan_version_migration_strategy import PlanVersionMigrationStrategy
+from ..types.set_discount import SetDiscount
 from ..types.tax_id_input import TaxIdInput
 from .raw_client import AsyncRawPlansClient, RawPlansClient
 from .types.count_billing_product_match_companies_response import CountBillingProductMatchCompaniesResponse
@@ -38,6 +39,7 @@ from .types.list_custom_plan_billings_response import ListCustomPlanBillingsResp
 from .types.list_plan_issues_response import ListPlanIssuesResponse
 from .types.list_plans_response import ListPlansResponse
 from .types.mark_custom_plan_billing_paid_response import MarkCustomPlanBillingPaidResponse
+from .types.preview_native_publish_response import PreviewNativePublishResponse
 from .types.preview_publish_plan_version_response import PreviewPublishPlanVersionResponse
 from .types.publish_plan_version_response import PublishPlanVersionResponse
 from .types.retry_custom_plan_billing_response import RetryCustomPlanBillingResponse
@@ -1210,6 +1212,168 @@ class PlansClient:
         )
         return _response.data
 
+    def preview_native_publish(
+        self,
+        plan_version_id: str,
+        *,
+        excluded_company_ids: typing.Sequence[str],
+        migration_strategy: PlanVersionMigrationStrategy,
+        activation_strategy: typing.Optional[CustomPlanActivationStrategy] = OMIT,
+        address: typing.Optional[CustomerBillingAddress] = OMIT,
+        align_with_billing_entity: typing.Optional[bool] = OMIT,
+        billing_cycle_anchor: typing.Optional[dt.datetime] = OMIT,
+        billing_entity_id: typing.Optional[str] = OMIT,
+        billing_start_date: typing.Optional[dt.datetime] = OMIT,
+        collection_method: typing.Optional[BillingCollectionMethod] = OMIT,
+        coupon_external_id: typing.Optional[str] = OMIT,
+        custom_field_values: typing.Optional[typing.Sequence[CheckoutFieldValue]] = OMIT,
+        customer_email: typing.Optional[str] = OMIT,
+        days_until_due: typing.Optional[int] = OMIT,
+        discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
+        end_date: typing.Optional[dt.datetime] = OMIT,
+        gating_days: typing.Optional[int] = OMIT,
+        payment_gating: typing.Optional[PaymentGating] = OMIT,
+        phone: typing.Optional[str] = OMIT,
+        prorate_first_period: typing.Optional[bool] = OMIT,
+        proration_behavior: typing.Optional[MigrationProrationBehavior] = OMIT,
+        require_no_migration: typing.Optional[bool] = OMIT,
+        scheduled_at: typing.Optional[dt.datetime] = OMIT,
+        send_invoice: typing.Optional[bool] = OMIT,
+        tax_id: typing.Optional[TaxIdInput] = OMIT,
+        trial_end: typing.Optional[dt.datetime] = OMIT,
+        trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> PreviewNativePublishResponse:
+        """
+        Parameters
+        ----------
+        plan_version_id : str
+            plan_version_id
+
+        excluded_company_ids : typing.Sequence[str]
+
+        migration_strategy : PlanVersionMigrationStrategy
+
+        activation_strategy : typing.Optional[CustomPlanActivationStrategy]
+            When the company gets the plan. On a custom-plan first publish, charging the default payment method always activates on payment. On a custom-plan republish, on_payment is only accepted when the amendment is invoiced today (migration_strategy immediate, proration_behavior always_invoice, collection_method send_invoice): the company stays on its current version until that invoice is paid.
+
+        address : typing.Optional[CustomerBillingAddress]
+
+        align_with_billing_entity : typing.Optional[bool]
+            When true, the subscription renews on the same date as the subscriptions billing_entity_id pays for, and the partial first period is billed pro rata unless prorate_first_period is false. Requires billing_entity_id, and can't be combined with billing_cycle_anchor. Only honored on a first publish that starts a subscription.
+
+        billing_cycle_anchor : typing.Optional[dt.datetime]
+            The date the subscription's billing period renews on. Only honored on a first publish that starts a subscription.
+
+        billing_entity_id : typing.Optional[str]
+            The company that pays for the subscription a custom plan's first publish starts. Must already have a Stripe customer. Only honored on a first publish that starts a subscription, and not when Schematic bills the company.
+
+        billing_start_date : typing.Optional[dt.datetime]
+            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.
+
+        collection_method : typing.Optional[BillingCollectionMethod]
+            How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
+
+        coupon_external_id : typing.Optional[str]
+            A Stripe coupon to apply. On a custom-plan republish it discounts the amendment invoice and is only used when that invoice is raised today; it must exist in Stripe. It is attached to the subscription, so a repeating or forever coupon also discounts the renewals that follow.
+
+        custom_field_values : typing.Optional[typing.Sequence[CheckoutFieldValue]]
+
+        customer_email : typing.Optional[str]
+
+        days_until_due : typing.Optional[int]
+            Payment terms in days. On a custom-plan republish they apply to the amendment invoice only, leave the subscription's renewal terms unchanged, and are only used when that invoice is raised today and sent rather than charged. Defaults to the subscription's terms.
+
+        discounts : typing.Optional[typing.Sequence[SetDiscount]]
+            Discounts the subscription a custom plan's first publish starts carries from its first invoice, by discount_id or defined inline with new. Only when Schematic bills the company, and not with a trial.
+
+        end_date : typing.Optional[dt.datetime]
+            When a custom plan that doesn't renew ends: the subscription is canceled, the company moves to the fallback plan, and no renewal invoice is raised. Required when the version's renewal_policy is expire_to_default, and refused otherwise. Moved back to the last renewal on or before it, which must leave at least one whole billing period. Only honored on a first publish that starts a subscription.
+
+        gating_days : typing.Optional[int]
+            With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
+
+        payment_gating : typing.Optional[PaymentGating]
+            What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
+
+        phone : typing.Optional[str]
+
+        prorate_first_period : typing.Optional[bool]
+            When true, the partial period between the subscription starting and its renewal date is billed pro rata straight away. When false that period is free and no invoice is raised until the renewal date. Only applies alongside billing_cycle_anchor. Defaults to true.
+
+        proration_behavior : typing.Optional[MigrationProrationBehavior]
+            How Stripe handles the price difference when companies are migrated. With migration_strategy immediate, omitted means create_prorations. With end_of_billing_period only none is accepted and means the same as omitting it: the change lands on the renewal boundary, so there is nothing to prorate. With scheduled any value is accepted and omitted means none. Not accepted with leave.
+
+        require_no_migration : typing.Optional[bool]
+            Refuse the publish if any company would be migrated onto the new version
+
+        scheduled_at : typing.Optional[dt.datetime]
+            When every company moves, for migration_strategy scheduled. Must be in the future; the migration runs within about a minute of this time. Not accepted with other strategies.
+
+        send_invoice : typing.Optional[bool]
+            Whether Stripe emails the invoice when it is finalized. Defaults to true.
+
+        tax_id : typing.Optional[TaxIdInput]
+
+        trial_end : typing.Optional[dt.datetime]
+            Starts the custom plan with a trial that ends at this time. Nothing is invoiced until the trial ends, and the billing period renews from then. Only for a company Schematic bills itself, on a first publish that starts a subscription.
+
+        trial_end_behavior : typing.Optional[BillingSubscriptionTrialEndSetting]
+            What happens when the trial reaches its end date: subscribe starts billing, cancel moves the company off the plan. Defaults to subscribe. Requires trial_end.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PreviewNativePublishResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.plans.preview_native_publish(
+            plan_version_id="plan_version_id",
+            excluded_company_ids=["excluded_company_ids"],
+            migration_strategy="end_of_billing_period",
+        )
+        """
+        _response = self._raw_client.preview_native_publish(
+            plan_version_id,
+            excluded_company_ids=excluded_company_ids,
+            migration_strategy=migration_strategy,
+            activation_strategy=activation_strategy,
+            address=address,
+            align_with_billing_entity=align_with_billing_entity,
+            billing_cycle_anchor=billing_cycle_anchor,
+            billing_entity_id=billing_entity_id,
+            billing_start_date=billing_start_date,
+            collection_method=collection_method,
+            coupon_external_id=coupon_external_id,
+            custom_field_values=custom_field_values,
+            customer_email=customer_email,
+            days_until_due=days_until_due,
+            discounts=discounts,
+            end_date=end_date,
+            gating_days=gating_days,
+            payment_gating=payment_gating,
+            phone=phone,
+            prorate_first_period=prorate_first_period,
+            proration_behavior=proration_behavior,
+            require_no_migration=require_no_migration,
+            scheduled_at=scheduled_at,
+            send_invoice=send_invoice,
+            tax_id=tax_id,
+            trial_end=trial_end,
+            trial_end_behavior=trial_end_behavior,
+            request_options=request_options,
+        )
+        return _response.data
+
     def publish_plan_version(
         self,
         plan_version_id: str,
@@ -1227,6 +1391,7 @@ class PlansClient:
         custom_field_values: typing.Optional[typing.Sequence[CheckoutFieldValue]] = OMIT,
         customer_email: typing.Optional[str] = OMIT,
         days_until_due: typing.Optional[int] = OMIT,
+        discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         end_date: typing.Optional[dt.datetime] = OMIT,
         gating_days: typing.Optional[int] = OMIT,
         payment_gating: typing.Optional[PaymentGating] = OMIT,
@@ -1281,14 +1446,17 @@ class PlansClient:
         days_until_due : typing.Optional[int]
             Payment terms in days. On a custom-plan republish they apply to the amendment invoice only, leave the subscription's renewal terms unchanged, and are only used when that invoice is raised today and sent rather than charged. Defaults to the subscription's terms.
 
+        discounts : typing.Optional[typing.Sequence[SetDiscount]]
+            Discounts the subscription a custom plan's first publish starts carries from its first invoice, by discount_id or defined inline with new. Only when Schematic bills the company, and not with a trial.
+
         end_date : typing.Optional[dt.datetime]
             When a custom plan that doesn't renew ends: the subscription is canceled, the company moves to the fallback plan, and no renewal invoice is raised. Required when the version's renewal_policy is expire_to_default, and refused otherwise. Moved back to the last renewal on or before it, which must leave at least one whole billing period. Only honored on a first publish that starts a subscription.
 
         gating_days : typing.Optional[int]
-            With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only applies when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
+            With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
         payment_gating : typing.Optional[PaymentGating]
-            What happens to the company's access when an invoice passes its due date: keep_serving keeps the plan and marks the subscription past due; revoke_after takes the plan away after gating_days. Only applies when Schematic bills the company, to every invoice on its contract, and never creates a plan version. Omitted keeps the contract's setting, which is keep_serving unless changed.
+            What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
         phone : typing.Optional[str]
 
@@ -1351,6 +1519,7 @@ class PlansClient:
             custom_field_values=custom_field_values,
             customer_email=customer_email,
             days_until_due=days_until_due,
+            discounts=discounts,
             end_date=end_date,
             gating_days=gating_days,
             payment_gating=payment_gating,
@@ -1384,6 +1553,7 @@ class PlansClient:
         custom_field_values: typing.Optional[typing.Sequence[CheckoutFieldValue]] = OMIT,
         customer_email: typing.Optional[str] = OMIT,
         days_until_due: typing.Optional[int] = OMIT,
+        discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         end_date: typing.Optional[dt.datetime] = OMIT,
         gating_days: typing.Optional[int] = OMIT,
         payment_gating: typing.Optional[PaymentGating] = OMIT,
@@ -1438,14 +1608,17 @@ class PlansClient:
         days_until_due : typing.Optional[int]
             Payment terms in days. On a custom-plan republish they apply to the amendment invoice only, leave the subscription's renewal terms unchanged, and are only used when that invoice is raised today and sent rather than charged. Defaults to the subscription's terms.
 
+        discounts : typing.Optional[typing.Sequence[SetDiscount]]
+            Discounts the subscription a custom plan's first publish starts carries from its first invoice, by discount_id or defined inline with new. Only when Schematic bills the company, and not with a trial.
+
         end_date : typing.Optional[dt.datetime]
             When a custom plan that doesn't renew ends: the subscription is canceled, the company moves to the fallback plan, and no renewal invoice is raised. Required when the version's renewal_policy is expire_to_default, and refused otherwise. Moved back to the last renewal on or before it, which must leave at least one whole billing period. Only honored on a first publish that starts a subscription.
 
         gating_days : typing.Optional[int]
-            With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only applies when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
+            With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
         payment_gating : typing.Optional[PaymentGating]
-            What happens to the company's access when an invoice passes its due date: keep_serving keeps the plan and marks the subscription past due; revoke_after takes the plan away after gating_days. Only applies when Schematic bills the company, to every invoice on its contract, and never creates a plan version. Omitted keeps the contract's setting, which is keep_serving unless changed.
+            What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
         phone : typing.Optional[str]
 
@@ -1508,6 +1681,7 @@ class PlansClient:
             custom_field_values=custom_field_values,
             customer_email=customer_email,
             days_until_due=days_until_due,
+            discounts=discounts,
             end_date=end_date,
             gating_days=gating_days,
             payment_gating=payment_gating,
@@ -2831,6 +3005,176 @@ class AsyncPlansClient:
         )
         return _response.data
 
+    async def preview_native_publish(
+        self,
+        plan_version_id: str,
+        *,
+        excluded_company_ids: typing.Sequence[str],
+        migration_strategy: PlanVersionMigrationStrategy,
+        activation_strategy: typing.Optional[CustomPlanActivationStrategy] = OMIT,
+        address: typing.Optional[CustomerBillingAddress] = OMIT,
+        align_with_billing_entity: typing.Optional[bool] = OMIT,
+        billing_cycle_anchor: typing.Optional[dt.datetime] = OMIT,
+        billing_entity_id: typing.Optional[str] = OMIT,
+        billing_start_date: typing.Optional[dt.datetime] = OMIT,
+        collection_method: typing.Optional[BillingCollectionMethod] = OMIT,
+        coupon_external_id: typing.Optional[str] = OMIT,
+        custom_field_values: typing.Optional[typing.Sequence[CheckoutFieldValue]] = OMIT,
+        customer_email: typing.Optional[str] = OMIT,
+        days_until_due: typing.Optional[int] = OMIT,
+        discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
+        end_date: typing.Optional[dt.datetime] = OMIT,
+        gating_days: typing.Optional[int] = OMIT,
+        payment_gating: typing.Optional[PaymentGating] = OMIT,
+        phone: typing.Optional[str] = OMIT,
+        prorate_first_period: typing.Optional[bool] = OMIT,
+        proration_behavior: typing.Optional[MigrationProrationBehavior] = OMIT,
+        require_no_migration: typing.Optional[bool] = OMIT,
+        scheduled_at: typing.Optional[dt.datetime] = OMIT,
+        send_invoice: typing.Optional[bool] = OMIT,
+        tax_id: typing.Optional[TaxIdInput] = OMIT,
+        trial_end: typing.Optional[dt.datetime] = OMIT,
+        trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> PreviewNativePublishResponse:
+        """
+        Parameters
+        ----------
+        plan_version_id : str
+            plan_version_id
+
+        excluded_company_ids : typing.Sequence[str]
+
+        migration_strategy : PlanVersionMigrationStrategy
+
+        activation_strategy : typing.Optional[CustomPlanActivationStrategy]
+            When the company gets the plan. On a custom-plan first publish, charging the default payment method always activates on payment. On a custom-plan republish, on_payment is only accepted when the amendment is invoiced today (migration_strategy immediate, proration_behavior always_invoice, collection_method send_invoice): the company stays on its current version until that invoice is paid.
+
+        address : typing.Optional[CustomerBillingAddress]
+
+        align_with_billing_entity : typing.Optional[bool]
+            When true, the subscription renews on the same date as the subscriptions billing_entity_id pays for, and the partial first period is billed pro rata unless prorate_first_period is false. Requires billing_entity_id, and can't be combined with billing_cycle_anchor. Only honored on a first publish that starts a subscription.
+
+        billing_cycle_anchor : typing.Optional[dt.datetime]
+            The date the subscription's billing period renews on. Only honored on a first publish that starts a subscription.
+
+        billing_entity_id : typing.Optional[str]
+            The company that pays for the subscription a custom plan's first publish starts. Must already have a Stripe customer. Only honored on a first publish that starts a subscription, and not when Schematic bills the company.
+
+        billing_start_date : typing.Optional[dt.datetime]
+            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.
+
+        collection_method : typing.Optional[BillingCollectionMethod]
+            How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
+
+        coupon_external_id : typing.Optional[str]
+            A Stripe coupon to apply. On a custom-plan republish it discounts the amendment invoice and is only used when that invoice is raised today; it must exist in Stripe. It is attached to the subscription, so a repeating or forever coupon also discounts the renewals that follow.
+
+        custom_field_values : typing.Optional[typing.Sequence[CheckoutFieldValue]]
+
+        customer_email : typing.Optional[str]
+
+        days_until_due : typing.Optional[int]
+            Payment terms in days. On a custom-plan republish they apply to the amendment invoice only, leave the subscription's renewal terms unchanged, and are only used when that invoice is raised today and sent rather than charged. Defaults to the subscription's terms.
+
+        discounts : typing.Optional[typing.Sequence[SetDiscount]]
+            Discounts the subscription a custom plan's first publish starts carries from its first invoice, by discount_id or defined inline with new. Only when Schematic bills the company, and not with a trial.
+
+        end_date : typing.Optional[dt.datetime]
+            When a custom plan that doesn't renew ends: the subscription is canceled, the company moves to the fallback plan, and no renewal invoice is raised. Required when the version's renewal_policy is expire_to_default, and refused otherwise. Moved back to the last renewal on or before it, which must leave at least one whole billing period. Only honored on a first publish that starts a subscription.
+
+        gating_days : typing.Optional[int]
+            With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
+
+        payment_gating : typing.Optional[PaymentGating]
+            What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
+
+        phone : typing.Optional[str]
+
+        prorate_first_period : typing.Optional[bool]
+            When true, the partial period between the subscription starting and its renewal date is billed pro rata straight away. When false that period is free and no invoice is raised until the renewal date. Only applies alongside billing_cycle_anchor. Defaults to true.
+
+        proration_behavior : typing.Optional[MigrationProrationBehavior]
+            How Stripe handles the price difference when companies are migrated. With migration_strategy immediate, omitted means create_prorations. With end_of_billing_period only none is accepted and means the same as omitting it: the change lands on the renewal boundary, so there is nothing to prorate. With scheduled any value is accepted and omitted means none. Not accepted with leave.
+
+        require_no_migration : typing.Optional[bool]
+            Refuse the publish if any company would be migrated onto the new version
+
+        scheduled_at : typing.Optional[dt.datetime]
+            When every company moves, for migration_strategy scheduled. Must be in the future; the migration runs within about a minute of this time. Not accepted with other strategies.
+
+        send_invoice : typing.Optional[bool]
+            Whether Stripe emails the invoice when it is finalized. Defaults to true.
+
+        tax_id : typing.Optional[TaxIdInput]
+
+        trial_end : typing.Optional[dt.datetime]
+            Starts the custom plan with a trial that ends at this time. Nothing is invoiced until the trial ends, and the billing period renews from then. Only for a company Schematic bills itself, on a first publish that starts a subscription.
+
+        trial_end_behavior : typing.Optional[BillingSubscriptionTrialEndSetting]
+            What happens when the trial reaches its end date: subscribe starts billing, cancel moves the company off the plan. Defaults to subscribe. Requires trial_end.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PreviewNativePublishResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.plans.preview_native_publish(
+                plan_version_id="plan_version_id",
+                excluded_company_ids=["excluded_company_ids"],
+                migration_strategy="end_of_billing_period",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.preview_native_publish(
+            plan_version_id,
+            excluded_company_ids=excluded_company_ids,
+            migration_strategy=migration_strategy,
+            activation_strategy=activation_strategy,
+            address=address,
+            align_with_billing_entity=align_with_billing_entity,
+            billing_cycle_anchor=billing_cycle_anchor,
+            billing_entity_id=billing_entity_id,
+            billing_start_date=billing_start_date,
+            collection_method=collection_method,
+            coupon_external_id=coupon_external_id,
+            custom_field_values=custom_field_values,
+            customer_email=customer_email,
+            days_until_due=days_until_due,
+            discounts=discounts,
+            end_date=end_date,
+            gating_days=gating_days,
+            payment_gating=payment_gating,
+            phone=phone,
+            prorate_first_period=prorate_first_period,
+            proration_behavior=proration_behavior,
+            require_no_migration=require_no_migration,
+            scheduled_at=scheduled_at,
+            send_invoice=send_invoice,
+            tax_id=tax_id,
+            trial_end=trial_end,
+            trial_end_behavior=trial_end_behavior,
+            request_options=request_options,
+        )
+        return _response.data
+
     async def publish_plan_version(
         self,
         plan_version_id: str,
@@ -2848,6 +3192,7 @@ class AsyncPlansClient:
         custom_field_values: typing.Optional[typing.Sequence[CheckoutFieldValue]] = OMIT,
         customer_email: typing.Optional[str] = OMIT,
         days_until_due: typing.Optional[int] = OMIT,
+        discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         end_date: typing.Optional[dt.datetime] = OMIT,
         gating_days: typing.Optional[int] = OMIT,
         payment_gating: typing.Optional[PaymentGating] = OMIT,
@@ -2902,14 +3247,17 @@ class AsyncPlansClient:
         days_until_due : typing.Optional[int]
             Payment terms in days. On a custom-plan republish they apply to the amendment invoice only, leave the subscription's renewal terms unchanged, and are only used when that invoice is raised today and sent rather than charged. Defaults to the subscription's terms.
 
+        discounts : typing.Optional[typing.Sequence[SetDiscount]]
+            Discounts the subscription a custom plan's first publish starts carries from its first invoice, by discount_id or defined inline with new. Only when Schematic bills the company, and not with a trial.
+
         end_date : typing.Optional[dt.datetime]
             When a custom plan that doesn't renew ends: the subscription is canceled, the company moves to the fallback plan, and no renewal invoice is raised. Required when the version's renewal_policy is expire_to_default, and refused otherwise. Moved back to the last renewal on or before it, which must leave at least one whole billing period. Only honored on a first publish that starts a subscription.
 
         gating_days : typing.Optional[int]
-            With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only applies when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
+            With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
         payment_gating : typing.Optional[PaymentGating]
-            What happens to the company's access when an invoice passes its due date: keep_serving keeps the plan and marks the subscription past due; revoke_after takes the plan away after gating_days. Only applies when Schematic bills the company, to every invoice on its contract, and never creates a plan version. Omitted keeps the contract's setting, which is keep_serving unless changed.
+            What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
         phone : typing.Optional[str]
 
@@ -2980,6 +3328,7 @@ class AsyncPlansClient:
             custom_field_values=custom_field_values,
             customer_email=customer_email,
             days_until_due=days_until_due,
+            discounts=discounts,
             end_date=end_date,
             gating_days=gating_days,
             payment_gating=payment_gating,
@@ -3013,6 +3362,7 @@ class AsyncPlansClient:
         custom_field_values: typing.Optional[typing.Sequence[CheckoutFieldValue]] = OMIT,
         customer_email: typing.Optional[str] = OMIT,
         days_until_due: typing.Optional[int] = OMIT,
+        discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         end_date: typing.Optional[dt.datetime] = OMIT,
         gating_days: typing.Optional[int] = OMIT,
         payment_gating: typing.Optional[PaymentGating] = OMIT,
@@ -3067,14 +3417,17 @@ class AsyncPlansClient:
         days_until_due : typing.Optional[int]
             Payment terms in days. On a custom-plan republish they apply to the amendment invoice only, leave the subscription's renewal terms unchanged, and are only used when that invoice is raised today and sent rather than charged. Defaults to the subscription's terms.
 
+        discounts : typing.Optional[typing.Sequence[SetDiscount]]
+            Discounts the subscription a custom plan's first publish starts carries from its first invoice, by discount_id or defined inline with new. Only when Schematic bills the company, and not with a trial.
+
         end_date : typing.Optional[dt.datetime]
             When a custom plan that doesn't renew ends: the subscription is canceled, the company moves to the fallback plan, and no renewal invoice is raised. Required when the version's renewal_policy is expire_to_default, and refused otherwise. Moved back to the last renewal on or before it, which must leave at least one whole billing period. Only honored on a first publish that starts a subscription.
 
         gating_days : typing.Optional[int]
-            With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only applies when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
+            With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
         payment_gating : typing.Optional[PaymentGating]
-            What happens to the company's access when an invoice passes its due date: keep_serving keeps the plan and marks the subscription past due; revoke_after takes the plan away after gating_days. Only applies when Schematic bills the company, to every invoice on its contract, and never creates a plan version. Omitted keeps the contract's setting, which is keep_serving unless changed.
+            What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
         phone : typing.Optional[str]
 
@@ -3145,6 +3498,7 @@ class AsyncPlansClient:
             custom_field_values=custom_field_values,
             customer_email=customer_email,
             days_until_due=days_until_due,
+            discounts=discounts,
             end_date=end_date,
             gating_days=gating_days,
             payment_gating=payment_gating,

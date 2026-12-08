@@ -35,6 +35,8 @@ class PlanCreditGrantView(UniversalBaseModel):
     billing_credit_auto_topup_threshold_percent: typing.Optional[int] = None
     billing_credit_can_buy_bundles: bool
     billing_credit_overdraft_limit: typing.Optional[float] = None
+    billing_credit_overdraft_max_limit: typing.Optional[float] = None
+    billing_credit_overdraft_user_controlled: bool
     billing_credit_postpaid_enabled: bool
     billing_credit_postpaid_rate_per_unit: typing.Optional[int] = None
     billing_credit_postpaid_rate_per_unit_decimal: typing.Optional[str] = None

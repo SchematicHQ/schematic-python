@@ -1994,6 +1994,7 @@ class EntitlementsClient:
         *,
         company_id: str,
         metric: UserUsageMetric,
+        currency: typing.Optional[Currency] = None,
         end_time: typing.Optional[dt.datetime] = None,
         feature_id: typing.Optional[str] = None,
         limit: typing.Optional[int] = None,
@@ -2009,6 +2010,9 @@ class EntitlementsClient:
 
         metric : UserUsageMetric
             Which metric to break usage down by
+
+        currency : typing.Optional[Currency]
+            Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
 
         end_time : typing.Optional[dt.datetime]
             End of the usage window (exclusive); defaults to now
@@ -2044,11 +2048,12 @@ class EntitlementsClient:
         )
         client.entitlements.list_company_user_usage(
             company_id="company_id",
+            currency="aed",
             end_time=datetime.datetime.fromisoformat(
                 "2024-01-15 09:30:00+00:00",
             ),
             feature_id="feature_id",
-            metric="credits",
+            metric="cost",
             limit=1000000,
             offset=1000000,
             start_time=datetime.datetime.fromisoformat(
@@ -2059,6 +2064,7 @@ class EntitlementsClient:
         _response = self._raw_client.list_company_user_usage(
             company_id=company_id,
             metric=metric,
+            currency=currency,
             end_time=end_time,
             feature_id=feature_id,
             limit=limit,
@@ -2073,6 +2079,7 @@ class EntitlementsClient:
         *,
         company_id: str,
         metric: UserUsageMetric,
+        currency: typing.Optional[Currency] = None,
         end_time: typing.Optional[dt.datetime] = None,
         feature_id: typing.Optional[str] = None,
         limit: typing.Optional[int] = None,
@@ -2088,6 +2095,9 @@ class EntitlementsClient:
 
         metric : UserUsageMetric
             Which metric to break usage down by
+
+        currency : typing.Optional[Currency]
+            Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
 
         end_time : typing.Optional[dt.datetime]
             End of the usage window (exclusive); defaults to now
@@ -2123,11 +2133,12 @@ class EntitlementsClient:
         )
         client.entitlements.count_company_user_usage(
             company_id="company_id",
+            currency="aed",
             end_time=datetime.datetime.fromisoformat(
                 "2024-01-15 09:30:00+00:00",
             ),
             feature_id="feature_id",
-            metric="credits",
+            metric="cost",
             limit=1000000,
             offset=1000000,
             start_time=datetime.datetime.fromisoformat(
@@ -2138,6 +2149,7 @@ class EntitlementsClient:
         _response = self._raw_client.count_company_user_usage(
             company_id=company_id,
             metric=metric,
+            currency=currency,
             end_time=end_time,
             feature_id=feature_id,
             limit=limit,
@@ -4345,6 +4357,7 @@ class AsyncEntitlementsClient:
         *,
         company_id: str,
         metric: UserUsageMetric,
+        currency: typing.Optional[Currency] = None,
         end_time: typing.Optional[dt.datetime] = None,
         feature_id: typing.Optional[str] = None,
         limit: typing.Optional[int] = None,
@@ -4360,6 +4373,9 @@ class AsyncEntitlementsClient:
 
         metric : UserUsageMetric
             Which metric to break usage down by
+
+        currency : typing.Optional[Currency]
+            Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
 
         end_time : typing.Optional[dt.datetime]
             End of the usage window (exclusive); defaults to now
@@ -4399,11 +4415,12 @@ class AsyncEntitlementsClient:
         async def main() -> None:
             await client.entitlements.list_company_user_usage(
                 company_id="company_id",
+                currency="aed",
                 end_time=datetime.datetime.fromisoformat(
                     "2024-01-15 09:30:00+00:00",
                 ),
                 feature_id="feature_id",
-                metric="credits",
+                metric="cost",
                 limit=1000000,
                 offset=1000000,
                 start_time=datetime.datetime.fromisoformat(
@@ -4417,6 +4434,7 @@ class AsyncEntitlementsClient:
         _response = await self._raw_client.list_company_user_usage(
             company_id=company_id,
             metric=metric,
+            currency=currency,
             end_time=end_time,
             feature_id=feature_id,
             limit=limit,
@@ -4431,6 +4449,7 @@ class AsyncEntitlementsClient:
         *,
         company_id: str,
         metric: UserUsageMetric,
+        currency: typing.Optional[Currency] = None,
         end_time: typing.Optional[dt.datetime] = None,
         feature_id: typing.Optional[str] = None,
         limit: typing.Optional[int] = None,
@@ -4446,6 +4465,9 @@ class AsyncEntitlementsClient:
 
         metric : UserUsageMetric
             Which metric to break usage down by
+
+        currency : typing.Optional[Currency]
+            Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
 
         end_time : typing.Optional[dt.datetime]
             End of the usage window (exclusive); defaults to now
@@ -4485,11 +4507,12 @@ class AsyncEntitlementsClient:
         async def main() -> None:
             await client.entitlements.count_company_user_usage(
                 company_id="company_id",
+                currency="aed",
                 end_time=datetime.datetime.fromisoformat(
                     "2024-01-15 09:30:00+00:00",
                 ),
                 feature_id="feature_id",
-                metric="credits",
+                metric="cost",
                 limit=1000000,
                 offset=1000000,
                 start_time=datetime.datetime.fromisoformat(
@@ -4503,6 +4526,7 @@ class AsyncEntitlementsClient:
         _response = await self._raw_client.count_company_user_usage(
             company_id=company_id,
             metric=metric,
+            currency=currency,
             end_time=end_time,
             feature_id=feature_id,
             limit=limit,

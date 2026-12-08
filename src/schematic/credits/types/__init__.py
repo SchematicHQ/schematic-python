@@ -46,6 +46,8 @@ if typing.TYPE_CHECKING:
     from .list_billing_plan_credit_grants_response import ListBillingPlanCreditGrantsResponse
     from .list_company_credit_balances_params import ListCompanyCreditBalancesParams
     from .list_company_credit_balances_response import ListCompanyCreditBalancesResponse
+    from .list_company_credit_overdrafts_params import ListCompanyCreditOverdraftsParams
+    from .list_company_credit_overdrafts_response import ListCompanyCreditOverdraftsResponse
     from .list_company_grants_params import ListCompanyGrantsParams
     from .list_company_grants_response import ListCompanyGrantsResponse
     from .list_credit_bundles_params import ListCreditBundlesParams
@@ -59,6 +61,7 @@ if typing.TYPE_CHECKING:
     from .release_credit_lease_response import ReleaseCreditLeaseResponse
     from .release_credit_reservation_response import ReleaseCreditReservationResponse
     from .reserve_credits_response import ReserveCreditsResponse
+    from .save_company_credit_overdraft_response import SaveCompanyCreditOverdraftResponse
     from .soft_delete_billing_credit_response import SoftDeleteBillingCreditResponse
     from .update_billing_credit_response import UpdateBillingCreditResponse
     from .update_billing_plan_credit_grant_response import UpdateBillingPlanCreditGrantResponse
@@ -106,6 +109,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListBillingPlanCreditGrantsResponse": ".list_billing_plan_credit_grants_response",
     "ListCompanyCreditBalancesParams": ".list_company_credit_balances_params",
     "ListCompanyCreditBalancesResponse": ".list_company_credit_balances_response",
+    "ListCompanyCreditOverdraftsParams": ".list_company_credit_overdrafts_params",
+    "ListCompanyCreditOverdraftsResponse": ".list_company_credit_overdrafts_response",
     "ListCompanyGrantsParams": ".list_company_grants_params",
     "ListCompanyGrantsResponse": ".list_company_grants_response",
     "ListCreditBundlesParams": ".list_credit_bundles_params",
@@ -119,6 +124,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReleaseCreditLeaseResponse": ".release_credit_lease_response",
     "ReleaseCreditReservationResponse": ".release_credit_reservation_response",
     "ReserveCreditsResponse": ".reserve_credits_response",
+    "SaveCompanyCreditOverdraftResponse": ".save_company_credit_overdraft_response",
     "SoftDeleteBillingCreditResponse": ".soft_delete_billing_credit_response",
     "UpdateBillingCreditResponse": ".update_billing_credit_response",
     "UpdateBillingPlanCreditGrantResponse": ".update_billing_plan_credit_grant_response",
@@ -190,6 +196,8 @@ __all__ = [
     "ListBillingPlanCreditGrantsResponse",
     "ListCompanyCreditBalancesParams",
     "ListCompanyCreditBalancesResponse",
+    "ListCompanyCreditOverdraftsParams",
+    "ListCompanyCreditOverdraftsResponse",
     "ListCompanyGrantsParams",
     "ListCompanyGrantsResponse",
     "ListCreditBundlesParams",
@@ -203,6 +211,7 @@ __all__ = [
     "ReleaseCreditLeaseResponse",
     "ReleaseCreditReservationResponse",
     "ReserveCreditsResponse",
+    "SaveCompanyCreditOverdraftResponse",
     "SoftDeleteBillingCreditResponse",
     "UpdateBillingCreditResponse",
     "UpdateBillingPlanCreditGrantResponse",

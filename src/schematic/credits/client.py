@@ -61,6 +61,7 @@ from .types.grant_billing_credits_to_company_response import GrantBillingCredits
 from .types.list_billing_credits_response import ListBillingCreditsResponse
 from .types.list_billing_plan_credit_grants_response import ListBillingPlanCreditGrantsResponse
 from .types.list_company_credit_balances_response import ListCompanyCreditBalancesResponse
+from .types.list_company_credit_overdrafts_response import ListCompanyCreditOverdraftsResponse
 from .types.list_company_grants_response import ListCompanyGrantsResponse
 from .types.list_credit_bundles_response import ListCreditBundlesResponse
 from .types.list_credit_event_ledger_response import ListCreditEventLedgerResponse
@@ -69,6 +70,7 @@ from .types.list_grants_for_credit_response import ListGrantsForCreditResponse
 from .types.release_credit_lease_response import ReleaseCreditLeaseResponse
 from .types.release_credit_reservation_response import ReleaseCreditReservationResponse
 from .types.reserve_credits_response import ReserveCreditsResponse
+from .types.save_company_credit_overdraft_response import SaveCompanyCreditOverdraftResponse
 from .types.soft_delete_billing_credit_response import SoftDeleteBillingCreditResponse
 from .types.update_billing_credit_response import UpdateBillingCreditResponse
 from .types.update_billing_plan_credit_grant_response import UpdateBillingPlanCreditGrantResponse
@@ -822,6 +824,120 @@ class CreditsClient:
         )
         return _response.data
 
+    def list_company_credit_overdrafts(
+        self, *, company_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> ListCompanyCreditOverdraftsResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            The company whose overdraft limits to list.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ListCompanyCreditOverdraftsResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.credits.list_company_credit_overdrafts(
+            company_id="company_id",
+        )
+        """
+        _response = self._raw_client.list_company_credit_overdrafts(
+            company_id=company_id, request_options=request_options
+        )
+        return _response.data
+
+    def save_company_credit_overdraft(
+        self,
+        *,
+        company_id: str,
+        credit_id: str,
+        overdraft_limit: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SaveCompanyCreditOverdraftResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            The company the limit applies to.
+
+        credit_id : str
+            The credit the limit applies to.
+
+        overdraft_limit : typing.Optional[float]
+            The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SaveCompanyCreditOverdraftResponse
+            Created
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.credits.save_company_credit_overdraft(
+            company_id="company_id",
+            credit_id="credit_id",
+        )
+        """
+        _response = self._raw_client.save_company_credit_overdraft(
+            company_id=company_id, credit_id=credit_id, overdraft_limit=overdraft_limit, request_options=request_options
+        )
+        return _response.data
+
+    def delete_company_credit_overdraft(
+        self, company_id: str, credit_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        credit_id : str
+            credit_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.credits.delete_company_credit_overdraft(
+            company_id="company_id",
+            credit_id="credit_id",
+        )
+        """
+        _response = self._raw_client.delete_company_credit_overdraft(
+            company_id, credit_id, request_options=request_options
+        )
+        return _response.data
+
     def count_billing_credits(
         self,
         *,
@@ -1445,6 +1561,8 @@ class CreditsClient:
         expiry_unit_count: typing.Optional[int] = OMIT,
         license_id: typing.Optional[str] = OMIT,
         overdraft_limit: typing.Optional[float] = OMIT,
+        overdraft_max_limit: typing.Optional[float] = OMIT,
+        overdraft_user_controlled: typing.Optional[bool] = OMIT,
         plan_version_id: typing.Optional[str] = OMIT,
         postpaid_enabled: typing.Optional[bool] = OMIT,
         postpaid_rate_per_unit: typing.Optional[int] = OMIT,
@@ -1520,6 +1638,12 @@ class CreditsClient:
 
         overdraft_limit : typing.Optional[float]
             Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
+
+        overdraft_max_limit : typing.Optional[float]
+            Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Omit to let a company pick any limit.
+
+        overdraft_user_controlled : typing.Optional[bool]
+            Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
 
         plan_version_id : typing.Optional[str]
 
@@ -1605,6 +1729,8 @@ class CreditsClient:
             expiry_unit_count=expiry_unit_count,
             license_id=license_id,
             overdraft_limit=overdraft_limit,
+            overdraft_max_limit=overdraft_max_limit,
+            overdraft_user_controlled=overdraft_user_controlled,
             plan_version_id=plan_version_id,
             postpaid_enabled=postpaid_enabled,
             postpaid_rate_per_unit=postpaid_rate_per_unit,
@@ -1682,6 +1808,8 @@ class CreditsClient:
         expiry_unit_count: typing.Optional[int] = OMIT,
         license_id: typing.Optional[str] = OMIT,
         overdraft_limit: typing.Optional[float] = OMIT,
+        overdraft_max_limit: typing.Optional[float] = OMIT,
+        overdraft_user_controlled: typing.Optional[bool] = OMIT,
         postpaid_enabled: typing.Optional[bool] = OMIT,
         postpaid_rate_per_unit: typing.Optional[int] = OMIT,
         postpaid_rate_per_unit_decimal: typing.Optional[str] = OMIT,
@@ -1755,6 +1883,12 @@ class CreditsClient:
 
         overdraft_limit : typing.Optional[float]
             Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Send null to remove the limit.
+
+        overdraft_max_limit : typing.Optional[float]
+            Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.
+
+        overdraft_user_controlled : typing.Optional[bool]
+            Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
 
         postpaid_enabled : typing.Optional[bool]
             Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
@@ -1835,6 +1969,8 @@ class CreditsClient:
             expiry_unit_count=expiry_unit_count,
             license_id=license_id,
             overdraft_limit=overdraft_limit,
+            overdraft_max_limit=overdraft_max_limit,
+            overdraft_user_controlled=overdraft_user_controlled,
             postpaid_enabled=postpaid_enabled,
             postpaid_rate_per_unit=postpaid_rate_per_unit,
             postpaid_rate_per_unit_decimal=postpaid_rate_per_unit_decimal,
@@ -3448,6 +3584,144 @@ class AsyncCreditsClient:
         )
         return _response.data
 
+    async def list_company_credit_overdrafts(
+        self, *, company_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> ListCompanyCreditOverdraftsResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            The company whose overdraft limits to list.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ListCompanyCreditOverdraftsResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.credits.list_company_credit_overdrafts(
+                company_id="company_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_company_credit_overdrafts(
+            company_id=company_id, request_options=request_options
+        )
+        return _response.data
+
+    async def save_company_credit_overdraft(
+        self,
+        *,
+        company_id: str,
+        credit_id: str,
+        overdraft_limit: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SaveCompanyCreditOverdraftResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            The company the limit applies to.
+
+        credit_id : str
+            The credit the limit applies to.
+
+        overdraft_limit : typing.Optional[float]
+            The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SaveCompanyCreditOverdraftResponse
+            Created
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.credits.save_company_credit_overdraft(
+                company_id="company_id",
+                credit_id="credit_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.save_company_credit_overdraft(
+            company_id=company_id, credit_id=credit_id, overdraft_limit=overdraft_limit, request_options=request_options
+        )
+        return _response.data
+
+    async def delete_company_credit_overdraft(
+        self, company_id: str, credit_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        credit_id : str
+            credit_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.credits.delete_company_credit_overdraft(
+                company_id="company_id",
+                credit_id="credit_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_company_credit_overdraft(
+            company_id, credit_id, request_options=request_options
+        )
+        return _response.data
+
     async def count_billing_credits(
         self,
         *,
@@ -4159,6 +4433,8 @@ class AsyncCreditsClient:
         expiry_unit_count: typing.Optional[int] = OMIT,
         license_id: typing.Optional[str] = OMIT,
         overdraft_limit: typing.Optional[float] = OMIT,
+        overdraft_max_limit: typing.Optional[float] = OMIT,
+        overdraft_user_controlled: typing.Optional[bool] = OMIT,
         plan_version_id: typing.Optional[str] = OMIT,
         postpaid_enabled: typing.Optional[bool] = OMIT,
         postpaid_rate_per_unit: typing.Optional[int] = OMIT,
@@ -4234,6 +4510,12 @@ class AsyncCreditsClient:
 
         overdraft_limit : typing.Optional[float]
             Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
+
+        overdraft_max_limit : typing.Optional[float]
+            Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Omit to let a company pick any limit.
+
+        overdraft_user_controlled : typing.Optional[bool]
+            Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
 
         plan_version_id : typing.Optional[str]
 
@@ -4327,6 +4609,8 @@ class AsyncCreditsClient:
             expiry_unit_count=expiry_unit_count,
             license_id=license_id,
             overdraft_limit=overdraft_limit,
+            overdraft_max_limit=overdraft_max_limit,
+            overdraft_user_controlled=overdraft_user_controlled,
             plan_version_id=plan_version_id,
             postpaid_enabled=postpaid_enabled,
             postpaid_rate_per_unit=postpaid_rate_per_unit,
@@ -4412,6 +4696,8 @@ class AsyncCreditsClient:
         expiry_unit_count: typing.Optional[int] = OMIT,
         license_id: typing.Optional[str] = OMIT,
         overdraft_limit: typing.Optional[float] = OMIT,
+        overdraft_max_limit: typing.Optional[float] = OMIT,
+        overdraft_user_controlled: typing.Optional[bool] = OMIT,
         postpaid_enabled: typing.Optional[bool] = OMIT,
         postpaid_rate_per_unit: typing.Optional[int] = OMIT,
         postpaid_rate_per_unit_decimal: typing.Optional[str] = OMIT,
@@ -4485,6 +4771,12 @@ class AsyncCreditsClient:
 
         overdraft_limit : typing.Optional[float]
             Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Send null to remove the limit.
+
+        overdraft_max_limit : typing.Optional[float]
+            Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.
+
+        overdraft_user_controlled : typing.Optional[bool]
+            Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
 
         postpaid_enabled : typing.Optional[bool]
             Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
@@ -4573,6 +4865,8 @@ class AsyncCreditsClient:
             expiry_unit_count=expiry_unit_count,
             license_id=license_id,
             overdraft_limit=overdraft_limit,
+            overdraft_max_limit=overdraft_max_limit,
+            overdraft_user_controlled=overdraft_user_controlled,
             postpaid_enabled=postpaid_enabled,
             postpaid_rate_per_unit=postpaid_rate_per_unit,
             postpaid_rate_per_unit_decimal=postpaid_rate_per_unit_decimal,

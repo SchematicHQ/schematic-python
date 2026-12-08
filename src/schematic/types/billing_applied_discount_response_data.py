@@ -6,14 +6,25 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .billing_discount_response_data import BillingDiscountResponseData
+from .currency import Currency
 from .discount_status import DiscountStatus
 from .discount_target import DiscountTarget
 
 
 class BillingAppliedDiscountResponseData(UniversalBaseModel):
+    amount_off_per_period: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    For a discount still to run, what it takes off a full period of the subscription's recurring lines, in minor units of currency. Usage billed in arrears is left out.
+    """
+
     applies_to: DiscountTarget
     company_id: str
     created_at: dt.datetime
+    currency: typing.Optional[Currency] = pydantic.Field(default=None)
+    """
+    What amount_off_per_period is in: the subscription's currency when the discount starts.
+    """
+
     discount: typing.Optional[BillingDiscountResponseData] = None
     ended_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
@@ -21,6 +32,7 @@ class BillingAppliedDiscountResponseData(UniversalBaseModel):
     """
 
     id: str
+    line_key: typing.Optional[str] = None
     periods_used: int = pydantic.Field()
     """
     How many billing periods the discount has taken money off.

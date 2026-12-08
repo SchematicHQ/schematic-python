@@ -11,8 +11,10 @@ from .billing_provider_type import BillingProviderType
 from .collector import Collector
 from .company_billing_profile_document_response_data import CompanyBillingProfileDocumentResponseData
 from .contract_postpaid_response_data import ContractPostpaidResponseData
+from .contract_stripe_unpaid_response_data import ContractStripeUnpaidResponseData
 from .currency import Currency
 from .payment_gating import PaymentGating
+from .payment_gating_source import PaymentGatingSource
 from .proration_behavior import ProrationBehavior
 
 
@@ -42,6 +44,21 @@ class CompanyBillingProfileContractResponseData(UniversalBaseModel):
     name: typing.Optional[str] = None
     overdraft_limit: typing.Optional[int] = None
     payment_gating: PaymentGating
+    payment_gating_default: typing.Optional[PaymentGating] = pydantic.Field(default=None)
+    """
+    What payment_gating default resolves to for the company's plan, whether or not the contract sets its own rule. Set only when reading the contract on its own.
+    """
+
+    payment_gating_in_force: typing.Optional[PaymentGating] = pydantic.Field(default=None)
+    """
+    What an unpaid invoice does to the company's access, with payment_gating default resolved through the company's plan: keep_serving on a custom plan, follow_stripe otherwise. Set only when reading the contract on its own.
+    """
+
+    payment_gating_source: typing.Optional[PaymentGatingSource] = pydantic.Field(default=None)
+    """
+    Whether payment_gating_in_force comes from the company's plan or is set on the contract. Set only when reading the contract on its own.
+    """
+
     payment_method_id: typing.Optional[str] = None
     postpaid: typing.Optional[ContractPostpaidResponseData] = pydantic.Field(default=None)
     """
@@ -51,6 +68,11 @@ class CompanyBillingProfileContractResponseData(UniversalBaseModel):
     proration_behavior: typing.Optional[ProrationBehavior] = None
     provider_type: BillingProviderType
     purchase_order: typing.Optional[str] = None
+    stripe_unpaid: typing.Optional[ContractStripeUnpaidResponseData] = pydantic.Field(default=None)
+    """
+    The company's Stripe subscription while it is unpaid: past due, or unpaid or canceled while the contract kept the company's plan. Set only when reading the company's default contract that Stripe bills.
+    """
+
     updated_at: dt.datetime
 
     if IS_PYDANTIC_V2:

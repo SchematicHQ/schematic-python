@@ -10,6 +10,7 @@ from .checkout_field_value import CheckoutFieldValue
 from .currency import Currency
 from .plan_price_cadence import PlanPriceCadence
 from .plan_selection import PlanSelection
+from .set_discount import SetDiscount
 from .update_credit_bundle_request_body import UpdateCreditBundleRequestBody
 from .update_pay_in_advance_request_body import UpdatePayInAdvanceRequestBody
 
@@ -71,6 +72,11 @@ class ManagePlanRequest(UniversalBaseModel):
     days_until_due: typing.Optional[int] = pydantic.Field(default=None)
     """
     Payment terms in days for an invoiced subscription. Defaults to 30.
+    """
+
+    discounts: typing.Optional[typing.List[SetDiscount]] = pydantic.Field(default=None)
+    """
+    For a company Schematic bills, the whole set of discounts the subscription carries from the next period: discounts left out end then and new ones start then. Leave empty to keep its discounts as they are.
     """
 
     paid_outside_stripe: typing.Optional[bool] = pydantic.Field(default=None)

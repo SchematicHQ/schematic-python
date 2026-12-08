@@ -11,7 +11,7 @@ from .user_response_data import UserResponseData
 class CompanyUserUsageRowResponseData(UniversalBaseModel):
     last_seen: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the user last used the feature within the window; null for the credits metric, which aggregates balances rather than timestamped events
+    When the user last used the feature within the window; null for the credits and cost metrics, which aggregate rather than read timestamped events
     """
 
     share: float = pydantic.Field()

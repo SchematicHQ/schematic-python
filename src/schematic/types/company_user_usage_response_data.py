@@ -6,9 +6,15 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .company_user_usage_row_response_data import CompanyUserUsageRowResponseData
+from .currency import Currency
 
 
 class CompanyUserUsageResponseData(UniversalBaseModel):
+    currency: typing.Optional[Currency] = pydantic.Field(default=None)
+    """
+    The currency every value is in when metric is cost; null for the other metrics, and when the company has no priced model calls in the window
+    """
+
     end_time: dt.datetime = pydantic.Field()
     """
     End of the usage window (exclusive)

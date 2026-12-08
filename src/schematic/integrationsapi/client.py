@@ -10,6 +10,7 @@ from ..types.integration_type import IntegrationType
 from .raw_client import AsyncRawIntegrationsapiClient, RawIntegrationsapiClient
 from .types.assume_stripe_installed_response import AssumeStripeInstalledResponse
 from .types.claim_stripe_sandbox_keys_response import ClaimStripeSandboxKeysResponse
+from .types.delete_zuora_credit_bundle_mapping_response import DeleteZuoraCreditBundleMappingResponse
 from .types.get_integration_webhook_url_response import GetIntegrationWebhookUrlResponse
 from .types.get_stripe_sandbox_claim_link_response import GetStripeSandboxClaimLinkResponse
 from .types.get_stripe_sandbox_keys_response import GetStripeSandboxKeysResponse
@@ -21,10 +22,13 @@ from .types.install_stripe_claimable_sandbox_response import InstallStripeClaima
 from .types.install_stripe_response import InstallStripeResponse
 from .types.list_integrations_response import ListIntegrationsResponse
 from .types.list_stripe_sandbox_countries_response import ListStripeSandboxCountriesResponse
+from .types.list_zuora_credit_bundle_mappings_response import ListZuoraCreditBundleMappingsResponse
 from .types.load_sample_data_set_response import LoadSampleDataSetResponse
 from .types.run_integration_response import RunIntegrationResponse
+from .types.set_stripe_payments_only_response import SetStripePaymentsOnlyResponse
 from .types.start_data_import_response import StartDataImportResponse
 from .types.uninstall_integration_response import UninstallIntegrationResponse
+from .types.upsert_zuora_credit_bundle_mapping_response import UpsertZuoraCreditBundleMappingResponse
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -299,6 +303,37 @@ class IntegrationsapiClient:
         client.integrationsapi.load_sample_data_set()
         """
         _response = self._raw_client.load_sample_data_set(request_options=request_options)
+        return _response.data
+
+    def set_stripe_payments_only(
+        self, *, payments_only: typing.Optional[bool] = OMIT, request_options: typing.Optional[RequestOptions] = None
+    ) -> SetStripePaymentsOnlyResponse:
+        """
+        Parameters
+        ----------
+        payments_only : typing.Optional[bool]
+            True to have Stripe only collect payments on the invoices Schematic issues. False to have Stripe bill as well.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetStripePaymentsOnlyResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.integrationsapi.set_stripe_payments_only()
+        """
+        _response = self._raw_client.set_stripe_payments_only(
+            payments_only=payments_only, request_options=request_options
+        )
         return _response.data
 
     def get_stripe_sandbox_claim_link(
@@ -620,6 +655,115 @@ class IntegrationsapiClient:
         client.integrationsapi.get_zuora_callout_signing_secret()
         """
         _response = self._raw_client.get_zuora_callout_signing_secret(request_options=request_options)
+        return _response.data
+
+    def list_zuora_credit_bundle_mappings(
+        self,
+        *,
+        limit: typing.Optional[int] = None,
+        offset: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ListZuoraCreditBundleMappingsResponse:
+        """
+        Parameters
+        ----------
+        limit : typing.Optional[int]
+            Page limit (default 100)
+
+        offset : typing.Optional[int]
+            Page offset (default 0)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ListZuoraCreditBundleMappingsResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.integrationsapi.list_zuora_credit_bundle_mappings(
+            limit=1000000,
+            offset=1000000,
+        )
+        """
+        _response = self._raw_client.list_zuora_credit_bundle_mappings(
+            limit=limit, offset=offset, request_options=request_options
+        )
+        return _response.data
+
+    def upsert_zuora_credit_bundle_mapping(
+        self, *, credit_bundle_id: str, rate_plan_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> UpsertZuoraCreditBundleMappingResponse:
+        """
+        Parameters
+        ----------
+        credit_bundle_id : str
+            The credit bundle a payment for the rate plan grants
+
+        rate_plan_id : str
+            ID of the Zuora product rate plan the credit pack is sold as
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpsertZuoraCreditBundleMappingResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.integrationsapi.upsert_zuora_credit_bundle_mapping(
+            credit_bundle_id="credit_bundle_id",
+            rate_plan_id="rate_plan_id",
+        )
+        """
+        _response = self._raw_client.upsert_zuora_credit_bundle_mapping(
+            credit_bundle_id=credit_bundle_id, rate_plan_id=rate_plan_id, request_options=request_options
+        )
+        return _response.data
+
+    def delete_zuora_credit_bundle_mapping(
+        self, mapping_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> DeleteZuoraCreditBundleMappingResponse:
+        """
+        Parameters
+        ----------
+        mapping_id : str
+            mapping_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        DeleteZuoraCreditBundleMappingResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.integrationsapi.delete_zuora_credit_bundle_mapping(
+            mapping_id="mapping_id",
+        )
+        """
+        _response = self._raw_client.delete_zuora_credit_bundle_mapping(mapping_id, request_options=request_options)
         return _response.data
 
     def get_zuora_connection_health(
@@ -992,6 +1136,45 @@ class AsyncIntegrationsapiClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.load_sample_data_set(request_options=request_options)
+        return _response.data
+
+    async def set_stripe_payments_only(
+        self, *, payments_only: typing.Optional[bool] = OMIT, request_options: typing.Optional[RequestOptions] = None
+    ) -> SetStripePaymentsOnlyResponse:
+        """
+        Parameters
+        ----------
+        payments_only : typing.Optional[bool]
+            True to have Stripe only collect payments on the invoices Schematic issues. False to have Stripe bill as well.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetStripePaymentsOnlyResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.integrationsapi.set_stripe_payments_only()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.set_stripe_payments_only(
+            payments_only=payments_only, request_options=request_options
+        )
         return _response.data
 
     async def get_stripe_sandbox_claim_link(
@@ -1385,6 +1568,141 @@ class AsyncIntegrationsapiClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.get_zuora_callout_signing_secret(request_options=request_options)
+        return _response.data
+
+    async def list_zuora_credit_bundle_mappings(
+        self,
+        *,
+        limit: typing.Optional[int] = None,
+        offset: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ListZuoraCreditBundleMappingsResponse:
+        """
+        Parameters
+        ----------
+        limit : typing.Optional[int]
+            Page limit (default 100)
+
+        offset : typing.Optional[int]
+            Page offset (default 0)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ListZuoraCreditBundleMappingsResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.integrationsapi.list_zuora_credit_bundle_mappings(
+                limit=1000000,
+                offset=1000000,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_zuora_credit_bundle_mappings(
+            limit=limit, offset=offset, request_options=request_options
+        )
+        return _response.data
+
+    async def upsert_zuora_credit_bundle_mapping(
+        self, *, credit_bundle_id: str, rate_plan_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> UpsertZuoraCreditBundleMappingResponse:
+        """
+        Parameters
+        ----------
+        credit_bundle_id : str
+            The credit bundle a payment for the rate plan grants
+
+        rate_plan_id : str
+            ID of the Zuora product rate plan the credit pack is sold as
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpsertZuoraCreditBundleMappingResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.integrationsapi.upsert_zuora_credit_bundle_mapping(
+                credit_bundle_id="credit_bundle_id",
+                rate_plan_id="rate_plan_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.upsert_zuora_credit_bundle_mapping(
+            credit_bundle_id=credit_bundle_id, rate_plan_id=rate_plan_id, request_options=request_options
+        )
+        return _response.data
+
+    async def delete_zuora_credit_bundle_mapping(
+        self, mapping_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> DeleteZuoraCreditBundleMappingResponse:
+        """
+        Parameters
+        ----------
+        mapping_id : str
+            mapping_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        DeleteZuoraCreditBundleMappingResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.integrationsapi.delete_zuora_credit_bundle_mapping(
+                mapping_id="mapping_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_zuora_credit_bundle_mapping(
+            mapping_id, request_options=request_options
+        )
         return _response.data
 
     async def get_zuora_connection_health(

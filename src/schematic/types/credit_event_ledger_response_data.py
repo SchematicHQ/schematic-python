@@ -33,6 +33,16 @@ class CreditEventLedgerResponseData(UniversalBaseModel):
 
     company: typing.Optional[CompanyLedgerResponseData] = None
     company_id: str
+    cost: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The inference call's cost as a decimal amount in cost_currency (dollars, not cents, for usd). Absent unless one priced inference event drew the row. A draw that spans several grants repeats the whole cost on each row.
+    """
+
+    cost_currency: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Lowercase ISO currency code for cost. Absent when cost is.
+    """
+
     credit: typing.Optional[BillingCreditLedgerResponseData] = None
     credit_name: str
     currency: typing.Optional[Currency] = None

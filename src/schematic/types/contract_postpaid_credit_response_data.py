@@ -22,7 +22,7 @@ class ContractPostpaidCreditResponseData(UniversalBaseModel):
 
     grant_cap: typing.Optional[float] = pydantic.Field(default=None)
     """
-    The plan grant's cap on credits drawn past zero. Null for no cap.
+    The most this credit may run past zero for the company: the plan grant's limit, the company's own limit within the plan's maximum, or a lower cap set for the company. Null for no limit.
     """
 
     owed: typing.Optional[int] = pydantic.Field(default=None)

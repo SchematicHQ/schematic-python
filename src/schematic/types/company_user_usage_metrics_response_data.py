@@ -5,10 +5,16 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .currency import Currency
 from .feature_response_data import FeatureResponseData
 
 
 class CompanyUserUsageMetricsResponseData(UniversalBaseModel):
+    cost_currencies: typing.List[Currency] = pydantic.Field()
+    """
+    Currencies the company's model calls were priced in within the window, the one with the most calls first; empty when none were priced
+    """
+
     end_time: dt.datetime = pydantic.Field()
     """
     End of the usage window (exclusive)

@@ -54,6 +54,8 @@ from .types.get_company_contract_response import GetCompanyContractResponse
 from .types.get_company_native_subscription_response import GetCompanyNativeSubscriptionResponse
 from .types.get_company_trial_response import GetCompanyTrialResponse
 from .types.get_company_upcoming_invoices_response import GetCompanyUpcomingInvoicesResponse
+from .types.get_discount_response import GetDiscountResponse
+from .types.get_discount_usage_response import GetDiscountUsageResponse
 from .types.list_billing_invoices_response import ListBillingInvoicesResponse
 from .types.list_billing_prices_response import ListBillingPricesResponse
 from .types.list_billing_product_prices_response import ListBillingProductPricesResponse
@@ -66,6 +68,7 @@ from .types.list_invoices_response import ListInvoicesResponse
 from .types.list_meters_response import ListMetersResponse
 from .types.list_payment_methods_response import ListPaymentMethodsResponse
 from .types.mark_billing_invoice_paid_response import MarkBillingInvoicePaidResponse
+from .types.move_stripe_to_default_plan_response import MoveStripeToDefaultPlanResponse
 from .types.move_to_default_plan_response import MoveToDefaultPlanResponse
 from .types.reissue_native_invoice_link_response import ReissueNativeInvoiceLinkResponse
 from .types.revoke_native_invoice_link_response import RevokeNativeInvoiceLinkResponse
@@ -541,6 +544,7 @@ class BillingClient:
         currency: typing.Optional[Currency] = OMIT,
         description: typing.Optional[str] = OMIT,
         duration_periods: typing.Optional[int] = OMIT,
+        line_key: typing.Optional[str] = OMIT,
         percent_off: typing.Optional[float] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateDiscountResponse:
@@ -548,7 +552,7 @@ class BillingClient:
         Parameters
         ----------
         applies_to : DiscountTarget
-            What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+            What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.
 
         duration : DiscountDuration
 
@@ -567,6 +571,9 @@ class BillingClient:
 
         duration_periods : typing.Optional[int]
             For a discount that repeats, how many billing periods it lasts.
+
+        line_key : typing.Optional[str]
+            For a discount on one line, the line: feature:<feature_id> for the plan's line for that feature, such as seats, addon:<add_on_id> for an add-on's price, one-time charges included, credit:<credit_id>:grant_billed for the plan's grant of a credit billed per credit, or credit:<credit_id>:arrears for that credit's usage billed in arrears past its grant. It follows the subscription through plan changes.
 
         percent_off : typing.Optional[float]
             For a percentage discount, the percentage off, above 0 and up to 100.
@@ -602,9 +609,41 @@ class BillingClient:
             currency=currency,
             description=description,
             duration_periods=duration_periods,
+            line_key=line_key,
             percent_off=percent_off,
             request_options=request_options,
         )
+        return _response.data
+
+    def get_discount(
+        self, discount_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetDiscountResponse:
+        """
+        Parameters
+        ----------
+        discount_id : str
+            discount_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetDiscountResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.get_discount(
+            discount_id="discount_id",
+        )
+        """
+        _response = self._raw_client.get_discount(discount_id, request_options=request_options)
         return _response.data
 
     def update_discount(
@@ -619,6 +658,7 @@ class BillingClient:
         currency: typing.Optional[Currency] = OMIT,
         description: typing.Optional[str] = OMIT,
         duration_periods: typing.Optional[int] = OMIT,
+        line_key: typing.Optional[str] = OMIT,
         percent_off: typing.Optional[float] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateDiscountResponse:
@@ -629,7 +669,7 @@ class BillingClient:
             discount_id
 
         applies_to : DiscountTarget
-            What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+            What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.
 
         duration : DiscountDuration
 
@@ -648,6 +688,9 @@ class BillingClient:
 
         duration_periods : typing.Optional[int]
             For a discount that repeats, how many billing periods it lasts.
+
+        line_key : typing.Optional[str]
+            For a discount on one line, the line: feature:<feature_id> for the plan's line for that feature, such as seats, addon:<add_on_id> for an add-on's price, one-time charges included, credit:<credit_id>:grant_billed for the plan's grant of a credit billed per credit, or credit:<credit_id>:arrears for that credit's usage billed in arrears past its grant. It follows the subscription through plan changes.
 
         percent_off : typing.Optional[float]
             For a percentage discount, the percentage off, above 0 and up to 100.
@@ -685,6 +728,7 @@ class BillingClient:
             currency=currency,
             description=description,
             duration_periods=duration_periods,
+            line_key=line_key,
             percent_off=percent_off,
             request_options=request_options,
         )
@@ -719,6 +763,37 @@ class BillingClient:
         )
         """
         _response = self._raw_client.archive_discount(discount_id, request_options=request_options)
+        return _response.data
+
+    def get_discount_usage(
+        self, discount_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetDiscountUsageResponse:
+        """
+        Parameters
+        ----------
+        discount_id : str
+            discount_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetDiscountUsageResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.get_discount_usage(
+            discount_id="discount_id",
+        )
+        """
+        _response = self._raw_client.get_discount_usage(discount_id, request_options=request_options)
         return _response.data
 
     def count_discounts(
@@ -2238,6 +2313,7 @@ class BillingClient:
         default_collector: typing.Optional[Collector] = OMIT,
         default_provider_type: typing.Optional[BillingProviderType] = OMIT,
         invoice_reply_to_email: typing.Optional[str] = OMIT,
+        schematic_billing_enabled: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateBillingSettingsResponse:
         """
@@ -2246,9 +2322,13 @@ class BillingClient:
         default_collector : typing.Optional[Collector]
 
         default_provider_type : typing.Optional[BillingProviderType]
+            The provider that bills new plans and contracts when nothing else names one. Stripe needs a Stripe connection that bills, and Schematic needs Schematic Billing on. Send null to use the connected provider.
 
         invoice_reply_to_email : typing.Optional[str]
             Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+
+        schematic_billing_enabled : typing.Optional[bool]
+            Whether Schematic can bill new plans in this environment. Turning it off stops new Schematic-billed plans. Companies Schematic already bills stay on Schematic.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -2271,6 +2351,7 @@ class BillingClient:
             default_collector=default_collector,
             default_provider_type=default_provider_type,
             invoice_reply_to_email=invoice_reply_to_email,
+            schematic_billing_enabled=schematic_billing_enabled,
             request_options=request_options,
         )
         return _response.data
@@ -2289,6 +2370,7 @@ class BillingClient:
         application_id: typing.Optional[str] = OMIT,
         billing_cycle_anchor: typing.Optional[dt.datetime] = OMIT,
         cancel_at: typing.Optional[int] = OMIT,
+        cancellation_reason: typing.Optional[str] = OMIT,
         company_id: typing.Optional[str] = OMIT,
         default_payment_method_external_id: typing.Optional[str] = OMIT,
         default_payment_method_id: typing.Optional[str] = OMIT,
@@ -2329,6 +2411,9 @@ class BillingClient:
         billing_cycle_anchor : typing.Optional[dt.datetime]
 
         cancel_at : typing.Optional[int]
+
+        cancellation_reason : typing.Optional[str]
+            Why the provider canceled the subscription, such as payment_failed.
 
         company_id : typing.Optional[str]
 
@@ -2424,6 +2509,7 @@ class BillingClient:
             application_id=application_id,
             billing_cycle_anchor=billing_cycle_anchor,
             cancel_at=cancel_at,
+            cancellation_reason=cancellation_reason,
             company_id=company_id,
             default_payment_method_external_id=default_payment_method_external_id,
             default_payment_method_id=default_payment_method_id,
@@ -2582,6 +2668,37 @@ class BillingClient:
         )
         """
         _response = self._raw_client.move_to_default_plan(company_id, request_options=request_options)
+        return _response.data
+
+    def move_stripe_to_default_plan(
+        self, company_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> MoveStripeToDefaultPlanResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        MoveStripeToDefaultPlanResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.move_stripe_to_default_plan(
+            company_id="company_id",
+        )
+        """
+        _response = self._raw_client.move_stripe_to_default_plan(company_id, request_options=request_options)
         return _response.data
 
     def get_company_trial(
@@ -3799,6 +3916,7 @@ class AsyncBillingClient:
         currency: typing.Optional[Currency] = OMIT,
         description: typing.Optional[str] = OMIT,
         duration_periods: typing.Optional[int] = OMIT,
+        line_key: typing.Optional[str] = OMIT,
         percent_off: typing.Optional[float] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateDiscountResponse:
@@ -3806,7 +3924,7 @@ class AsyncBillingClient:
         Parameters
         ----------
         applies_to : DiscountTarget
-            What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+            What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.
 
         duration : DiscountDuration
 
@@ -3825,6 +3943,9 @@ class AsyncBillingClient:
 
         duration_periods : typing.Optional[int]
             For a discount that repeats, how many billing periods it lasts.
+
+        line_key : typing.Optional[str]
+            For a discount on one line, the line: feature:<feature_id> for the plan's line for that feature, such as seats, addon:<add_on_id> for an add-on's price, one-time charges included, credit:<credit_id>:grant_billed for the plan's grant of a credit billed per credit, or credit:<credit_id>:arrears for that credit's usage billed in arrears past its grant. It follows the subscription through plan changes.
 
         percent_off : typing.Optional[float]
             For a percentage discount, the percentage off, above 0 and up to 100.
@@ -3868,9 +3989,49 @@ class AsyncBillingClient:
             currency=currency,
             description=description,
             duration_periods=duration_periods,
+            line_key=line_key,
             percent_off=percent_off,
             request_options=request_options,
         )
+        return _response.data
+
+    async def get_discount(
+        self, discount_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetDiscountResponse:
+        """
+        Parameters
+        ----------
+        discount_id : str
+            discount_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetDiscountResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.get_discount(
+                discount_id="discount_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_discount(discount_id, request_options=request_options)
         return _response.data
 
     async def update_discount(
@@ -3885,6 +4046,7 @@ class AsyncBillingClient:
         currency: typing.Optional[Currency] = OMIT,
         description: typing.Optional[str] = OMIT,
         duration_periods: typing.Optional[int] = OMIT,
+        line_key: typing.Optional[str] = OMIT,
         percent_off: typing.Optional[float] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateDiscountResponse:
@@ -3895,7 +4057,7 @@ class AsyncBillingClient:
             discount_id
 
         applies_to : DiscountTarget
-            What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+            What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.
 
         duration : DiscountDuration
 
@@ -3914,6 +4076,9 @@ class AsyncBillingClient:
 
         duration_periods : typing.Optional[int]
             For a discount that repeats, how many billing periods it lasts.
+
+        line_key : typing.Optional[str]
+            For a discount on one line, the line: feature:<feature_id> for the plan's line for that feature, such as seats, addon:<add_on_id> for an add-on's price, one-time charges included, credit:<credit_id>:grant_billed for the plan's grant of a credit billed per credit, or credit:<credit_id>:arrears for that credit's usage billed in arrears past its grant. It follows the subscription through plan changes.
 
         percent_off : typing.Optional[float]
             For a percentage discount, the percentage off, above 0 and up to 100.
@@ -3959,6 +4124,7 @@ class AsyncBillingClient:
             currency=currency,
             description=description,
             duration_periods=duration_periods,
+            line_key=line_key,
             percent_off=percent_off,
             request_options=request_options,
         )
@@ -4001,6 +4167,45 @@ class AsyncBillingClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.archive_discount(discount_id, request_options=request_options)
+        return _response.data
+
+    async def get_discount_usage(
+        self, discount_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetDiscountUsageResponse:
+        """
+        Parameters
+        ----------
+        discount_id : str
+            discount_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetDiscountUsageResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.get_discount_usage(
+                discount_id="discount_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_discount_usage(discount_id, request_options=request_options)
         return _response.data
 
     async def count_discounts(
@@ -5717,6 +5922,7 @@ class AsyncBillingClient:
         default_collector: typing.Optional[Collector] = OMIT,
         default_provider_type: typing.Optional[BillingProviderType] = OMIT,
         invoice_reply_to_email: typing.Optional[str] = OMIT,
+        schematic_billing_enabled: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateBillingSettingsResponse:
         """
@@ -5725,9 +5931,13 @@ class AsyncBillingClient:
         default_collector : typing.Optional[Collector]
 
         default_provider_type : typing.Optional[BillingProviderType]
+            The provider that bills new plans and contracts when nothing else names one. Stripe needs a Stripe connection that bills, and Schematic needs Schematic Billing on. Send null to use the connected provider.
 
         invoice_reply_to_email : typing.Optional[str]
             Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+
+        schematic_billing_enabled : typing.Optional[bool]
+            Whether Schematic can bill new plans in this environment. Turning it off stops new Schematic-billed plans. Companies Schematic already bills stay on Schematic.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -5758,6 +5968,7 @@ class AsyncBillingClient:
             default_collector=default_collector,
             default_provider_type=default_provider_type,
             invoice_reply_to_email=invoice_reply_to_email,
+            schematic_billing_enabled=schematic_billing_enabled,
             request_options=request_options,
         )
         return _response.data
@@ -5776,6 +5987,7 @@ class AsyncBillingClient:
         application_id: typing.Optional[str] = OMIT,
         billing_cycle_anchor: typing.Optional[dt.datetime] = OMIT,
         cancel_at: typing.Optional[int] = OMIT,
+        cancellation_reason: typing.Optional[str] = OMIT,
         company_id: typing.Optional[str] = OMIT,
         default_payment_method_external_id: typing.Optional[str] = OMIT,
         default_payment_method_id: typing.Optional[str] = OMIT,
@@ -5816,6 +6028,9 @@ class AsyncBillingClient:
         billing_cycle_anchor : typing.Optional[dt.datetime]
 
         cancel_at : typing.Optional[int]
+
+        cancellation_reason : typing.Optional[str]
+            Why the provider canceled the subscription, such as payment_failed.
 
         company_id : typing.Optional[str]
 
@@ -5918,6 +6133,7 @@ class AsyncBillingClient:
             application_id=application_id,
             billing_cycle_anchor=billing_cycle_anchor,
             cancel_at=cancel_at,
+            cancellation_reason=cancellation_reason,
             company_id=company_id,
             default_payment_method_external_id=default_payment_method_external_id,
             default_payment_method_id=default_payment_method_id,
@@ -6108,6 +6324,45 @@ class AsyncBillingClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.move_to_default_plan(company_id, request_options=request_options)
+        return _response.data
+
+    async def move_stripe_to_default_plan(
+        self, company_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> MoveStripeToDefaultPlanResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+            company_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        MoveStripeToDefaultPlanResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.move_stripe_to_default_plan(
+                company_id="company_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.move_stripe_to_default_plan(company_id, request_options=request_options)
         return _response.data
 
     async def get_company_trial(

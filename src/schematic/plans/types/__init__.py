@@ -28,6 +28,7 @@ if typing.TYPE_CHECKING:
     from .list_plans_params import ListPlansParams
     from .list_plans_response import ListPlansResponse
     from .mark_custom_plan_billing_paid_response import MarkCustomPlanBillingPaidResponse
+    from .preview_native_publish_response import PreviewNativePublishResponse
     from .preview_publish_plan_version_response import PreviewPublishPlanVersionResponse
     from .publish_plan_version_response import PublishPlanVersionResponse
     from .retry_custom_plan_billing_response import RetryCustomPlanBillingResponse
@@ -58,6 +59,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListPlansParams": ".list_plans_params",
     "ListPlansResponse": ".list_plans_response",
     "MarkCustomPlanBillingPaidResponse": ".mark_custom_plan_billing_paid_response",
+    "PreviewNativePublishResponse": ".preview_native_publish_response",
     "PreviewPublishPlanVersionResponse": ".preview_publish_plan_version_response",
     "PublishPlanVersionResponse": ".publish_plan_version_response",
     "RetryCustomPlanBillingResponse": ".retry_custom_plan_billing_response",
@@ -112,6 +114,7 @@ __all__ = [
     "ListPlansParams",
     "ListPlansResponse",
     "MarkCustomPlanBillingPaidResponse",
+    "PreviewNativePublishResponse",
     "PreviewPublishPlanVersionResponse",
     "PublishPlanVersionResponse",
     "RetryCustomPlanBillingResponse",

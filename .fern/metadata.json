@@ -52,10 +52,10 @@
     },
     "pyproject_toml": "[[tool.poetry.include]]\npath = \"src/schematic/datastream/wasm/*.wasm\"\nformat = [\"sdist\", \"wheel\"]\n\n[[tool.mypy.overrides]]\nmodule = \"redis.*\"\nignore_missing_imports = true\n"
   },
-  "originGitCommit": "5797ab3477df63a1c3e42c4ca08605eff8725b7d",
+  "originGitCommit": "0e429142b00dd81a75e75c16b68d2f353306f86b",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "1.4.12",
+  "requestedVersion": "1.4.13",
   "ciProvider": "github",
-  "sdkVersion": "1.4.12"
+  "sdkVersion": "1.4.13"
 }

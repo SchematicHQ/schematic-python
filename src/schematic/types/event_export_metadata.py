@@ -34,11 +34,6 @@ class EventExportMetadata(UniversalBaseModel):
     Restrict the export to flag-check events for this flag ID (starting with 'flag_')
     """
 
-    notification_email_recipient_email_addresses: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
-    """
-    Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-    """
-
     start_time: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     Restrict the export to events captured at or after this time

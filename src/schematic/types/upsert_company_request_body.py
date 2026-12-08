@@ -18,6 +18,11 @@ class UpsertCompanyRequestBody(UniversalBaseModel):
     The Schematic price to provision for base_plan_id (starts with bilpp_). Required and must be $0 for a billing-linked plan; omit for a plan that is not billing-linked.
     """
 
+    company_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged.
+    """
+
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
     If you know the Schematic ID, you can use that here instead of keys
@@ -30,6 +35,16 @@ class UpsertCompanyRequestBody(UniversalBaseModel):
 
     last_seen_at: typing.Optional[dt.datetime] = None
     name: typing.Optional[str] = None
+    parent_company_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged.
+    """
+
+    parent_keys: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
+    """
+    Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged.
+    """
+
     prevent_key_remap: typing.Optional[bool] = None
     remove_keys: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """

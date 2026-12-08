@@ -7,6 +7,7 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        ClearCompanyParentResponse,
         CountCompaniesParams,
         CountCompaniesResponse,
         CountEntityKeyDefinitionsParams,
@@ -70,6 +71,7 @@ if typing.TYPE_CHECKING:
         LookupCompanyResponse,
         LookupUserParams,
         LookupUserResponse,
+        SetCompanyParentResponse,
         UpdateBillingEntitySettingsResponse,
         UpdateEntityTraitDefinitionResponse,
         UpdatePlanTraitsBulkResponse,
@@ -79,6 +81,7 @@ if typing.TYPE_CHECKING:
         UpsertUserTraitResponse,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "ClearCompanyParentResponse": ".types",
     "CountCompaniesParams": ".types",
     "CountCompaniesResponse": ".types",
     "CountEntityKeyDefinitionsParams": ".types",
@@ -142,6 +145,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LookupCompanyResponse": ".types",
     "LookupUserParams": ".types",
     "LookupUserResponse": ".types",
+    "SetCompanyParentResponse": ".types",
     "UpdateBillingEntitySettingsResponse": ".types",
     "UpdateEntityTraitDefinitionResponse": ".types",
     "UpdatePlanTraitsBulkResponse": ".types",
@@ -174,6 +178,7 @@ def __dir__():
 
 
 __all__ = [
+    "ClearCompanyParentResponse",
     "CountCompaniesParams",
     "CountCompaniesResponse",
     "CountEntityKeyDefinitionsParams",
@@ -237,6 +242,7 @@ __all__ = [
     "LookupCompanyResponse",
     "LookupUserParams",
     "LookupUserResponse",
+    "SetCompanyParentResponse",
     "UpdateBillingEntitySettingsResponse",
     "UpdateEntityTraitDefinitionResponse",
     "UpdatePlanTraitsBulkResponse",

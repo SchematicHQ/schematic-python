@@ -2,4 +2,4 @@
 
 import typing
 
-PaymentGating = typing.Union[typing.Literal["keep_serving", "revoke_after"], typing.Any]
+PaymentGating = typing.Union[typing.Literal["default", "follow_stripe", "keep_serving", "revoke_after"], typing.Any]

@@ -5,6 +5,7 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ...types.currency import Currency
 from ...types.user_usage_metric import UserUsageMetric
 
 
@@ -16,6 +17,11 @@ class CountCompanyUserUsageParams(UniversalBaseModel):
     company_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Company to break usage down for
+    """
+
+    currency: typing.Optional[Currency] = pydantic.Field(default=None)
+    """
+    Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
     """
 
     end_time: typing.Optional[dt.datetime] = pydantic.Field(default=None)
