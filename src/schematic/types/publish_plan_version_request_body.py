@@ -13,6 +13,7 @@ from .customer_billing_address import CustomerBillingAddress
 from .migration_proration_behavior import MigrationProrationBehavior
 from .payment_gating import PaymentGating
 from .plan_version_migration_strategy import PlanVersionMigrationStrategy
+from .plan_version_term import PlanVersionTerm
 from .set_discount import SetDiscount
 from .tax_id_input import TaxIdInput
 
@@ -41,7 +42,7 @@ class PublishPlanVersionRequestBody(UniversalBaseModel):
 
     billing_start_date: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.
+    The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.
     """
 
     collection_method: typing.Optional[BillingCollectionMethod] = pydantic.Field(default=None)
@@ -110,6 +111,11 @@ class PublishPlanVersionRequestBody(UniversalBaseModel):
     """
 
     tax_id: typing.Optional[TaxIdInput] = None
+    term: typing.Optional[PlanVersionTerm] = pydantic.Field(default=None)
+    """
+    Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
+    """
+
     trial_end: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     Starts the custom plan with a trial that ends at this time. Nothing is invoiced until the trial ends, and the billing period renews from then. Only for a company Schematic bills itself, on a first publish that starts a subscription.

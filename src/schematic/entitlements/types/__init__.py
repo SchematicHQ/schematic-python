@@ -12,6 +12,8 @@ if typing.TYPE_CHECKING:
     from .count_company_user_usage_response import CountCompanyUserUsageResponse
     from .count_feature_companies_params import CountFeatureCompaniesParams
     from .count_feature_companies_response import CountFeatureCompaniesResponse
+    from .count_feature_usage_by_children_params import CountFeatureUsageByChildrenParams
+    from .count_feature_usage_by_children_response import CountFeatureUsageByChildrenResponse
     from .count_feature_usage_params import CountFeatureUsageParams
     from .count_feature_usage_response import CountFeatureUsageResponse
     from .count_feature_users_params import CountFeatureUsersParams
@@ -41,6 +43,8 @@ if typing.TYPE_CHECKING:
     from .list_company_user_usage_response import ListCompanyUserUsageResponse
     from .list_feature_companies_params import ListFeatureCompaniesParams
     from .list_feature_companies_response import ListFeatureCompaniesResponse
+    from .list_feature_usage_by_children_params import ListFeatureUsageByChildrenParams
+    from .list_feature_usage_by_children_response import ListFeatureUsageByChildrenResponse
     from .list_feature_usage_history_params import ListFeatureUsageHistoryParams
     from .list_feature_usage_history_response import ListFeatureUsageHistoryResponse
     from .list_feature_usage_params import ListFeatureUsageParams
@@ -59,6 +63,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CountCompanyUserUsageResponse": ".count_company_user_usage_response",
     "CountFeatureCompaniesParams": ".count_feature_companies_params",
     "CountFeatureCompaniesResponse": ".count_feature_companies_response",
+    "CountFeatureUsageByChildrenParams": ".count_feature_usage_by_children_params",
+    "CountFeatureUsageByChildrenResponse": ".count_feature_usage_by_children_response",
     "CountFeatureUsageParams": ".count_feature_usage_params",
     "CountFeatureUsageResponse": ".count_feature_usage_response",
     "CountFeatureUsersParams": ".count_feature_users_params",
@@ -88,6 +94,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListCompanyUserUsageResponse": ".list_company_user_usage_response",
     "ListFeatureCompaniesParams": ".list_feature_companies_params",
     "ListFeatureCompaniesResponse": ".list_feature_companies_response",
+    "ListFeatureUsageByChildrenParams": ".list_feature_usage_by_children_params",
+    "ListFeatureUsageByChildrenResponse": ".list_feature_usage_by_children_response",
     "ListFeatureUsageHistoryParams": ".list_feature_usage_history_params",
     "ListFeatureUsageHistoryResponse": ".list_feature_usage_history_response",
     "ListFeatureUsageParams": ".list_feature_usage_params",
@@ -130,6 +138,8 @@ __all__ = [
     "CountCompanyUserUsageResponse",
     "CountFeatureCompaniesParams",
     "CountFeatureCompaniesResponse",
+    "CountFeatureUsageByChildrenParams",
+    "CountFeatureUsageByChildrenResponse",
     "CountFeatureUsageParams",
     "CountFeatureUsageResponse",
     "CountFeatureUsersParams",
@@ -159,6 +169,8 @@ __all__ = [
     "ListCompanyUserUsageResponse",
     "ListFeatureCompaniesParams",
     "ListFeatureCompaniesResponse",
+    "ListFeatureUsageByChildrenParams",
+    "ListFeatureUsageByChildrenResponse",
     "ListFeatureUsageHistoryParams",
     "ListFeatureUsageHistoryResponse",
     "ListFeatureUsageParams",

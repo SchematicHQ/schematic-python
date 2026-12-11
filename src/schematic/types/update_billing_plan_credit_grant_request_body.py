@@ -96,6 +96,11 @@ class UpdateBillingPlanCreditGrantRequestBody(UniversalBaseModel):
     Decimal string form of postpaid_rate_per_unit, for rates finer than one minor unit (for example 0.0002). Takes precedence over postpaid_rate_per_unit when both are set, matching how the credit's own price_per_unit_decimal behaves. Send null to clear it.
     """
 
+    postpaid_user_controlled: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.
+    """
+
     price_tiers: typing.Optional[typing.List[CreditGrantPriceTierRequestBody]] = pydantic.Field(default=None)
     """
     Tier table pricing the credits on this grant, cheapest bound first, the last tier unbounded. Sending it moves the grant off one rate per credit. Requires tier_mode.

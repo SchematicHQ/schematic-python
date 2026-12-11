@@ -38,6 +38,7 @@ CheckoutProblemCode = typing.Union[
         "opt_in_required",
         "pay_in_advance_price_invalid",
         "pay_in_advance_required",
+        "payment_declined",
         "payment_method_required",
         "plan_not_trialable",
         "plan_unavailable",

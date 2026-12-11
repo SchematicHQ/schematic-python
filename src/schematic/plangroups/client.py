@@ -12,6 +12,7 @@ from ..types.ordered_plans_in_group import OrderedPlansInGroup
 from ..types.plan_group_bundle_order import PlanGroupBundleOrder
 from ..types.proration_behavior import ProrationBehavior
 from ..types.scheduled_downgrade_config_behavior import ScheduledDowngradeConfigBehavior
+from ..types.upgrade_activation import UpgradeActivation
 from .raw_client import AsyncRawPlangroupsClient, RawPlangroupsClient
 from .types.create_plan_group_response import CreatePlanGroupResponse
 from .types.get_plan_group_response import GetPlanGroupResponse
@@ -114,6 +115,7 @@ class PlangroupsClient:
         trial_expiry_plan_id: typing.Optional[str] = OMIT,
         trial_expiry_plan_price_id: typing.Optional[str] = OMIT,
         trial_payment_method_required: typing.Optional[bool] = OMIT,
+        upgrade_activation: typing.Optional[UpgradeActivation] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreatePlanGroupResponse:
         """
@@ -199,6 +201,8 @@ class PlangroupsClient:
         trial_expiry_plan_price_id : typing.Optional[str]
 
         trial_payment_method_required : typing.Optional[bool]
+
+        upgrade_activation : typing.Optional[UpgradeActivation]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -292,6 +296,7 @@ class PlangroupsClient:
             trial_expiry_plan_id=trial_expiry_plan_id,
             trial_expiry_plan_price_id=trial_expiry_plan_price_id,
             trial_payment_method_required=trial_payment_method_required,
+            upgrade_activation=upgrade_activation,
             request_options=request_options,
         )
         return _response.data
@@ -340,6 +345,7 @@ class PlangroupsClient:
         trial_expiry_plan_id: typing.Optional[str] = OMIT,
         trial_expiry_plan_price_id: typing.Optional[str] = OMIT,
         trial_payment_method_required: typing.Optional[bool] = OMIT,
+        upgrade_activation: typing.Optional[UpgradeActivation] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdatePlanGroupResponse:
         """
@@ -428,6 +434,8 @@ class PlangroupsClient:
         trial_expiry_plan_price_id : typing.Optional[str]
 
         trial_payment_method_required : typing.Optional[bool]
+
+        upgrade_activation : typing.Optional[UpgradeActivation]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -523,6 +531,7 @@ class PlangroupsClient:
             trial_expiry_plan_id=trial_expiry_plan_id,
             trial_expiry_plan_price_id=trial_expiry_plan_price_id,
             trial_payment_method_required=trial_payment_method_required,
+            upgrade_activation=upgrade_activation,
             request_options=request_options,
         )
         return _response.data
@@ -629,6 +638,7 @@ class AsyncPlangroupsClient:
         trial_expiry_plan_id: typing.Optional[str] = OMIT,
         trial_expiry_plan_price_id: typing.Optional[str] = OMIT,
         trial_payment_method_required: typing.Optional[bool] = OMIT,
+        upgrade_activation: typing.Optional[UpgradeActivation] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreatePlanGroupResponse:
         """
@@ -714,6 +724,8 @@ class AsyncPlangroupsClient:
         trial_expiry_plan_price_id : typing.Optional[str]
 
         trial_payment_method_required : typing.Optional[bool]
+
+        upgrade_activation : typing.Optional[UpgradeActivation]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -815,6 +827,7 @@ class AsyncPlangroupsClient:
             trial_expiry_plan_id=trial_expiry_plan_id,
             trial_expiry_plan_price_id=trial_expiry_plan_price_id,
             trial_payment_method_required=trial_payment_method_required,
+            upgrade_activation=upgrade_activation,
             request_options=request_options,
         )
         return _response.data
@@ -863,6 +876,7 @@ class AsyncPlangroupsClient:
         trial_expiry_plan_id: typing.Optional[str] = OMIT,
         trial_expiry_plan_price_id: typing.Optional[str] = OMIT,
         trial_payment_method_required: typing.Optional[bool] = OMIT,
+        upgrade_activation: typing.Optional[UpgradeActivation] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdatePlanGroupResponse:
         """
@@ -951,6 +965,8 @@ class AsyncPlangroupsClient:
         trial_expiry_plan_price_id : typing.Optional[str]
 
         trial_payment_method_required : typing.Optional[bool]
+
+        upgrade_activation : typing.Optional[UpgradeActivation]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1054,6 +1070,7 @@ class AsyncPlangroupsClient:
             trial_expiry_plan_id=trial_expiry_plan_id,
             trial_expiry_plan_price_id=trial_expiry_plan_price_id,
             trial_payment_method_required=trial_payment_method_required,
+            upgrade_activation=upgrade_activation,
             request_options=request_options,
         )
         return _response.data

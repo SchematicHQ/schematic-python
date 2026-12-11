@@ -30,6 +30,7 @@ from ..types.billing_subscription_discount import BillingSubscriptionDiscount
 from ..types.billing_subscription_pause_behavior import BillingSubscriptionPauseBehavior
 from ..types.billing_subscription_trial_end_setting import BillingSubscriptionTrialEndSetting
 from ..types.billing_tiers_mode import BillingTiersMode
+from ..types.business_details_request_body import BusinessDetailsRequestBody
 from ..types.collector import Collector
 from ..types.contract_billing_details_request_body import ContractBillingDetailsRequestBody
 from ..types.create_billing_price_tier_request_body import CreateBillingPriceTierRequestBody
@@ -4752,15 +4753,20 @@ class RawBillingClient:
     def update_billing_settings(
         self,
         *,
+        business_details: typing.Optional[BusinessDetailsRequestBody] = OMIT,
         default_collector: typing.Optional[Collector] = OMIT,
         default_provider_type: typing.Optional[BillingProviderType] = OMIT,
         invoice_reply_to_email: typing.Optional[str] = OMIT,
+        payment_instructions: typing.Optional[str] = OMIT,
         schematic_billing_enabled: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdateBillingSettingsResponse]:
         """
         Parameters
         ----------
+        business_details : typing.Optional[BusinessDetailsRequestBody]
+            Who the invoices Schematic issues come from, printed on each one. They replace the details held, and a field left blank clears it. Left out, they stay as they are. An issued invoice keeps the details it was issued with.
+
         default_collector : typing.Optional[Collector]
 
         default_provider_type : typing.Optional[BillingProviderType]
@@ -4768,6 +4774,9 @@ class RawBillingClient:
 
         invoice_reply_to_email : typing.Optional[str]
             Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+
+        payment_instructions : typing.Optional[str]
+            Free text printed under the total of each invoice Schematic issues, such as bank details. Send null to clear it.
 
         schematic_billing_enabled : typing.Optional[bool]
             Whether Schematic can bill new plans in this environment. Turning it off stops new Schematic-billed plans. Companies Schematic already bills stay on Schematic.
@@ -4784,9 +4793,13 @@ class RawBillingClient:
             "billing/settings",
             method="POST",
             json={
+                "business_details": convert_and_respect_annotation_metadata(
+                    object_=business_details, annotation=BusinessDetailsRequestBody, direction="write"
+                ),
                 "default_collector": default_collector,
                 "default_provider_type": default_provider_type,
                 "invoice_reply_to_email": invoice_reply_to_email,
+                "payment_instructions": payment_instructions,
                 "schematic_billing_enabled": schematic_billing_enabled,
             },
             headers={
@@ -12057,15 +12070,20 @@ class AsyncRawBillingClient:
     async def update_billing_settings(
         self,
         *,
+        business_details: typing.Optional[BusinessDetailsRequestBody] = OMIT,
         default_collector: typing.Optional[Collector] = OMIT,
         default_provider_type: typing.Optional[BillingProviderType] = OMIT,
         invoice_reply_to_email: typing.Optional[str] = OMIT,
+        payment_instructions: typing.Optional[str] = OMIT,
         schematic_billing_enabled: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpdateBillingSettingsResponse]:
         """
         Parameters
         ----------
+        business_details : typing.Optional[BusinessDetailsRequestBody]
+            Who the invoices Schematic issues come from, printed on each one. They replace the details held, and a field left blank clears it. Left out, they stay as they are. An issued invoice keeps the details it was issued with.
+
         default_collector : typing.Optional[Collector]
 
         default_provider_type : typing.Optional[BillingProviderType]
@@ -12073,6 +12091,9 @@ class AsyncRawBillingClient:
 
         invoice_reply_to_email : typing.Optional[str]
             Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+
+        payment_instructions : typing.Optional[str]
+            Free text printed under the total of each invoice Schematic issues, such as bank details. Send null to clear it.
 
         schematic_billing_enabled : typing.Optional[bool]
             Whether Schematic can bill new plans in this environment. Turning it off stops new Schematic-billed plans. Companies Schematic already bills stay on Schematic.
@@ -12089,9 +12110,13 @@ class AsyncRawBillingClient:
             "billing/settings",
             method="POST",
             json={
+                "business_details": convert_and_respect_annotation_metadata(
+                    object_=business_details, annotation=BusinessDetailsRequestBody, direction="write"
+                ),
                 "default_collector": default_collector,
                 "default_provider_type": default_provider_type,
                 "invoice_reply_to_email": invoice_reply_to_email,
+                "payment_instructions": payment_instructions,
                 "schematic_billing_enabled": schematic_billing_enabled,
             },
             headers={

@@ -15,6 +15,7 @@ from .entity_key_detail_response_data import EntityKeyDetailResponseData
 from .entity_trait_detail_response_data import EntityTraitDetailResponseData
 from .feature_entitlement import FeatureEntitlement
 from .generic_preview_object import GenericPreviewObject
+from .next_term_failure_response_data import NextTermFailureResponseData
 from .payment_method_response_data import PaymentMethodResponseData
 from .pending_migration_response_data import PendingMigrationResponseData
 from .rule import Rule
@@ -42,16 +43,31 @@ class CompanyDetailResponseData(UniversalBaseModel):
 
     created_at: dt.datetime
     custom_plan_billings: typing.List[CustomPlanBillingResponseData]
+    custom_plan_rules: typing.List[Rule] = pydantic.Field()
+    """
+    Entitlement rules from the company's custom plan, evaluated alongside the company's rules. Empty while an unpaid invoice has revoked the company's access.
+    """
+
     default_payment_method: typing.Optional[PaymentMethodResponseData] = None
     entitlements: typing.List[FeatureEntitlement]
     entity_traits: typing.List[EntityTraitDetailResponseData]
     environment_id: str
     id: str
+    inherited_rules: typing.List[Rule] = pydantic.Field()
+    """
+    Rules this company inherits from its parent company, evaluated alongside the company's own rules. Empty when it has no parent.
+    """
+
     keys: typing.List[EntityKeyDetailResponseData]
     last_seen_at: typing.Optional[dt.datetime] = None
     logo_url: typing.Optional[str] = None
     metrics: typing.List[CompanyEventPeriodMetricsResponseData]
     name: str
+    next_term_failure: typing.Optional[NextTermFailureResponseData] = pydantic.Field(default=None)
+    """
+    A custom plan's next term that couldn't be set up in Stripe: still unattached within a day of its start, or past its start without it. Null otherwise.
+    """
+
     parent: typing.Optional[CompanyParentResponseData] = pydantic.Field(default=None)
     """
     The company this company belongs to. Null when it has no parent.

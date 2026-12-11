@@ -24,6 +24,7 @@ from .raw_client import AsyncRawEntitlementsClient, RawEntitlementsClient
 from .types.count_company_overrides_response import CountCompanyOverridesResponse
 from .types.count_company_user_usage_response import CountCompanyUserUsageResponse
 from .types.count_feature_companies_response import CountFeatureCompaniesResponse
+from .types.count_feature_usage_by_children_response import CountFeatureUsageByChildrenResponse
 from .types.count_feature_usage_response import CountFeatureUsageResponse
 from .types.count_feature_users_response import CountFeatureUsersResponse
 from .types.count_plan_entitlements_response import CountPlanEntitlementsResponse
@@ -42,6 +43,7 @@ from .types.get_user_usage_detail_response import GetUserUsageDetailResponse
 from .types.list_company_overrides_response import ListCompanyOverridesResponse
 from .types.list_company_user_usage_response import ListCompanyUserUsageResponse
 from .types.list_feature_companies_response import ListFeatureCompaniesResponse
+from .types.list_feature_usage_by_children_response import ListFeatureUsageByChildrenResponse
 from .types.list_feature_usage_history_response import ListFeatureUsageHistoryResponse
 from .types.list_feature_usage_response import ListFeatureUsageResponse
 from .types.list_feature_users_response import ListFeatureUsersResponse
@@ -652,6 +654,126 @@ class EntitlementsClient:
             managed_by=managed_by,
             q=q,
             without_negative_entitlements=without_negative_entitlements,
+            limit=limit,
+            offset=offset,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def list_feature_usage_by_children(
+        self,
+        *,
+        parent_id: str,
+        feature_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        q: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        offset: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ListFeatureUsageByChildrenResponse:
+        """
+        Parameters
+        ----------
+        parent_id : str
+            The parent company whose children to list usage for (starts with comp_)
+
+        feature_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+
+        q : typing.Optional[str]
+            Search for features by name
+
+        limit : typing.Optional[int]
+            Page limit (default 100)
+
+        offset : typing.Optional[int]
+            Page offset (default 0)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ListFeatureUsageByChildrenResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.entitlements.list_feature_usage_by_children(
+            feature_ids=["feature_ids"],
+            parent_id="parent_id",
+            q="q",
+            limit=1000000,
+            offset=1000000,
+        )
+        """
+        _response = self._raw_client.list_feature_usage_by_children(
+            parent_id=parent_id,
+            feature_ids=feature_ids,
+            q=q,
+            limit=limit,
+            offset=offset,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def count_feature_usage_by_children(
+        self,
+        *,
+        parent_id: str,
+        feature_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        q: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        offset: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CountFeatureUsageByChildrenResponse:
+        """
+        Parameters
+        ----------
+        parent_id : str
+            The parent company whose children to list usage for (starts with comp_)
+
+        feature_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+
+        q : typing.Optional[str]
+            Search for features by name
+
+        limit : typing.Optional[int]
+            Page limit (default 100)
+
+        offset : typing.Optional[int]
+            Page offset (default 0)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CountFeatureUsageByChildrenResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.entitlements.count_feature_usage_by_children(
+            feature_ids=["feature_ids"],
+            parent_id="parent_id",
+            q="q",
+            limit=1000000,
+            offset=1000000,
+        )
+        """
+        _response = self._raw_client.count_feature_usage_by_children(
+            parent_id=parent_id,
+            feature_ids=feature_ids,
+            q=q,
             limit=limit,
             offset=offset,
             request_options=request_options,
@@ -2891,6 +3013,142 @@ class AsyncEntitlementsClient:
             managed_by=managed_by,
             q=q,
             without_negative_entitlements=without_negative_entitlements,
+            limit=limit,
+            offset=offset,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def list_feature_usage_by_children(
+        self,
+        *,
+        parent_id: str,
+        feature_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        q: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        offset: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ListFeatureUsageByChildrenResponse:
+        """
+        Parameters
+        ----------
+        parent_id : str
+            The parent company whose children to list usage for (starts with comp_)
+
+        feature_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+
+        q : typing.Optional[str]
+            Search for features by name
+
+        limit : typing.Optional[int]
+            Page limit (default 100)
+
+        offset : typing.Optional[int]
+            Page offset (default 0)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ListFeatureUsageByChildrenResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.entitlements.list_feature_usage_by_children(
+                feature_ids=["feature_ids"],
+                parent_id="parent_id",
+                q="q",
+                limit=1000000,
+                offset=1000000,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_feature_usage_by_children(
+            parent_id=parent_id,
+            feature_ids=feature_ids,
+            q=q,
+            limit=limit,
+            offset=offset,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def count_feature_usage_by_children(
+        self,
+        *,
+        parent_id: str,
+        feature_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        q: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        offset: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CountFeatureUsageByChildrenResponse:
+        """
+        Parameters
+        ----------
+        parent_id : str
+            The parent company whose children to list usage for (starts with comp_)
+
+        feature_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+
+        q : typing.Optional[str]
+            Search for features by name
+
+        limit : typing.Optional[int]
+            Page limit (default 100)
+
+        offset : typing.Optional[int]
+            Page offset (default 0)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CountFeatureUsageByChildrenResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.entitlements.count_feature_usage_by_children(
+                feature_ids=["feature_ids"],
+                parent_id="parent_id",
+                q="q",
+                limit=1000000,
+                offset=1000000,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.count_feature_usage_by_children(
+            parent_id=parent_id,
+            feature_ids=feature_ids,
+            q=q,
             limit=limit,
             offset=offset,
             request_options=request_options,

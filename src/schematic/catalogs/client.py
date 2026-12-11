@@ -4,6 +4,7 @@ import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
+from ..types.billing_provider_type import BillingProviderType
 from ..types.catalog_config_ordered_bundle import CatalogConfigOrderedBundle
 from ..types.catalog_config_ordered_plan import CatalogConfigOrderedPlan
 from ..types.catalog_custom_credit_amount import CatalogCustomCreditAmount
@@ -268,6 +269,7 @@ class CatalogsClient:
         self,
         catalog_id: str,
         *,
+        billing_provider: typing.Optional[BillingProviderType] = OMIT,
         custom_credit_amounts: typing.Optional[typing.Sequence[CatalogCustomCreditAmount]] = OMIT,
         custom_plan_cta_text: typing.Optional[str] = OMIT,
         custom_plan_cta_url: typing.Optional[str] = OMIT,
@@ -286,6 +288,9 @@ class CatalogsClient:
         ----------
         catalog_id : str
             catalog_id
+
+        billing_provider : typing.Optional[BillingProviderType]
+            Who bills this catalog's plans in the request environment: stripe or schematic. The catalog then offers only the plans, add-ons and credit bundles that provider bills, and plans that bill nothing. Send null to offer them all.
 
         custom_credit_amounts : typing.Optional[typing.Sequence[CatalogCustomCreditAmount]]
             Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off.
@@ -331,6 +336,7 @@ class CatalogsClient:
         """
         _response = self._raw_client.update_configuration(
             catalog_id,
+            billing_provider=billing_provider,
             custom_credit_amounts=custom_credit_amounts,
             custom_plan_cta_text=custom_plan_cta_text,
             custom_plan_cta_url=custom_plan_cta_url,
@@ -926,6 +932,7 @@ class AsyncCatalogsClient:
         self,
         catalog_id: str,
         *,
+        billing_provider: typing.Optional[BillingProviderType] = OMIT,
         custom_credit_amounts: typing.Optional[typing.Sequence[CatalogCustomCreditAmount]] = OMIT,
         custom_plan_cta_text: typing.Optional[str] = OMIT,
         custom_plan_cta_url: typing.Optional[str] = OMIT,
@@ -944,6 +951,9 @@ class AsyncCatalogsClient:
         ----------
         catalog_id : str
             catalog_id
+
+        billing_provider : typing.Optional[BillingProviderType]
+            Who bills this catalog's plans in the request environment: stripe or schematic. The catalog then offers only the plans, add-ons and credit bundles that provider bills, and plans that bill nothing. Send null to offer them all.
 
         custom_credit_amounts : typing.Optional[typing.Sequence[CatalogCustomCreditAmount]]
             Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off.
@@ -997,6 +1007,7 @@ class AsyncCatalogsClient:
         """
         _response = await self._raw_client.update_configuration(
             catalog_id,
+            billing_provider=billing_provider,
             custom_credit_amounts=custom_credit_amounts,
             custom_plan_cta_text=custom_plan_cta_text,
             custom_plan_cta_url=custom_plan_cta_url,

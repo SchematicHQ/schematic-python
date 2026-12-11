@@ -90,6 +90,11 @@ class FeatureUsageResponseData(UniversalBaseModel):
     Whether a valid allocation exists
     """
 
+    inherited_from_company_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The parent company the entitlement comes from, when the company holds none of its own for the feature. Null otherwise.
+    """
+
     is_unlimited: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Whether this is an unlimited allocation

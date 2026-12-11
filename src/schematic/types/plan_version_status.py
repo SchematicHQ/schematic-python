@@ -2,4 +2,4 @@
 
 import typing
 
-PlanVersionStatus = typing.Union[typing.Literal["published", "draft", "archived"], typing.Any]
+PlanVersionStatus = typing.Union[typing.Literal["published", "draft", "archived", "scheduled"], typing.Any]

@@ -19,6 +19,11 @@ class CompanyCreditOverdraftResponseData(UniversalBaseModel):
     Whether the company's plan lets it set its own overdraft limit for this credit.
     """
 
+    can_disable_postpaid: bool = pydantic.Field()
+    """
+    Whether the company's plan lets it turn billing in arrears off for this credit. Turning it back on is always allowed while postpaid_enabled is false.
+    """
+
     company_limit: typing.Optional[float] = pydantic.Field(default=None)
     """
     The limit the company set itself, in credits; null when it has not set one. Ignored while the plan doesn't let it choose, and capped by max_limit.
@@ -37,7 +42,7 @@ class CompanyCreditOverdraftResponseData(UniversalBaseModel):
 
     limit_source: CreditOverdraftLimitSource = pydantic.Field()
     """
-    Who set overdraft_limit: the plan's default, the company, or an admin's cap.
+    Who set overdraft_limit: the plan's default, the company, an admin's cap, or the company's contract when its remaining overdraft room is tighter.
     """
 
     max_limit: typing.Optional[float] = pydantic.Field(default=None)
@@ -47,7 +52,12 @@ class CompanyCreditOverdraftResponseData(UniversalBaseModel):
 
     overdraft_limit: typing.Optional[float] = pydantic.Field(default=None)
     """
-    How far the balance may go below zero, in credits; null for no limit.
+    How far the balance may go below zero, in credits, as draws are held to it: the lower of the credit's own limit and its debt plus the room left under the contract's overdraft limit; null for no limit. 0 while postpaid_enabled is false.
+    """
+
+    overdraft_limit_when_on: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    The overdraft limit that applies while postpaid_enabled is true, in credits; null for no limit. Equal to overdraft_limit while it is on, and the limit that applies again once it is turned back on.
     """
 
     plan_default_limit: typing.Optional[float] = pydantic.Field(default=None)
@@ -58,6 +68,11 @@ class CompanyCreditOverdraftResponseData(UniversalBaseModel):
     plan_max_limit: typing.Optional[float] = pydantic.Field(default=None)
     """
     The highest limit the plan lets a company choose, in credits, before any admin limit; null when the plan sets no maximum.
+    """
+
+    postpaid_enabled: bool = pydantic.Field()
+    """
+    Whether usage may continue past a zero balance, billed in arrears. False when the company or an admin turned it off; charges accrued before that still invoice.
     """
 
     postpaid_rate_per_unit: typing.Optional[int] = pydantic.Field(default=None)

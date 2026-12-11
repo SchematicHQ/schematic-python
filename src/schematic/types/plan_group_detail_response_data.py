@@ -12,6 +12,7 @@ from .custom_plan_view_config_response_data import CustomPlanViewConfigResponseD
 from .plan_group_bundle_order import PlanGroupBundleOrder
 from .plan_group_plan_detail_response_data import PlanGroupPlanDetailResponseData
 from .plan_group_plan_entitlements_order import PlanGroupPlanEntitlementsOrder
+from .upgrade_activation import UpgradeActivation
 
 
 class PlanGroupDetailResponseData(UniversalBaseModel):
@@ -54,6 +55,7 @@ class PlanGroupDetailResponseData(UniversalBaseModel):
     trial_expiry_plan_price: typing.Optional[BillingPriceView] = None
     trial_expiry_plan_price_id: typing.Optional[str] = None
     trial_payment_method_required: typing.Optional[bool] = None
+    upgrade_activation: UpgradeActivation
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

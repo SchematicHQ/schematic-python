@@ -17,6 +17,11 @@ class IssueTemporaryAccessTokenResponseData(UniversalBaseModel):
     id: str
     issuer_type: TemporaryAccessTokenIssuerType
     resource_type: TemporaryAccessTokenResourceType = "company"
+    scopes: typing.Dict[str, typing.Dict[str, str]] = pydantic.Field()
+    """
+    The scopes that limit what the token can reach, as named in the request's scopes.
+    """
+
     token: str
     updated_at: dt.datetime
     user_id: typing.Optional[str] = pydantic.Field(default=None)

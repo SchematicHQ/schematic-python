@@ -426,6 +426,7 @@ class CheckoutClient:
         values: typing.Sequence[CheckoutFieldValue],
         address: typing.Optional[CustomerBillingAddress] = OMIT,
         email: typing.Optional[str] = OMIT,
+        legal_name: typing.Optional[str] = OMIT,
         phone: typing.Optional[str] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -441,6 +442,9 @@ class CheckoutClient:
         address : typing.Optional[CustomerBillingAddress]
 
         email : typing.Optional[str]
+
+        legal_name : typing.Optional[str]
+            The legal entity a Schematic invoice is addressed to, in place of the company name. A blank one clears it. Stripe does not receive it.
 
         phone : typing.Optional[str]
 
@@ -476,6 +480,7 @@ class CheckoutClient:
             values=values,
             address=address,
             email=email,
+            legal_name=legal_name,
             phone=phone,
             tax_id=tax_id,
             request_options=request_options,
@@ -1445,6 +1450,7 @@ class AsyncCheckoutClient:
         values: typing.Sequence[CheckoutFieldValue],
         address: typing.Optional[CustomerBillingAddress] = OMIT,
         email: typing.Optional[str] = OMIT,
+        legal_name: typing.Optional[str] = OMIT,
         phone: typing.Optional[str] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -1460,6 +1466,9 @@ class AsyncCheckoutClient:
         address : typing.Optional[CustomerBillingAddress]
 
         email : typing.Optional[str]
+
+        legal_name : typing.Optional[str]
+            The legal entity a Schematic invoice is addressed to, in place of the company name. A blank one clears it. Stripe does not receive it.
 
         phone : typing.Optional[str]
 
@@ -1503,6 +1512,7 @@ class AsyncCheckoutClient:
             values=values,
             address=address,
             email=email,
+            legal_name=legal_name,
             phone=phone,
             tax_id=tax_id,
             request_options=request_options,

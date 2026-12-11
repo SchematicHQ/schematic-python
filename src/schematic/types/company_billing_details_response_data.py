@@ -15,6 +15,7 @@ class CompanyBillingDetailsResponseData(UniversalBaseModel):
     checkout_settings: CompanyBillingCheckoutSettings
     custom_fields: typing.List[CheckoutFieldWithValue]
     email: typing.Optional[str] = None
+    legal_name: typing.Optional[str] = None
     phone: typing.Optional[str] = None
     tax_ids: typing.List[CompanyTaxIdView]
 

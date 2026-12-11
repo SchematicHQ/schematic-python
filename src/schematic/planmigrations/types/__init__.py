@@ -19,8 +19,10 @@ if typing.TYPE_CHECKING:
     from .list_migrations_params import ListMigrationsParams
     from .list_migrations_response import ListMigrationsResponse
     from .preview_migration_response import PreviewMigrationResponse
+    from .reopen_next_term_response import ReopenNextTermResponse
     from .retry_company_migration_response import RetryCompanyMigrationResponse
     from .retry_migration_response import RetryMigrationResponse
+    from .retry_next_term_response import RetryNextTermResponse
 _dynamic_imports: typing.Dict[str, str] = {
     "CancelMigrationResponse": ".cancel_migration_response",
     "CompleteMigrationNowResponse": ".complete_migration_now_response",
@@ -35,8 +37,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListMigrationsParams": ".list_migrations_params",
     "ListMigrationsResponse": ".list_migrations_response",
     "PreviewMigrationResponse": ".preview_migration_response",
+    "ReopenNextTermResponse": ".reopen_next_term_response",
     "RetryCompanyMigrationResponse": ".retry_company_migration_response",
     "RetryMigrationResponse": ".retry_migration_response",
+    "RetryNextTermResponse": ".retry_next_term_response",
 }
 
 
@@ -75,6 +79,8 @@ __all__ = [
     "ListMigrationsParams",
     "ListMigrationsResponse",
     "PreviewMigrationResponse",
+    "ReopenNextTermResponse",
     "RetryCompanyMigrationResponse",
     "RetryMigrationResponse",
+    "RetryNextTermResponse",
 ]

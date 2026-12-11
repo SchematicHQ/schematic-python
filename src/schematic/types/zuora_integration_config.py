@@ -8,6 +8,11 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ZuoraIntegrationConfig(UniversalBaseModel):
+    account_company_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The company_type label written to each Zuora account's company
+    """
+
     base_url: typing.Optional[str] = pydantic.Field(default=None)
     """
     REST endpoint of the connected Zuora tenant, such as https://rest.zuora.com
@@ -23,6 +28,11 @@ class ZuoraIntegrationConfig(UniversalBaseModel):
     When the callout signing secret was last set; absent when no secret is set
     """
 
+    child_company_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The company_type label written to child companies, from keyed subscriptions or child Zuora accounts
+    """
+
     client_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     OAuth client ID Schematic uses to authenticate with the Zuora tenant
@@ -31,6 +41,16 @@ class ZuoraIntegrationConfig(UniversalBaseModel):
     has_callout_signing_secret: bool = pydantic.Field()
     """
     Whether a callout signing secret is set. The secret itself is never returned.
+    """
+
+    import_account_hierarchy: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether each Zuora child account imports as a child company of its top-level account
+    """
+
+    subscription_company_key_field: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company
     """
 
     if IS_PYDANTIC_V2:

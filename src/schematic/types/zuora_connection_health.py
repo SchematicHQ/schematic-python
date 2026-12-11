@@ -5,9 +5,11 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .zuora_callout_health import ZuoraCalloutHealth
 
 
 class ZuoraConnectionHealth(UniversalBaseModel):
+    callouts: ZuoraCalloutHealth
     checked_at: dt.datetime
     healthy: bool
     message: typing.Optional[str] = None
