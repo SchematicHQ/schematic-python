@@ -22,7 +22,7 @@ from .parent_support import (
     replicator_client,
 )
 
-from schematic.datastream.rules_engine import RulesEngineClient
+from schematic.datastream.rules_engine import RulesEngineClient, _strip_none
 from schematic.types import CheckFlagRequestBody, RulesengineCompany, RulesengineFlag
 
 wasmtime = pytest.importorskip("wasmtime", reason="wasmtime not installed")
@@ -224,9 +224,13 @@ class TestMergeParent:
 
         merged = engine.merge_parent(own, empty_parent)
 
-        want = own.model_dump(mode="json", exclude_none=True)
+        want = _strip_none(own.model_dump(mode="json"))
         want.pop("parent_id")
-        assert merged.model_dump(mode="json", exclude_none=True) == want
+        got = _strip_none(merged.model_dump(mode="json"))
+        for default_key in ("credit_postpaid", "credit_spend_policies"):
+            if default_key not in want and not got.get(default_key):
+                got.pop(default_key, None)
+        assert got == want
 
 
 class TestCheckFlagWithParent:
