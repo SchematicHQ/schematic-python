@@ -1851,7 +1851,7 @@ class AsyncSchematic(AsyncBaseSchematic):
         deadline = time.monotonic() + self._prewarm_resolve_timeout
         while True:
             try:
-                resolved = await datastream.get_company(company)
+                resolved = await datastream.get_company_without_parent(company)
                 if resolved is not None and resolved.id:
                     return resolved.id
             except Exception as e:

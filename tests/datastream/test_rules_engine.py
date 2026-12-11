@@ -57,6 +57,43 @@ class TestRulesEngineClientInit:
             engine.check_flag(_make_flag())
 
 
+class TestRulesEngineParentWithoutMergeExport:
+    @pytest.fixture
+    async def engine(self) -> RulesEngineClient:
+        e = RulesEngineClient()
+        await e.initialize()
+        e._merge_parent_fn = None
+        return e
+
+    def _company(self, company_id: str) -> RulesengineCompany:
+        return RulesengineCompany(
+            id=company_id,
+            account_id="acc_1",
+            environment_id="env_1",
+            keys={},
+            billing_product_ids=[],
+            credit_balances={},
+            metrics=[],
+            plan_ids=[],
+            plan_version_ids=[],
+            rules=[],
+            traits=[],
+        )
+
+    async def test_check_with_a_parent_refuses(self, engine: RulesEngineClient) -> None:
+        assert not engine.supports_parent_merge()
+        with pytest.raises(RuntimeError, match="mergeParentCombined"):
+            engine.check_flag(_make_flag(), self._company("comp_child"), parent=self._company("comp_parent"))
+
+    async def test_check_without_a_parent_still_evaluates(self, engine: RulesEngineClient) -> None:
+        result = engine.check_flag(_make_flag(default_value=True), self._company("comp_child"))
+        assert result.value is True
+
+    async def test_merge_refuses(self, engine: RulesEngineClient) -> None:
+        with pytest.raises(RuntimeError, match="mergeParentCombined"):
+            engine.merge_parent(self._company("comp_child"), self._company("comp_parent"))
+
+
 class TestRulesEngineCheckFlag:
     @pytest.fixture
     async def engine(self) -> RulesEngineClient:
