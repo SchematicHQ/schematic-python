@@ -21,8 +21,10 @@ from .types.get_migration_response import GetMigrationResponse
 from .types.list_company_migrations_response import ListCompanyMigrationsResponse
 from .types.list_migrations_response import ListMigrationsResponse
 from .types.preview_migration_response import PreviewMigrationResponse
+from .types.reopen_next_term_response import ReopenNextTermResponse
 from .types.retry_company_migration_response import RetryCompanyMigrationResponse
 from .types.retry_migration_response import RetryMigrationResponse
+from .types.retry_next_term_response import RetryNextTermResponse
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -419,6 +421,37 @@ class PlanmigrationsClient:
         )
         return _response.data
 
+    def reopen_next_term(
+        self, plan_version_migration_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ReopenNextTermResponse:
+        """
+        Parameters
+        ----------
+        plan_version_migration_id : str
+            plan_version_migration_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ReopenNextTermResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.planmigrations.reopen_next_term(
+            plan_version_migration_id="plan_version_migration_id",
+        )
+        """
+        _response = self._raw_client.reopen_next_term(plan_version_migration_id, request_options=request_options)
+        return _response.data
+
     def retry_migration(
         self,
         plan_version_migration_id: str,
@@ -457,6 +490,37 @@ class PlanmigrationsClient:
         _response = self._raw_client.retry_migration(
             plan_version_migration_id, error_codes=error_codes, request_options=request_options
         )
+        return _response.data
+
+    def retry_next_term(
+        self, plan_version_migration_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> RetryNextTermResponse:
+        """
+        Parameters
+        ----------
+        plan_version_migration_id : str
+            plan_version_migration_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        RetryNextTermResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.planmigrations.retry_next_term(
+            plan_version_migration_id="plan_version_migration_id",
+        )
+        """
+        _response = self._raw_client.retry_next_term(plan_version_migration_id, request_options=request_options)
         return _response.data
 
     def count_migrations(
@@ -1032,6 +1096,45 @@ class AsyncPlanmigrationsClient:
         )
         return _response.data
 
+    async def reopen_next_term(
+        self, plan_version_migration_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ReopenNextTermResponse:
+        """
+        Parameters
+        ----------
+        plan_version_migration_id : str
+            plan_version_migration_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ReopenNextTermResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.planmigrations.reopen_next_term(
+                plan_version_migration_id="plan_version_migration_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.reopen_next_term(plan_version_migration_id, request_options=request_options)
+        return _response.data
+
     async def retry_migration(
         self,
         plan_version_migration_id: str,
@@ -1078,6 +1181,45 @@ class AsyncPlanmigrationsClient:
         _response = await self._raw_client.retry_migration(
             plan_version_migration_id, error_codes=error_codes, request_options=request_options
         )
+        return _response.data
+
+    async def retry_next_term(
+        self, plan_version_migration_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> RetryNextTermResponse:
+        """
+        Parameters
+        ----------
+        plan_version_migration_id : str
+            plan_version_migration_id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        RetryNextTermResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.planmigrations.retry_next_term(
+                plan_version_migration_id="plan_version_migration_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.retry_next_term(plan_version_migration_id, request_options=request_options)
         return _response.data
 
     async def count_migrations(

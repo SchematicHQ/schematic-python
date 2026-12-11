@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .migration_proration_behavior import MigrationProrationBehavior
 from .plan_version_migration_status import PlanVersionMigrationStatus
 from .plan_version_migration_strategy import PlanVersionMigrationStrategy
+from .plan_version_term import PlanVersionTerm
 
 
 class PlanVersionMigrationResponseData(UniversalBaseModel):
@@ -30,6 +31,11 @@ class PlanVersionMigrationResponseData(UniversalBaseModel):
     started_at: typing.Optional[dt.datetime] = None
     status: PlanVersionMigrationStatus
     strategy: PlanVersionMigrationStrategy
+    term: PlanVersionTerm = pydantic.Field()
+    """
+    next_term when the migration starts a custom plan's next term as a new version, current_term otherwise.
+    """
+
     total_companies: int
     updated_at: dt.datetime
 

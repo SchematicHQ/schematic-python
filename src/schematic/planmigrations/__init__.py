@@ -20,8 +20,10 @@ if typing.TYPE_CHECKING:
         ListMigrationsParams,
         ListMigrationsResponse,
         PreviewMigrationResponse,
+        ReopenNextTermResponse,
         RetryCompanyMigrationResponse,
         RetryMigrationResponse,
+        RetryNextTermResponse,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "CancelMigrationResponse": ".types",
@@ -37,8 +39,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListMigrationsParams": ".types",
     "ListMigrationsResponse": ".types",
     "PreviewMigrationResponse": ".types",
+    "ReopenNextTermResponse": ".types",
     "RetryCompanyMigrationResponse": ".types",
     "RetryMigrationResponse": ".types",
+    "RetryNextTermResponse": ".types",
 }
 
 
@@ -77,6 +81,8 @@ __all__ = [
     "ListMigrationsParams",
     "ListMigrationsResponse",
     "PreviewMigrationResponse",
+    "ReopenNextTermResponse",
     "RetryCompanyMigrationResponse",
     "RetryMigrationResponse",
+    "RetryNextTermResponse",
 ]

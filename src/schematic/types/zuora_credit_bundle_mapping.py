@@ -22,6 +22,11 @@ class ZuoraCreditBundleMapping(UniversalBaseModel):
     ID of the Zuora product rate plan the credit pack is sold as
     """
 
+    rate_plan_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the rate plan in the Zuora catalog mirrored by Refresh Data
+    """
+
     updated_at: dt.datetime
 
     if IS_PYDANTIC_V2:

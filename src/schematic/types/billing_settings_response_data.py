@@ -5,15 +5,26 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .billing_provider_type import BillingProviderType
+from .business_details_response_data import BusinessDetailsResponseData
 from .collector import Collector
 
 
 class BillingSettingsResponseData(UniversalBaseModel):
+    business_details: typing.Optional[BusinessDetailsResponseData] = pydantic.Field(default=None)
+    """
+    Who the invoices Schematic issues come from. Null until set.
+    """
+
     default_collector: Collector
     default_provider_type: typing.Optional[BillingProviderType] = None
     invoice_reply_to_email: typing.Optional[str] = pydantic.Field(default=None)
     """
     Where a payer's reply to an invoice email goes. Null until set, and Schematic sends no invoice email while it is null.
+    """
+
+    payment_instructions: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Printed under the total of each invoice Schematic issues. Null until set.
     """
 
     schematic_billing_enabled: bool = pydantic.Field()

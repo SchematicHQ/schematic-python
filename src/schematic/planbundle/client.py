@@ -8,6 +8,7 @@ from ..types.create_custom_plan_bundle_plan_request_body import CreateCustomPlan
 from ..types.create_plan_request_body import CreatePlanRequestBody
 from ..types.plan_bundle_credit_grant_request_body import PlanBundleCreditGrantRequestBody
 from ..types.plan_bundle_entitlement_request_body import PlanBundleEntitlementRequestBody
+from ..types.plan_version_term import PlanVersionTerm
 from ..types.renewal_destination_request_body import RenewalDestinationRequestBody
 from ..types.renewal_policy import RenewalPolicy
 from ..types.update_plan_request_body import UpdatePlanRequestBody
@@ -185,6 +186,7 @@ class PlanbundleClient:
         plan_version_id: typing.Optional[str] = OMIT,
         renewal_destination: typing.Optional[RenewalDestinationRequestBody] = OMIT,
         renewal_policy: typing.Optional[RenewalPolicy] = OMIT,
+        term: typing.Optional[PlanVersionTerm] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdatePlanBundleResponse:
         """
@@ -207,6 +209,9 @@ class PlanbundleClient:
             Where the company moves at term end when the version's renewal_policy is migrate_to_plan. Left out, the version keeps the destination it has; refused for any other policy.
 
         renewal_policy : typing.Optional[RenewalPolicy]
+
+        term : typing.Optional[PlanVersionTerm]
+            Which term of a custom plan the edit changes when no plan_version_id names it: current_term, the default, or next_term, which drafts from the staged next term. Refused when the plan's open draft is for the other term.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -248,6 +253,7 @@ class PlanbundleClient:
             plan_version_id=plan_version_id,
             renewal_destination=renewal_destination,
             renewal_policy=renewal_policy,
+            term=term,
             request_options=request_options,
         )
         return _response.data
@@ -433,6 +439,7 @@ class AsyncPlanbundleClient:
         plan_version_id: typing.Optional[str] = OMIT,
         renewal_destination: typing.Optional[RenewalDestinationRequestBody] = OMIT,
         renewal_policy: typing.Optional[RenewalPolicy] = OMIT,
+        term: typing.Optional[PlanVersionTerm] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdatePlanBundleResponse:
         """
@@ -455,6 +462,9 @@ class AsyncPlanbundleClient:
             Where the company moves at term end when the version's renewal_policy is migrate_to_plan. Left out, the version keeps the destination it has; refused for any other policy.
 
         renewal_policy : typing.Optional[RenewalPolicy]
+
+        term : typing.Optional[PlanVersionTerm]
+            Which term of a custom plan the edit changes when no plan_version_id names it: current_term, the default, or next_term, which drafts from the staged next term. Refused when the plan's open draft is for the other term.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -504,6 +514,7 @@ class AsyncPlanbundleClient:
             plan_version_id=plan_version_id,
             renewal_destination=renewal_destination,
             renewal_policy=renewal_policy,
+            term=term,
             request_options=request_options,
         )
         return _response.data

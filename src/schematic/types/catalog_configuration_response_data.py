@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .billing_provider_type import BillingProviderType
 from .catalog_config_custom_credit_amount_response_data import CatalogConfigCustomCreditAmountResponseData
 from .catalog_config_ordered_bundle_response_data import CatalogConfigOrderedBundleResponseData
 from .catalog_config_ordered_plan_response_data import CatalogConfigOrderedPlanResponseData
@@ -12,6 +13,11 @@ from .plan_group_plan_detail_response_data import PlanGroupPlanDetailResponseDat
 
 class CatalogConfigurationResponseData(UniversalBaseModel):
     add_ons: typing.List[PlanGroupPlanDetailResponseData]
+    billing_provider: typing.Optional[BillingProviderType] = pydantic.Field(default=None)
+    """
+    Who bills this catalog's plans in this environment. Null when the catalog offers plans from every provider.
+    """
+
     custom_credit_amounts: typing.List[CatalogConfigCustomCreditAmountResponseData]
     custom_plan_cta_text: typing.Optional[str] = None
     custom_plan_cta_url: typing.Optional[str] = None

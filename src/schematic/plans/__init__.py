@@ -7,6 +7,7 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        CancelScheduledCustomPlanBillingResponse,
         CountBillingProductMatchCompaniesParams,
         CountBillingProductMatchCompaniesResponse,
         CountPlansParams,
@@ -39,6 +40,7 @@ if typing.TYPE_CHECKING:
         UpsertPlanForBillingProductResponse,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "CancelScheduledCustomPlanBillingResponse": ".types",
     "CountBillingProductMatchCompaniesParams": ".types",
     "CountBillingProductMatchCompaniesResponse": ".types",
     "CountPlansParams": ".types",
@@ -94,6 +96,7 @@ def __dir__():
 
 
 __all__ = [
+    "CancelScheduledCustomPlanBillingResponse",
     "CountBillingProductMatchCompaniesParams",
     "CountBillingProductMatchCompaniesResponse",
     "CountPlansParams",

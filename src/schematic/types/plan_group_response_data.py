@@ -8,6 +8,7 @@ from .checkout_settings_response_data import CheckoutSettingsResponseData
 from .compatible_plans_response_data import CompatiblePlansResponseData
 from .component_settings_response_data import ComponentSettingsResponseData
 from .ordered_plans_in_group import OrderedPlansInGroup
+from .upgrade_activation import UpgradeActivation
 
 
 class PlanGroupResponseData(UniversalBaseModel):
@@ -40,6 +41,7 @@ class PlanGroupResponseData(UniversalBaseModel):
     trial_expiry_plan_id: typing.Optional[str] = None
     trial_expiry_plan_price_id: typing.Optional[str] = None
     trial_payment_method_required: typing.Optional[bool] = None
+    upgrade_activation: UpgradeActivation
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

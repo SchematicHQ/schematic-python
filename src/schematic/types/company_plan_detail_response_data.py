@@ -34,6 +34,11 @@ class CompanyPlanDetailResponseData(UniversalBaseModel):
     available_periods: typing.List[PlanPriceCadence]
     billing_linked_resource: typing.Optional[BillingLinkedResourceResponseData] = None
     billing_product: typing.Optional[BillingProductDetailResponseData] = None
+    billing_provider: typing.Optional[BillingProviderType] = pydantic.Field(default=None)
+    """
+    Who bills the plan in this environment: the provider chosen for it here, or else the provider of its prices. Null when the plan has neither in this environment, so its first prices go to the environment's default provider.
+    """
+
     billing_strategy: BillingStrategy
     catalogs: typing.Optional[typing.List[PlanCatalogMembershipResponseData]] = None
     charge_type: ChargeType

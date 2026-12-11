@@ -2,4 +2,4 @@
 
 import typing
 
-CreditOverdraftLimitSource = typing.Union[typing.Literal["admin", "company", "plan"], typing.Any]
+CreditOverdraftLimitSource = typing.Union[typing.Literal["admin", "company", "contract", "plan"], typing.Any]

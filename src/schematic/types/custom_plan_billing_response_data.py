@@ -5,6 +5,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .billing_collection_method import BillingCollectionMethod
 from .checkout_problem_response_data import CheckoutProblemResponseData
 from .custom_plan_activation_strategy import CustomPlanActivationStrategy
 from .custom_plan_billing_status import CustomPlanBillingStatus
@@ -13,6 +14,11 @@ from .plan_billing_source import PlanBillingSource
 
 class CustomPlanBillingResponseData(UniversalBaseModel):
     activation_strategy: CustomPlanActivationStrategy
+    awaiting_start: bool = pydantic.Field()
+    """
+    True while a first publish waits for its billing_start_date. No subscription exists yet, the company stays on its current plan, and the subscription starts on that date. Cancel it with the cancel endpoint.
+    """
+
     billing_cycle_anchor: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     The billing period renewal date pinned when the subscription started, when one was set. When no invoice exists yet, the first invoice is raised on this date.
@@ -25,7 +31,7 @@ class CustomPlanBillingResponseData(UniversalBaseModel):
 
     billing_start_date: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization.
+    The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization. While awaiting_start is true, the date the subscription will start.
     """
 
     checkout_id: typing.Optional[str] = pydantic.Field(default=None)
@@ -33,7 +39,17 @@ class CustomPlanBillingResponseData(UniversalBaseModel):
     The checkout this billing record was created from, when it was created from one.
     """
 
+    collection_method: BillingCollectionMethod = pydantic.Field()
+    """
+    How the invoices this record covers are collected: sent to the customer, or charged to the payment method on file.
+    """
+
     company_id: str
+    coupon_external_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The Stripe coupon this record applies, when it has one.
+    """
+
     created_at: dt.datetime
     days_until_due: int
     end_date: typing.Optional[dt.datetime] = pydantic.Field(default=None)

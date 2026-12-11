@@ -39,6 +39,11 @@ class PublishPreviewResponseData(UniversalBaseModel):
     Payment terms the amendment invoice gets when the publish request leaves days_until_due out.
     """
 
+    default_end_date: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    For a next term (term next_term) whose version doesn't renew, the end the term takes by default: as long as the current term, or a year, from the next term's start, moved back to a renewal. Null otherwise.
+    """
+
     default_send_invoice: bool = pydantic.Field()
     """
     Whether the amendment invoice is emailed when the publish request leaves send_invoice out.

@@ -94,11 +94,15 @@ class IntegrationConfig_Workos(UniversalBaseModel):
 
 class IntegrationConfig_Zuora(UniversalBaseModel):
     type: typing.Literal["zuora"] = "zuora"
+    account_company_type: typing.Optional[str] = None
     base_url: typing.Optional[str] = None
     callout_signing_secret_masked: typing.Optional[str] = None
     callout_signing_secret_set_at: typing.Optional[dt.datetime] = None
+    child_company_type: typing.Optional[str] = None
     client_id: typing.Optional[str] = None
     has_callout_signing_secret: bool
+    import_account_hierarchy: typing.Optional[bool] = None
+    subscription_company_key_field: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

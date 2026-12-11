@@ -25,6 +25,7 @@ class RulesengineCompany(UniversalBaseModel):
     id: str
     keys: typing.Dict[str, str]
     metrics: typing.List[RulesengineCompanyMetric]
+    parent_id: typing.Optional[str] = None
     plan_ids: typing.List[str]
     plan_version_ids: typing.List[str]
     rules: typing.List[RulesengineRule]

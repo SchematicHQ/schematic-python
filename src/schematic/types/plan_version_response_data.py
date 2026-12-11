@@ -13,6 +13,11 @@ from .renewal_policy import RenewalPolicy
 
 
 class PlanVersionResponseData(UniversalBaseModel):
+    base_version_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The version a draft was forked from. A draft forked from a scheduled version edits a custom plan's next term.
+    """
+
     created_at: dt.datetime
     description: str
     environment_id: str
@@ -27,6 +32,11 @@ class PlanVersionResponseData(UniversalBaseModel):
     """
 
     renewal_policy: RenewalPolicy
+    starts_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When a scheduled version is published. Null for any other status.
+    """
+
     status: PlanVersionStatus
     updated_at: dt.datetime
     version: int

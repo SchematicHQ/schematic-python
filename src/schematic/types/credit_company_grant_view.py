@@ -24,6 +24,7 @@ class CreditCompanyGrantView(UniversalBaseModel):
     company_license_id: typing.Optional[str] = None
     company_name: str
     created_at: dt.datetime
+    credit_bundle_name: typing.Optional[str] = None
     credit_description: str
     credit_icon: typing.Optional[str] = None
     credit_name: str

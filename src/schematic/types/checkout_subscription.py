@@ -9,6 +9,7 @@ from .billing_provider_type import BillingProviderType
 from .billing_subscription_pause_behavior import BillingSubscriptionPauseBehavior
 from .billing_subscription_trial_end_setting import BillingSubscriptionTrialEndSetting
 from .currency import Currency
+from .payment_failure_response_data import PaymentFailureResponseData
 
 
 class CheckoutSubscription(UniversalBaseModel):
@@ -24,6 +25,11 @@ class CheckoutSubscription(UniversalBaseModel):
     customer_external_id: str
     default_payment_method_id: typing.Optional[str] = None
     expired_at: typing.Optional[dt.datetime] = None
+    held_until: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    Set while the billing provider holds the change until its payment succeeds. The hold lapses at this time, and nothing has changed yet.
+    """
+
     id: str
     interval: str
     invoice_id: typing.Optional[str] = None
@@ -32,6 +38,7 @@ class CheckoutSubscription(UniversalBaseModel):
     pause_behavior: typing.Optional[BillingSubscriptionPauseBehavior] = None
     pause_resumes_at: typing.Optional[int] = None
     paused_at: typing.Optional[dt.datetime] = None
+    payment_failure: typing.Optional[PaymentFailureResponseData] = None
     period_end: int
     period_start: int
     provider_type: BillingProviderType

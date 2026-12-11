@@ -40,6 +40,7 @@ class PlanCreditGrantView(UniversalBaseModel):
     billing_credit_postpaid_enabled: bool
     billing_credit_postpaid_rate_per_unit: typing.Optional[int] = None
     billing_credit_postpaid_rate_per_unit_decimal: typing.Optional[str] = None
+    billing_credit_postpaid_user_controlled: bool
     billing_mode: BillingPlanCreditGrantBillingMode
     billing_product_price_id: typing.Optional[str] = None
     company_credit_amount: int

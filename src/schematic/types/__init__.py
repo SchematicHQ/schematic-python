@@ -104,6 +104,9 @@ if typing.TYPE_CHECKING:
     from .billing_tiers_mode import BillingTiersMode
     from .billing_upcoming_invoice_response_data import BillingUpcomingInvoiceResponseData
     from .billing_upcoming_invoices_response_data import BillingUpcomingInvoicesResponseData
+    from .business_details_request_body import BusinessDetailsRequestBody
+    from .business_details_response_data import BusinessDetailsResponseData
+    from .cancel_custom_plan_billing_request_body import CancelCustomPlanBillingRequestBody
     from .capture_raw_event import CaptureRawEvent
     from .capture_raw_event_batch import CaptureRawEventBatch
     from .catalog_bundle_currency_price_response_data import CatalogBundleCurrencyPriceResponseData
@@ -160,6 +163,7 @@ if typing.TYPE_CHECKING:
     from .checkout_problem_source import CheckoutProblemSource
     from .checkout_settings_response_data import CheckoutSettingsResponseData
     from .checkout_subscription import CheckoutSubscription
+    from .child_feature_usage_response_data import ChildFeatureUsageResponseData
     from .claimed_stripe_sandbox_keys_response_data import ClaimedStripeSandboxKeysResponseData
     from .clerk_integration_config import ClerkIntegrationConfig
     from .client_app_name import ClientAppName
@@ -201,6 +205,7 @@ if typing.TYPE_CHECKING:
     from .company_plan_with_billing_sub_view import CompanyPlanWithBillingSubView
     from .company_response_data import CompanyResponseData
     from .company_subscription_response_data import CompanySubscriptionResponseData
+    from .company_summary_response_data import CompanySummaryResponseData
     from .company_tax_id_view import CompanyTaxIdView
     from .company_trial_response_data import CompanyTrialResponseData
     from .company_trial_status import CompanyTrialStatus
@@ -444,6 +449,7 @@ if typing.TYPE_CHECKING:
     from .mrr_response_data import MrrResponseData
     from .native_publish_preview_discount_response_data import NativePublishPreviewDiscountResponseData
     from .native_publish_preview_response_data import NativePublishPreviewResponseData
+    from .next_term_failure_response_data import NextTermFailureResponseData
     from .onboarding_milestone import OnboardingMilestone
     from .onboarding_milestone_view import OnboardingMilestoneView
     from .onboarding_path import OnboardingPath
@@ -456,6 +462,7 @@ if typing.TYPE_CHECKING:
     from .orb_integration_config import OrbIntegrationConfig
     from .ordered_plans_in_group import OrderedPlansInGroup
     from .otlp_environment_settings_response_data import OtlpEnvironmentSettingsResponseData
+    from .payment_failure_response_data import PaymentFailureResponseData
     from .payment_gating import PaymentGating
     from .payment_gating_source import PaymentGatingSource
     from .payment_method_billing_details_request_body import PaymentMethodBillingDetailsRequestBody
@@ -517,6 +524,7 @@ if typing.TYPE_CHECKING:
     from .plan_version_response_data import PlanVersionResponseData
     from .plan_version_snapshot_view import PlanVersionSnapshotView
     from .plan_version_status import PlanVersionStatus
+    from .plan_version_term import PlanVersionTerm
     from .plan_view_public_response_data import PlanViewPublicResponseData
     from .preflight_event_quantities_request_body import PreflightEventQuantitiesRequestBody
     from .preflight_event_usage_request_body import PreflightEventUsageRequestBody
@@ -629,6 +637,7 @@ if typing.TYPE_CHECKING:
     from .update_plan_request_body import UpdatePlanRequestBody
     from .update_plan_trait_trait_request_body import UpdatePlanTraitTraitRequestBody
     from .update_rule_request_body import UpdateRuleRequestBody
+    from .upgrade_activation import UpgradeActivation
     from .upsert_billing_product_request_body import UpsertBillingProductRequestBody
     from .upsert_company_request_body import UpsertCompanyRequestBody
     from .upsert_discount_request_body import UpsertDiscountRequestBody
@@ -663,6 +672,7 @@ if typing.TYPE_CHECKING:
     from .who_am_i_client_response_data import WhoAmIClientResponseData
     from .who_am_i_response_data import WhoAmIResponseData
     from .work_os_integration_config import WorkOsIntegrationConfig
+    from .zuora_callout_health import ZuoraCalloutHealth
     from .zuora_callout_signing_secret import ZuoraCalloutSigningSecret
     from .zuora_connection_health import ZuoraConnectionHealth
     from .zuora_credit_bundle_mapping import ZuoraCreditBundleMapping
@@ -768,6 +778,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BillingTiersMode": ".billing_tiers_mode",
     "BillingUpcomingInvoiceResponseData": ".billing_upcoming_invoice_response_data",
     "BillingUpcomingInvoicesResponseData": ".billing_upcoming_invoices_response_data",
+    "BusinessDetailsRequestBody": ".business_details_request_body",
+    "BusinessDetailsResponseData": ".business_details_response_data",
+    "CancelCustomPlanBillingRequestBody": ".cancel_custom_plan_billing_request_body",
     "CaptureRawEvent": ".capture_raw_event",
     "CaptureRawEventBatch": ".capture_raw_event_batch",
     "CatalogBundleCurrencyPriceResponseData": ".catalog_bundle_currency_price_response_data",
@@ -822,6 +835,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CheckoutProblemSource": ".checkout_problem_source",
     "CheckoutSettingsResponseData": ".checkout_settings_response_data",
     "CheckoutSubscription": ".checkout_subscription",
+    "ChildFeatureUsageResponseData": ".child_feature_usage_response_data",
     "ClaimedStripeSandboxKeysResponseData": ".claimed_stripe_sandbox_keys_response_data",
     "ClerkIntegrationConfig": ".clerk_integration_config",
     "ClientAppName": ".client_app_name",
@@ -859,6 +873,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CompanyPlanWithBillingSubView": ".company_plan_with_billing_sub_view",
     "CompanyResponseData": ".company_response_data",
     "CompanySubscriptionResponseData": ".company_subscription_response_data",
+    "CompanySummaryResponseData": ".company_summary_response_data",
     "CompanyTaxIdView": ".company_tax_id_view",
     "CompanyTrialResponseData": ".company_trial_response_data",
     "CompanyTrialStatus": ".company_trial_status",
@@ -1098,6 +1113,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MrrResponseData": ".mrr_response_data",
     "NativePublishPreviewDiscountResponseData": ".native_publish_preview_discount_response_data",
     "NativePublishPreviewResponseData": ".native_publish_preview_response_data",
+    "NextTermFailureResponseData": ".next_term_failure_response_data",
     "OnboardingMilestone": ".onboarding_milestone",
     "OnboardingMilestoneView": ".onboarding_milestone_view",
     "OnboardingPath": ".onboarding_path",
@@ -1110,6 +1126,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OrbIntegrationConfig": ".orb_integration_config",
     "OrderedPlansInGroup": ".ordered_plans_in_group",
     "OtlpEnvironmentSettingsResponseData": ".otlp_environment_settings_response_data",
+    "PaymentFailureResponseData": ".payment_failure_response_data",
     "PaymentGating": ".payment_gating",
     "PaymentGatingSource": ".payment_gating_source",
     "PaymentMethodBillingDetailsRequestBody": ".payment_method_billing_details_request_body",
@@ -1171,6 +1188,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PlanVersionResponseData": ".plan_version_response_data",
     "PlanVersionSnapshotView": ".plan_version_snapshot_view",
     "PlanVersionStatus": ".plan_version_status",
+    "PlanVersionTerm": ".plan_version_term",
     "PlanViewPublicResponseData": ".plan_view_public_response_data",
     "PreflightEventQuantitiesRequestBody": ".preflight_event_quantities_request_body",
     "PreflightEventUsageRequestBody": ".preflight_event_usage_request_body",
@@ -1283,6 +1301,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePlanRequestBody": ".update_plan_request_body",
     "UpdatePlanTraitTraitRequestBody": ".update_plan_trait_trait_request_body",
     "UpdateRuleRequestBody": ".update_rule_request_body",
+    "UpgradeActivation": ".upgrade_activation",
     "UpsertBillingProductRequestBody": ".upsert_billing_product_request_body",
     "UpsertCompanyRequestBody": ".upsert_company_request_body",
     "UpsertDiscountRequestBody": ".upsert_discount_request_body",
@@ -1317,6 +1336,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WhoAmIClientResponseData": ".who_am_i_client_response_data",
     "WhoAmIResponseData": ".who_am_i_response_data",
     "WorkOsIntegrationConfig": ".work_os_integration_config",
+    "ZuoraCalloutHealth": ".zuora_callout_health",
     "ZuoraCalloutSigningSecret": ".zuora_callout_signing_secret",
     "ZuoraConnectionHealth": ".zuora_connection_health",
     "ZuoraCreditBundleMapping": ".zuora_credit_bundle_mapping",
@@ -1446,6 +1466,9 @@ __all__ = [
     "BillingTiersMode",
     "BillingUpcomingInvoiceResponseData",
     "BillingUpcomingInvoicesResponseData",
+    "BusinessDetailsRequestBody",
+    "BusinessDetailsResponseData",
+    "CancelCustomPlanBillingRequestBody",
     "CaptureRawEvent",
     "CaptureRawEventBatch",
     "CatalogBundleCurrencyPriceResponseData",
@@ -1500,6 +1523,7 @@ __all__ = [
     "CheckoutProblemSource",
     "CheckoutSettingsResponseData",
     "CheckoutSubscription",
+    "ChildFeatureUsageResponseData",
     "ClaimedStripeSandboxKeysResponseData",
     "ClerkIntegrationConfig",
     "ClientAppName",
@@ -1537,6 +1561,7 @@ __all__ = [
     "CompanyPlanWithBillingSubView",
     "CompanyResponseData",
     "CompanySubscriptionResponseData",
+    "CompanySummaryResponseData",
     "CompanyTaxIdView",
     "CompanyTrialResponseData",
     "CompanyTrialStatus",
@@ -1776,6 +1801,7 @@ __all__ = [
     "MrrResponseData",
     "NativePublishPreviewDiscountResponseData",
     "NativePublishPreviewResponseData",
+    "NextTermFailureResponseData",
     "OnboardingMilestone",
     "OnboardingMilestoneView",
     "OnboardingPath",
@@ -1788,6 +1814,7 @@ __all__ = [
     "OrbIntegrationConfig",
     "OrderedPlansInGroup",
     "OtlpEnvironmentSettingsResponseData",
+    "PaymentFailureResponseData",
     "PaymentGating",
     "PaymentGatingSource",
     "PaymentMethodBillingDetailsRequestBody",
@@ -1849,6 +1876,7 @@ __all__ = [
     "PlanVersionResponseData",
     "PlanVersionSnapshotView",
     "PlanVersionStatus",
+    "PlanVersionTerm",
     "PlanViewPublicResponseData",
     "PreflightEventQuantitiesRequestBody",
     "PreflightEventUsageRequestBody",
@@ -1961,6 +1989,7 @@ __all__ = [
     "UpdatePlanRequestBody",
     "UpdatePlanTraitTraitRequestBody",
     "UpdateRuleRequestBody",
+    "UpgradeActivation",
     "UpsertBillingProductRequestBody",
     "UpsertCompanyRequestBody",
     "UpsertDiscountRequestBody",
@@ -1995,6 +2024,7 @@ __all__ = [
     "WhoAmIClientResponseData",
     "WhoAmIResponseData",
     "WorkOsIntegrationConfig",
+    "ZuoraCalloutHealth",
     "ZuoraCalloutSigningSecret",
     "ZuoraConnectionHealth",
     "ZuoraCreditBundleMapping",

@@ -27,6 +27,11 @@ class BillingCreditGrantResponseData(UniversalBaseModel):
     The catalog bundle this grant was issued from, when the company bought one.
     """
 
+    credit_bundle_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the catalog bundle this grant was issued from.
+    """
+
     credit_icon: typing.Optional[str] = None
     credit_id: str
     credit_name: str
@@ -65,7 +70,11 @@ class BillingCreditGrantResponseData(UniversalBaseModel):
     For rollover grants, the ID of the source grant that this grant rolled from.
     """
 
-    source_label: str
+    source_label: str = pydantic.Field()
+    """
+    Deprecated; compose the label from grant_reason, plan_name, license_name, credit_bundle_name and price.
+    """
+
     transfers: typing.Optional[typing.List[CreditTransferResponseData]] = None
     updated_at: dt.datetime
     valid_from: typing.Optional[dt.datetime] = None

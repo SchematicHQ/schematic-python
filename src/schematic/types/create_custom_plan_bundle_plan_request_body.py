@@ -4,10 +4,16 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .billing_provider_type import BillingProviderType
 from .plan_icon import PlanIcon
 
 
 class CreateCustomPlanBundlePlanRequestBody(UniversalBaseModel):
+    billing_provider: typing.Optional[BillingProviderType] = pydantic.Field(default=None)
+    """
+    Who bills the plan: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.
+    """
+
     company_id: str
     description: typing.Optional[str] = None
     icon: typing.Optional[PlanIcon] = None

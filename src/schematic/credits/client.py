@@ -863,6 +863,7 @@ class CreditsClient:
         company_id: str,
         credit_id: str,
         overdraft_limit: typing.Optional[float] = OMIT,
+        postpaid_enabled: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SaveCompanyCreditOverdraftResponse:
         """
@@ -875,7 +876,10 @@ class CreditsClient:
             The credit the limit applies to.
 
         overdraft_limit : typing.Optional[float]
-            The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.
+            The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them. Omit to leave the admin limit as it is.
+
+        postpaid_enabled : typing.Optional[bool]
+            Whether the company is billed in arrears for this credit. False stops usage at a zero balance; charges already accrued still invoice. Turning it off needs the plan's credit grant to allow it; turning it back on is always allowed. Omit to leave it as it is.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -898,7 +902,11 @@ class CreditsClient:
         )
         """
         _response = self._raw_client.save_company_credit_overdraft(
-            company_id=company_id, credit_id=credit_id, overdraft_limit=overdraft_limit, request_options=request_options
+            company_id=company_id,
+            credit_id=credit_id,
+            overdraft_limit=overdraft_limit,
+            postpaid_enabled=postpaid_enabled,
+            request_options=request_options,
         )
         return _response.data
 
@@ -1567,6 +1575,7 @@ class CreditsClient:
         postpaid_enabled: typing.Optional[bool] = OMIT,
         postpaid_rate_per_unit: typing.Optional[int] = OMIT,
         postpaid_rate_per_unit_decimal: typing.Optional[str] = OMIT,
+        postpaid_user_controlled: typing.Optional[bool] = OMIT,
         price_tiers: typing.Optional[typing.Sequence[CreditGrantPriceTierRequestBody]] = OMIT,
         reset_type: typing.Optional[BillingPlanCreditGrantResetType] = OMIT,
         rollover_percentage: typing.Optional[int] = OMIT,
@@ -1656,6 +1665,9 @@ class CreditsClient:
         postpaid_rate_per_unit_decimal : typing.Optional[str]
             Decimal string form of postpaid_rate_per_unit, for rates finer than one minor unit (for example 0.0002). Takes precedence over postpaid_rate_per_unit when both are set, matching how the credit's own price_per_unit_decimal behaves.
 
+        postpaid_user_controlled : typing.Optional[bool]
+            Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.
+
         price_tiers : typing.Optional[typing.Sequence[CreditGrantPriceTierRequestBody]]
             Tier table pricing the credits on this grant, cheapest bound first, the last tier unbounded. Give this instead of unit_price to charge a rate that changes with the number of credits on the invoice. Requires tier_mode.
 
@@ -1735,6 +1747,7 @@ class CreditsClient:
             postpaid_enabled=postpaid_enabled,
             postpaid_rate_per_unit=postpaid_rate_per_unit,
             postpaid_rate_per_unit_decimal=postpaid_rate_per_unit_decimal,
+            postpaid_user_controlled=postpaid_user_controlled,
             price_tiers=price_tiers,
             reset_type=reset_type,
             rollover_percentage=rollover_percentage,
@@ -1813,6 +1826,7 @@ class CreditsClient:
         postpaid_enabled: typing.Optional[bool] = OMIT,
         postpaid_rate_per_unit: typing.Optional[int] = OMIT,
         postpaid_rate_per_unit_decimal: typing.Optional[str] = OMIT,
+        postpaid_user_controlled: typing.Optional[bool] = OMIT,
         price_tiers: typing.Optional[typing.Sequence[CreditGrantPriceTierRequestBody]] = OMIT,
         reset_type: typing.Optional[BillingPlanCreditGrantResetType] = OMIT,
         rollover_percentage: typing.Optional[int] = OMIT,
@@ -1899,6 +1913,9 @@ class CreditsClient:
         postpaid_rate_per_unit_decimal : typing.Optional[str]
             Decimal string form of postpaid_rate_per_unit, for rates finer than one minor unit (for example 0.0002). Takes precedence over postpaid_rate_per_unit when both are set, matching how the credit's own price_per_unit_decimal behaves. Send null to clear it.
 
+        postpaid_user_controlled : typing.Optional[bool]
+            Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.
+
         price_tiers : typing.Optional[typing.Sequence[CreditGrantPriceTierRequestBody]]
             Tier table pricing the credits on this grant, cheapest bound first, the last tier unbounded. Sending it moves the grant off one rate per credit. Requires tier_mode.
 
@@ -1974,6 +1991,7 @@ class CreditsClient:
             postpaid_enabled=postpaid_enabled,
             postpaid_rate_per_unit=postpaid_rate_per_unit,
             postpaid_rate_per_unit_decimal=postpaid_rate_per_unit_decimal,
+            postpaid_user_controlled=postpaid_user_controlled,
             price_tiers=price_tiers,
             reset_type=reset_type,
             rollover_percentage=rollover_percentage,
@@ -3631,6 +3649,7 @@ class AsyncCreditsClient:
         company_id: str,
         credit_id: str,
         overdraft_limit: typing.Optional[float] = OMIT,
+        postpaid_enabled: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SaveCompanyCreditOverdraftResponse:
         """
@@ -3643,7 +3662,10 @@ class AsyncCreditsClient:
             The credit the limit applies to.
 
         overdraft_limit : typing.Optional[float]
-            The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.
+            The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them. Omit to leave the admin limit as it is.
+
+        postpaid_enabled : typing.Optional[bool]
+            Whether the company is billed in arrears for this credit. False stops usage at a zero balance; charges already accrued still invoice. Turning it off needs the plan's credit grant to allow it; turning it back on is always allowed. Omit to leave it as it is.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -3674,7 +3696,11 @@ class AsyncCreditsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.save_company_credit_overdraft(
-            company_id=company_id, credit_id=credit_id, overdraft_limit=overdraft_limit, request_options=request_options
+            company_id=company_id,
+            credit_id=credit_id,
+            overdraft_limit=overdraft_limit,
+            postpaid_enabled=postpaid_enabled,
+            request_options=request_options,
         )
         return _response.data
 
@@ -4439,6 +4465,7 @@ class AsyncCreditsClient:
         postpaid_enabled: typing.Optional[bool] = OMIT,
         postpaid_rate_per_unit: typing.Optional[int] = OMIT,
         postpaid_rate_per_unit_decimal: typing.Optional[str] = OMIT,
+        postpaid_user_controlled: typing.Optional[bool] = OMIT,
         price_tiers: typing.Optional[typing.Sequence[CreditGrantPriceTierRequestBody]] = OMIT,
         reset_type: typing.Optional[BillingPlanCreditGrantResetType] = OMIT,
         rollover_percentage: typing.Optional[int] = OMIT,
@@ -4528,6 +4555,9 @@ class AsyncCreditsClient:
         postpaid_rate_per_unit_decimal : typing.Optional[str]
             Decimal string form of postpaid_rate_per_unit, for rates finer than one minor unit (for example 0.0002). Takes precedence over postpaid_rate_per_unit when both are set, matching how the credit's own price_per_unit_decimal behaves.
 
+        postpaid_user_controlled : typing.Optional[bool]
+            Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.
+
         price_tiers : typing.Optional[typing.Sequence[CreditGrantPriceTierRequestBody]]
             Tier table pricing the credits on this grant, cheapest bound first, the last tier unbounded. Give this instead of unit_price to charge a rate that changes with the number of credits on the invoice. Requires tier_mode.
 
@@ -4615,6 +4645,7 @@ class AsyncCreditsClient:
             postpaid_enabled=postpaid_enabled,
             postpaid_rate_per_unit=postpaid_rate_per_unit,
             postpaid_rate_per_unit_decimal=postpaid_rate_per_unit_decimal,
+            postpaid_user_controlled=postpaid_user_controlled,
             price_tiers=price_tiers,
             reset_type=reset_type,
             rollover_percentage=rollover_percentage,
@@ -4701,6 +4732,7 @@ class AsyncCreditsClient:
         postpaid_enabled: typing.Optional[bool] = OMIT,
         postpaid_rate_per_unit: typing.Optional[int] = OMIT,
         postpaid_rate_per_unit_decimal: typing.Optional[str] = OMIT,
+        postpaid_user_controlled: typing.Optional[bool] = OMIT,
         price_tiers: typing.Optional[typing.Sequence[CreditGrantPriceTierRequestBody]] = OMIT,
         reset_type: typing.Optional[BillingPlanCreditGrantResetType] = OMIT,
         rollover_percentage: typing.Optional[int] = OMIT,
@@ -4787,6 +4819,9 @@ class AsyncCreditsClient:
         postpaid_rate_per_unit_decimal : typing.Optional[str]
             Decimal string form of postpaid_rate_per_unit, for rates finer than one minor unit (for example 0.0002). Takes precedence over postpaid_rate_per_unit when both are set, matching how the credit's own price_per_unit_decimal behaves. Send null to clear it.
 
+        postpaid_user_controlled : typing.Optional[bool]
+            Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.
+
         price_tiers : typing.Optional[typing.Sequence[CreditGrantPriceTierRequestBody]]
             Tier table pricing the credits on this grant, cheapest bound first, the last tier unbounded. Sending it moves the grant off one rate per credit. Requires tier_mode.
 
@@ -4870,6 +4905,7 @@ class AsyncCreditsClient:
             postpaid_enabled=postpaid_enabled,
             postpaid_rate_per_unit=postpaid_rate_per_unit,
             postpaid_rate_per_unit_decimal=postpaid_rate_per_unit_decimal,
+            postpaid_user_controlled=postpaid_user_controlled,
             price_tiers=price_tiers,
             reset_type=reset_type,
             rollover_percentage=rollover_percentage,

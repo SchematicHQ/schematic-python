@@ -9,6 +9,7 @@ from ..types.billing_collection_method import BillingCollectionMethod
 from ..types.billing_provider_type import BillingProviderType
 from ..types.billing_strategy import BillingStrategy
 from ..types.billing_subscription_trial_end_setting import BillingSubscriptionTrialEndSetting
+from ..types.cancel_custom_plan_billing_request_body import CancelCustomPlanBillingRequestBody
 from ..types.charge_type import ChargeType
 from ..types.checkout_field_value import CheckoutFieldValue
 from ..types.currency import Currency
@@ -23,9 +24,11 @@ from ..types.plan_currency_price_request_body import PlanCurrencyPriceRequestBod
 from ..types.plan_icon import PlanIcon
 from ..types.plan_type import PlanType
 from ..types.plan_version_migration_strategy import PlanVersionMigrationStrategy
+from ..types.plan_version_term import PlanVersionTerm
 from ..types.set_discount import SetDiscount
 from ..types.tax_id_input import TaxIdInput
 from .raw_client import AsyncRawPlansClient, RawPlansClient
+from .types.cancel_scheduled_custom_plan_billing_response import CancelScheduledCustomPlanBillingResponse
 from .types.count_billing_product_match_companies_response import CountBillingProductMatchCompaniesResponse
 from .types.count_plans_response import CountPlansResponse
 from .types.create_custom_plan_response import CreateCustomPlanResponse
@@ -199,6 +202,46 @@ class PlansClient:
         )
         return _response.data
 
+    def cancel_scheduled_custom_plan_billing(
+        self,
+        custom_plan_billing_id: str,
+        *,
+        request: CancelCustomPlanBillingRequestBody,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CancelScheduledCustomPlanBillingResponse:
+        """
+        Parameters
+        ----------
+        custom_plan_billing_id : str
+            custom_plan_billing_id
+
+        request : CancelCustomPlanBillingRequestBody
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CancelScheduledCustomPlanBillingResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.plans.cancel_scheduled_custom_plan_billing(
+            custom_plan_billing_id="custom_plan_billing_id",
+            request={"key": "value"},
+        )
+        """
+        _response = self._raw_client.cancel_scheduled_custom_plan_billing(
+            custom_plan_billing_id, request=request, request_options=request_options
+        )
+        return _response.data
+
     def mark_custom_plan_billing_paid(
         self,
         custom_plan_billing_id: str,
@@ -319,6 +362,7 @@ class PlansClient:
         *,
         company_id: str,
         name: str,
+        billing_provider: typing.Optional[BillingProviderType] = OMIT,
         copied_from_plan_id: typing.Optional[str] = OMIT,
         copied_price_id: typing.Optional[str] = OMIT,
         description: typing.Optional[str] = OMIT,
@@ -331,6 +375,9 @@ class PlansClient:
         company_id : str
 
         name : str
+
+        billing_provider : typing.Optional[BillingProviderType]
+            Who bills the plan: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.
 
         copied_from_plan_id : typing.Optional[str]
 
@@ -363,6 +410,7 @@ class PlansClient:
         _response = self._raw_client.create_custom_plan(
             company_id=company_id,
             name=name,
+            billing_provider=billing_provider,
             copied_from_plan_id=copied_from_plan_id,
             copied_price_id=copied_price_id,
             description=description,
@@ -524,6 +572,7 @@ class PlansClient:
         *,
         name: str,
         plan_type: PlanType,
+        billing_provider: typing.Optional[BillingProviderType] = OMIT,
         description: typing.Optional[str] = OMIT,
         icon: typing.Optional[PlanIcon] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -534,6 +583,9 @@ class PlansClient:
         name : str
 
         plan_type : PlanType
+
+        billing_provider : typing.Optional[BillingProviderType]
+            Who bills the plan in this environment: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.
 
         description : typing.Optional[str]
 
@@ -560,7 +612,12 @@ class PlansClient:
         )
         """
         _response = self._raw_client.create_plan(
-            name=name, plan_type=plan_type, description=description, icon=icon, request_options=request_options
+            name=name,
+            plan_type=plan_type,
+            billing_provider=billing_provider,
+            description=description,
+            icon=icon,
+            request_options=request_options,
         )
         return _response.data
 
@@ -1240,6 +1297,7 @@ class PlansClient:
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         send_invoice: typing.Optional[bool] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
+        term: typing.Optional[PlanVersionTerm] = OMIT,
         trial_end: typing.Optional[dt.datetime] = OMIT,
         trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -1269,7 +1327,7 @@ class PlansClient:
             The company that pays for the subscription a custom plan's first publish starts. Must already have a Stripe customer. Only honored on a first publish that starts a subscription, and not when Schematic bills the company.
 
         billing_start_date : typing.Optional[dt.datetime]
-            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.
+            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.
 
         collection_method : typing.Optional[BillingCollectionMethod]
             How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
@@ -1314,6 +1372,9 @@ class PlansClient:
             Whether Stripe emails the invoice when it is finalized. Defaults to true.
 
         tax_id : typing.Optional[TaxIdInput]
+
+        term : typing.Optional[PlanVersionTerm]
+            Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
 
         trial_end : typing.Optional[dt.datetime]
             Starts the custom plan with a trial that ends at this time. Nothing is invoiced until the trial ends, and the billing period renews from then. Only for a company Schematic bills itself, on a first publish that starts a subscription.
@@ -1368,6 +1429,7 @@ class PlansClient:
             scheduled_at=scheduled_at,
             send_invoice=send_invoice,
             tax_id=tax_id,
+            term=term,
             trial_end=trial_end,
             trial_end_behavior=trial_end_behavior,
             request_options=request_options,
@@ -1402,6 +1464,7 @@ class PlansClient:
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         send_invoice: typing.Optional[bool] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
+        term: typing.Optional[PlanVersionTerm] = OMIT,
         trial_end: typing.Optional[dt.datetime] = OMIT,
         trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -1431,7 +1494,7 @@ class PlansClient:
             The company that pays for the subscription a custom plan's first publish starts. Must already have a Stripe customer. Only honored on a first publish that starts a subscription, and not when Schematic bills the company.
 
         billing_start_date : typing.Optional[dt.datetime]
-            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.
+            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.
 
         collection_method : typing.Optional[BillingCollectionMethod]
             How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
@@ -1476,6 +1539,9 @@ class PlansClient:
             Whether Stripe emails the invoice when it is finalized. Defaults to true.
 
         tax_id : typing.Optional[TaxIdInput]
+
+        term : typing.Optional[PlanVersionTerm]
+            Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
 
         trial_end : typing.Optional[dt.datetime]
             Starts the custom plan with a trial that ends at this time. Nothing is invoiced until the trial ends, and the billing period renews from then. Only for a company Schematic bills itself, on a first publish that starts a subscription.
@@ -1530,6 +1596,7 @@ class PlansClient:
             scheduled_at=scheduled_at,
             send_invoice=send_invoice,
             tax_id=tax_id,
+            term=term,
             trial_end=trial_end,
             trial_end_behavior=trial_end_behavior,
             request_options=request_options,
@@ -1564,6 +1631,7 @@ class PlansClient:
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         send_invoice: typing.Optional[bool] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
+        term: typing.Optional[PlanVersionTerm] = OMIT,
         trial_end: typing.Optional[dt.datetime] = OMIT,
         trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -1593,7 +1661,7 @@ class PlansClient:
             The company that pays for the subscription a custom plan's first publish starts. Must already have a Stripe customer. Only honored on a first publish that starts a subscription, and not when Schematic bills the company.
 
         billing_start_date : typing.Optional[dt.datetime]
-            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.
+            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.
 
         collection_method : typing.Optional[BillingCollectionMethod]
             How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
@@ -1638,6 +1706,9 @@ class PlansClient:
             Whether Stripe emails the invoice when it is finalized. Defaults to true.
 
         tax_id : typing.Optional[TaxIdInput]
+
+        term : typing.Optional[PlanVersionTerm]
+            Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
 
         trial_end : typing.Optional[dt.datetime]
             Starts the custom plan with a trial that ends at this time. Nothing is invoiced until the trial ends, and the billing period renews from then. Only for a company Schematic bills itself, on a first publish that starts a subscription.
@@ -1692,6 +1763,7 @@ class PlansClient:
             scheduled_at=scheduled_at,
             send_invoice=send_invoice,
             tax_id=tax_id,
+            term=term,
             trial_end=trial_end,
             trial_end_behavior=trial_end_behavior,
             request_options=request_options,
@@ -1862,6 +1934,54 @@ class AsyncPlansClient:
         )
         return _response.data
 
+    async def cancel_scheduled_custom_plan_billing(
+        self,
+        custom_plan_billing_id: str,
+        *,
+        request: CancelCustomPlanBillingRequestBody,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CancelScheduledCustomPlanBillingResponse:
+        """
+        Parameters
+        ----------
+        custom_plan_billing_id : str
+            custom_plan_billing_id
+
+        request : CancelCustomPlanBillingRequestBody
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CancelScheduledCustomPlanBillingResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.plans.cancel_scheduled_custom_plan_billing(
+                custom_plan_billing_id="custom_plan_billing_id",
+                request={"key": "value"},
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.cancel_scheduled_custom_plan_billing(
+            custom_plan_billing_id, request=request, request_options=request_options
+        )
+        return _response.data
+
     async def mark_custom_plan_billing_paid(
         self,
         custom_plan_billing_id: str,
@@ -1998,6 +2118,7 @@ class AsyncPlansClient:
         *,
         company_id: str,
         name: str,
+        billing_provider: typing.Optional[BillingProviderType] = OMIT,
         copied_from_plan_id: typing.Optional[str] = OMIT,
         copied_price_id: typing.Optional[str] = OMIT,
         description: typing.Optional[str] = OMIT,
@@ -2010,6 +2131,9 @@ class AsyncPlansClient:
         company_id : str
 
         name : str
+
+        billing_provider : typing.Optional[BillingProviderType]
+            Who bills the plan: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.
 
         copied_from_plan_id : typing.Optional[str]
 
@@ -2050,6 +2174,7 @@ class AsyncPlansClient:
         _response = await self._raw_client.create_custom_plan(
             company_id=company_id,
             name=name,
+            billing_provider=billing_provider,
             copied_from_plan_id=copied_from_plan_id,
             copied_price_id=copied_price_id,
             description=description,
@@ -2219,6 +2344,7 @@ class AsyncPlansClient:
         *,
         name: str,
         plan_type: PlanType,
+        billing_provider: typing.Optional[BillingProviderType] = OMIT,
         description: typing.Optional[str] = OMIT,
         icon: typing.Optional[PlanIcon] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -2229,6 +2355,9 @@ class AsyncPlansClient:
         name : str
 
         plan_type : PlanType
+
+        billing_provider : typing.Optional[BillingProviderType]
+            Who bills the plan in this environment: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider.
 
         description : typing.Optional[str]
 
@@ -2263,7 +2392,12 @@ class AsyncPlansClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.create_plan(
-            name=name, plan_type=plan_type, description=description, icon=icon, request_options=request_options
+            name=name,
+            plan_type=plan_type,
+            billing_provider=billing_provider,
+            description=description,
+            icon=icon,
+            request_options=request_options,
         )
         return _response.data
 
@@ -3033,6 +3167,7 @@ class AsyncPlansClient:
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         send_invoice: typing.Optional[bool] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
+        term: typing.Optional[PlanVersionTerm] = OMIT,
         trial_end: typing.Optional[dt.datetime] = OMIT,
         trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -3062,7 +3197,7 @@ class AsyncPlansClient:
             The company that pays for the subscription a custom plan's first publish starts. Must already have a Stripe customer. Only honored on a first publish that starts a subscription, and not when Schematic bills the company.
 
         billing_start_date : typing.Optional[dt.datetime]
-            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.
+            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.
 
         collection_method : typing.Optional[BillingCollectionMethod]
             How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
@@ -3107,6 +3242,9 @@ class AsyncPlansClient:
             Whether Stripe emails the invoice when it is finalized. Defaults to true.
 
         tax_id : typing.Optional[TaxIdInput]
+
+        term : typing.Optional[PlanVersionTerm]
+            Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
 
         trial_end : typing.Optional[dt.datetime]
             Starts the custom plan with a trial that ends at this time. Nothing is invoiced until the trial ends, and the billing period renews from then. Only for a company Schematic bills itself, on a first publish that starts a subscription.
@@ -3169,6 +3307,7 @@ class AsyncPlansClient:
             scheduled_at=scheduled_at,
             send_invoice=send_invoice,
             tax_id=tax_id,
+            term=term,
             trial_end=trial_end,
             trial_end_behavior=trial_end_behavior,
             request_options=request_options,
@@ -3203,6 +3342,7 @@ class AsyncPlansClient:
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         send_invoice: typing.Optional[bool] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
+        term: typing.Optional[PlanVersionTerm] = OMIT,
         trial_end: typing.Optional[dt.datetime] = OMIT,
         trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -3232,7 +3372,7 @@ class AsyncPlansClient:
             The company that pays for the subscription a custom plan's first publish starts. Must already have a Stripe customer. Only honored on a first publish that starts a subscription, and not when Schematic bills the company.
 
         billing_start_date : typing.Optional[dt.datetime]
-            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.
+            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.
 
         collection_method : typing.Optional[BillingCollectionMethod]
             How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
@@ -3277,6 +3417,9 @@ class AsyncPlansClient:
             Whether Stripe emails the invoice when it is finalized. Defaults to true.
 
         tax_id : typing.Optional[TaxIdInput]
+
+        term : typing.Optional[PlanVersionTerm]
+            Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
 
         trial_end : typing.Optional[dt.datetime]
             Starts the custom plan with a trial that ends at this time. Nothing is invoiced until the trial ends, and the billing period renews from then. Only for a company Schematic bills itself, on a first publish that starts a subscription.
@@ -3339,6 +3482,7 @@ class AsyncPlansClient:
             scheduled_at=scheduled_at,
             send_invoice=send_invoice,
             tax_id=tax_id,
+            term=term,
             trial_end=trial_end,
             trial_end_behavior=trial_end_behavior,
             request_options=request_options,
@@ -3373,6 +3517,7 @@ class AsyncPlansClient:
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         send_invoice: typing.Optional[bool] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
+        term: typing.Optional[PlanVersionTerm] = OMIT,
         trial_end: typing.Optional[dt.datetime] = OMIT,
         trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -3402,7 +3547,7 @@ class AsyncPlansClient:
             The company that pays for the subscription a custom plan's first publish starts. Must already have a Stripe customer. Only honored on a first publish that starts a subscription, and not when Schematic bills the company.
 
         billing_start_date : typing.Optional[dt.datetime]
-            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date. Requires billing_cycle_anchor. Only honored on a first publish that starts a subscription.
+            The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.
 
         collection_method : typing.Optional[BillingCollectionMethod]
             How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
@@ -3447,6 +3592,9 @@ class AsyncPlansClient:
             Whether Stripe emails the invoice when it is finalized. Defaults to true.
 
         tax_id : typing.Optional[TaxIdInput]
+
+        term : typing.Optional[PlanVersionTerm]
+            Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
 
         trial_end : typing.Optional[dt.datetime]
             Starts the custom plan with a trial that ends at this time. Nothing is invoiced until the trial ends, and the billing period renews from then. Only for a company Schematic bills itself, on a first publish that starts a subscription.
@@ -3509,6 +3657,7 @@ class AsyncPlansClient:
             scheduled_at=scheduled_at,
             send_invoice=send_invoice,
             tax_id=tax_id,
+            term=term,
             trial_end=trial_end,
             trial_end_behavior=trial_end_behavior,
             request_options=request_options,
