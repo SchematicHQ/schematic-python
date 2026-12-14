@@ -526,6 +526,28 @@ class TestPartialCompanyNullBasePlanID:
         assert merged.billing_product_ids == ["bp-1"]
 
 
+class TestPartialCompanyParentID:
+    def test_sets_changes_and_clears_parent_id(self) -> None:
+        existing = base_company()
+
+        merged = partial_company(existing, {"parent_id": "comp_parent"})
+        moved = partial_company(merged, {"parent_id": "comp_parent_2"})
+        cleared = partial_company(moved, {"parent_id": None})
+
+        assert getattr(merged, "parent_id") == "comp_parent"
+        assert getattr(moved, "parent_id") == "comp_parent_2"
+        assert getattr(cleared, "parent_id") is None
+        assert getattr(existing, "parent_id", None) is None
+        assert getattr(merged, "parent_id") == "comp_parent"
+
+    def test_other_fields_keep_parent_id(self) -> None:
+        existing = RulesengineCompany.model_validate({**base_company().model_dump(), "parent_id": "comp_parent"})
+
+        merged = partial_company(existing, {"credit_balances": {"credit-1": 5}})
+
+        assert getattr(merged, "parent_id") == "comp_parent"
+
+
 class TestPartialCompanyToleratesMissingID:
     def test_no_id_in_payload(self) -> None:
         # Wire shape from the API: data is wrapped under the field name,
@@ -805,6 +827,15 @@ class TestDeepCopyCompany:
 
         # Verify it's a separate object
         assert cp is not orig
+
+
+    def test_copies_parent_id(self) -> None:
+        orig = RulesengineCompany.model_validate({**base_company().model_dump(), "parent_id": "comp_parent"})
+
+        cp = deep_copy_company(orig)
+
+        assert cp is not None
+        assert getattr(cp, "parent_id") == "comp_parent"
 
 
 class TestDeepCopyUser:

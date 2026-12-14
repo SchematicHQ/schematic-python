@@ -131,10 +131,34 @@ def _has_metric_for_event(company: RulesengineCompany, event: str) -> bool:
     return any(metric.event_subtype == event for metric in company.metrics)
 
 
+def _parent_id(company: Optional[RulesengineCompany]) -> Optional[str]:
+    # The generated model has no parent_id field yet; extra="allow" keeps it.
+    value = getattr(company, "parent_id", None)
+    return value if isinstance(value, str) and value else None
+
+
+def _company_id_from_keys(keys: Dict[str, str]) -> Optional[str]:
+    # Mirrors the server, which resolves keys by company ID only when they are
+    # exactly {"id": "comp_..."}.
+    if len(keys) != 1:
+        return None
+    value = keys.get(_COMPANY_ID_KEY)
+    if value and value.startswith(_COMPANY_ID_PREFIX):
+        return value
+    return None
+
+
+def _company_id_keys(company_id: str) -> Dict[str, str]:
+    return {_COMPANY_ID_KEY: company_id}
+
+
 # Cache key prefixes
 _PREFIX_COMPANY = "company"
 _PREFIX_USER = "user"
 _PREFIX_FLAGS = "flags"
+
+_COMPANY_ID_KEY = "id"
+_COMPANY_ID_PREFIX = "comp_"
 
 # Timing constants (milliseconds)
 RESOURCE_TIMEOUT_MS = 2_000  # 2 seconds
@@ -264,6 +288,7 @@ class DataStreamClient:
         self._pending_user: Dict[str, List[asyncio.Future[RulesengineUser]]] = {}
         self._pending_flags: Optional[asyncio.Future[bool]] = None
         self._flags_loaded = False
+        self._parent_fetches: Dict[str, asyncio.Task[None]] = {}
 
         # Per-entity locks serialize read-modify-write on the cache so that the
         # WS handler and external callers (e.g. update_company_metrics) can't
@@ -372,7 +397,23 @@ class DataStreamClient:
         return self._replicator_cache_version
 
     async def get_company(self, keys: Dict[str, str]) -> RulesengineCompany:
-        """Retrieve a company by keys, using cache or datastream."""
+        """Retrieve a company by keys, using cache or datastream.
+
+        A child company comes back with its parent's credits pooled in, and
+        raises if the parent cannot be fetched.
+        """
+        company = await self._fetch_company(keys)
+        parent = await self._resolve_parent(company)
+        if parent is None:
+            return company
+        return self._merge_parent(company, parent)
+
+    async def get_company_without_parent(self, keys: Dict[str, str]) -> RulesengineCompany:
+        """Retrieve a company the way ``get_company`` does, but with a child's
+        own credit figures, so it never waits on or fails with the parent."""
+        return await self._fetch_company(keys)
+
+    async def _fetch_company(self, keys: Dict[str, str]) -> RulesengineCompany:
         cached = await self._get_company_from_cache(keys)
         if cached is not None:
             self._logger.debug("Company found in cache for keys: %s", keys)
@@ -527,31 +568,29 @@ class DataStreamClient:
                 err=str(exc),
             )
 
-        # Replicator mode — evaluate with whatever is cached
-        if self._replicator_mode:
-            return self._evaluate_flag(flag, cached_company, cached_user, options)
+        company, user = cached_company, cached_user
+        missing = (needs_company and not cached_company) or (needs_user and not cached_user)
+        if missing and not self._replicator_mode:
+            if not self.is_connected():
+                raise RuntimeError("Datastream not connected and required entities not in cache")
 
-        # If we have all required entities cached, evaluate immediately
-        if (not needs_company or cached_company) and (not needs_user or cached_user):
-            return self._evaluate_flag(flag, cached_company, cached_user, options)
+            # Fetch missing data in parallel
+            tasks = []
+            if needs_company and not cached_company:
+                tasks.append(self._fetch_company(company_keys))  # type: ignore[arg-type]
+            else:
+                tasks.append(_resolved(cached_company))
 
-        if not self.is_connected():
-            raise RuntimeError("Datastream not connected and required entities not in cache")
+            if needs_user and not cached_user:
+                tasks.append(self.get_user(user_keys))  # type: ignore[arg-type]
+            else:
+                tasks.append(_resolved(cached_user))
 
-        # Fetch missing data in parallel
-        tasks = []
-        if needs_company and not cached_company:
-            tasks.append(self.get_company(company_keys))  # type: ignore[arg-type]
-        else:
-            tasks.append(_resolved(cached_company))
+            results: list = await asyncio.gather(*tasks)
+            company, user = results[0], results[1]
 
-        if needs_user and not cached_user:
-            tasks.append(self.get_user(user_keys))  # type: ignore[arg-type]
-        else:
-            tasks.append(_resolved(cached_user))
-
-        results: list = await asyncio.gather(*tasks)
-        return self._evaluate_flag(flag, results[0], results[1], options)
+        parent = await self._resolve_parent(company)
+        return self._evaluate_flag(flag, company, user, options, parent=parent)
 
     def evaluate_flag(
         self,
@@ -573,9 +612,18 @@ class DataStreamClient:
 
         ``get_company`` falls through to a socket round trip on a miss; this
         answers only from what is already local, for callers that would rather
-        move on than wait.
+        move on than wait. A child company comes back with its parent's credits
+        pooled in only when the parent is cached too; otherwise it comes back
+        with its own figures.
         """
-        return await self._get_company_from_cache(keys)
+        company = await self._get_company_from_cache(keys)
+        parent_id = _parent_id(company)
+        if company is None or parent_id is None:
+            return company
+        parent = await self._get_company_from_cache(_company_id_keys(parent_id))
+        if parent is None:
+            return company
+        return self._merge_parent(company, parent)
 
     async def update_company_metrics(self, keys: Dict[str, str], event: str, quantity: int) -> None:
         """Update company metrics locally in cache (for track events)."""
@@ -618,6 +666,10 @@ class DataStreamClient:
             self._health_check_client = None
 
         self._clear_pending_requests()
+
+        for task in list(self._parent_fetches.values()):
+            task.cancel()
+        self._parent_fetches.clear()
 
         if self._ws_client is not None:
             await self._ws_client.close()
@@ -704,6 +756,7 @@ class DataStreamClient:
 
                 await self._cache_company(company)
                 self._notify_pending_company(company.keys or {}, company)
+            self._subscribe_to_parent(company)
             return
 
         company = _validate(RulesengineCompany, raw)
@@ -717,6 +770,7 @@ class DataStreamClient:
 
             await self._cache_company(company)
             self._notify_pending_company(company.keys or {}, company)
+        self._subscribe_to_parent(company)
 
     async def _handle_user_message(self, message: DataStreamResp) -> None:
         raw = message.data
@@ -890,7 +944,10 @@ class DataStreamClient:
     # ------------------------------------------------------------------
 
     async def _get_company_from_cache(self, keys: Dict[str, str]) -> Optional[RulesengineCompany]:
-        matched_id: Optional[str] = None
+        matched_id: Optional[str] = _company_id_from_keys(keys)
+        if matched_id is not None:
+            return await self._get_company_by_id(matched_id)
+
         for key, value in keys.items():
             ck = self._resource_key_to_cache_key(_PREFIX_COMPANY, key, value)
             try:
@@ -910,9 +967,11 @@ class DataStreamClient:
 
         if matched_id is None:
             return None
+        return await self._get_company_by_id(matched_id)
 
+    async def _get_company_by_id(self, company_id: str) -> Optional[RulesengineCompany]:
         try:
-            rk = self._resource_id_cache_key(_PREFIX_COMPANY, matched_id)
+            rk = self._resource_id_cache_key(_PREFIX_COMPANY, company_id)
             raw = await self._company_cache.get(rk)
             self._logger.debug("Company ID key %s -> %s", rk, "hit" if raw is not None else "miss")
             if raw is not None:
@@ -952,9 +1011,9 @@ class DataStreamClient:
         return None
 
     async def _cache_company(self, company: RulesengineCompany, *, keep_ttl: bool = False) -> None:
-        keys = company.keys
+        keys = company.keys or {}
         company_id = company.id
-        if not keys:
+        if not company_id:
             return
 
         rk = self._resource_id_cache_key(_PREFIX_COMPANY, company_id)
@@ -1109,8 +1168,12 @@ class DataStreamClient:
     # ------------------------------------------------------------------
 
     def _notify_pending_company(self, keys: Dict[str, str], company: Any) -> None:
-        for key, value in keys.items():
-            ck = self._resource_key_to_cache_key(_PREFIX_COMPANY, key, value)
+        cache_keys = self._generate_company_cache_keys(keys)
+        # The payload's keys never include its ID, so a request made by ID
+        # would otherwise wait out its timeout.
+        if company is not None and company.id:
+            cache_keys.append(self._resource_key_to_cache_key(_PREFIX_COMPANY, _COMPANY_ID_KEY, company.id))
+        for ck in cache_keys:
             futures = self._pending_company.pop(ck, [])
             for fut in futures:
                 if not fut.done():
@@ -1151,6 +1214,61 @@ class DataStreamClient:
                     pass
                 if not futures:
                     del self._pending_user[ck]
+
+    # ------------------------------------------------------------------
+    # Parent companies
+    # ------------------------------------------------------------------
+
+    def _subscribe_to_parent(self, company: RulesengineCompany) -> None:
+        # Must not wait for the parent: the message loop calling this is the
+        # one that delivers it.
+        parent_id = _parent_id(company)
+        if self._replicator_mode or parent_id is None or parent_id in self._parent_fetches:
+            return
+        task = asyncio.ensure_future(self._fetch_parent(parent_id))
+        self._parent_fetches[parent_id] = task
+        task.add_done_callback(lambda _: self._parent_fetches.pop(parent_id, None))
+
+    async def _fetch_parent(self, parent_id: str) -> None:
+        try:
+            await self._fetch_company(_company_id_keys(parent_id))
+        except Exception as exc:
+            self._logger.debug("Failed to subscribe to parent company '%s': %s", parent_id, exc)
+
+    async def _resolve_parent(self, company: Optional[RulesengineCompany]) -> Optional[RulesengineCompany]:
+        """The parent whose credits pool into ``company``, or None to evaluate
+        it with its own. In replicator mode the replicator fills the cache, so a
+        parent it has not cached leaves the child with its own figures."""
+        parent_id = _parent_id(company)
+        if company is None or parent_id is None:
+            return None
+
+        parent = await self._get_company_from_cache(_company_id_keys(parent_id))
+        if parent is None:
+            if self._replicator_mode:
+                self._logger.debug(
+                    "Parent company '%s' is not cached; evaluating company '%s' with its own credits",
+                    parent_id, company.id,
+                )
+                return None
+            if not self.is_connected():
+                raise RuntimeError(f"Parent company {parent_id} is not cached and datastream is not connected")
+            try:
+                parent = await self._fetch_company(_company_id_keys(parent_id))
+            except Exception as exc:
+                raise RuntimeError(f"Failed to get parent company {parent_id}: {exc}") from exc
+
+        if parent.id != parent_id:
+            raise RuntimeError(f"Parent company {parent_id} not found")
+        return parent
+
+    def _merge_parent(self, company: RulesengineCompany, parent: RulesengineCompany) -> RulesengineCompany:
+        if not self._rules_engine.is_initialized():
+            raise RulesEngineError(f"Rules engine not initialized (parent merge for company {company.id})")
+        try:
+            return self._rules_engine.merge_parent(company, parent)
+        except Exception as exc:
+            raise RulesEngineError(f"Rules engine parent merge failed for company {company.id}: {exc}") from exc
 
     def _get_company_lock(self, company_id: str) -> asyncio.Lock:
         lock = self._company_locks.get(company_id)
@@ -1193,6 +1311,8 @@ class DataStreamClient:
         company: Optional[RulesengineCompany],
         user: Optional[RulesengineUser],
         options: Optional["CheckFlagOptions"] = None,
+        *,
+        parent: Optional[RulesengineCompany] = None,
     ) -> RulesengineCheckFlagResult:
         """Evaluate a flag with the local rules engine.
 
@@ -1205,7 +1325,9 @@ class DataStreamClient:
             raise RulesEngineError(f"Rules engine not initialized (flag {flag.key})")
 
         try:
-            return self._rules_engine.check_flag(flag, company, user, options)
+            if parent is None:
+                return self._rules_engine.check_flag(flag, company, user, options)
+            return self._rules_engine.check_flag(flag, company, user, options, parent=parent)
         except Exception as exc:
             self._logger.warning("Rules engine evaluation failed for flag %s: %s", flag.key, exc)
             raise RulesEngineError(f"Rules engine evaluation failed for flag {flag.key}: {exc}") from exc

@@ -100,6 +100,10 @@ def _engine_options(options: "CheckFlagOptions") -> Dict[str, Any]:
     )
 
 
+def _dump(model: Any) -> Any:
+    return _strip_none(model.model_dump(exclude_none=True, mode="json"))
+
+
 # Path to the WASM binary shipped alongside this module
 _WASM_PATH = Path(__file__).parent / "wasm" / "rulesengine.wasm"
 
@@ -130,6 +134,7 @@ class RulesEngineClient:
         self._alloc_fn: Any = None
         self._dealloc_fn: Any = None
         self._check_flag_fn: Any = None
+        self._merge_parent_fn: Any = None
         self._set_time_fn: Any = None
         self._get_result_json_fn: Any = None
         self._get_result_json_length_fn: Any = None
@@ -171,6 +176,9 @@ class RulesEngineClient:
         self._alloc_fn = exports.get("alloc")
         self._dealloc_fn = exports.get("dealloc")
         self._check_flag_fn = exports.get("checkFlagCombined")
+        # Absent before rulesengine v0.12.0, whose check envelope also ignores
+        # "parent"; checks that need a parent refuse to run without it.
+        self._merge_parent_fn = exports.get("mergeParentCombined")
         # Optional: feed the wasm the current wall-clock time before each check.
         # The raw wasm has no clock under wasmtime (SCHY-471); without it,
         # metric-period reset timestamps are omitted. Absent on older wasm.
@@ -195,12 +203,16 @@ class RulesEngineClient:
     def is_initialized(self) -> bool:
         return self._initialized
 
+    def supports_parent_merge(self) -> bool:
+        return self._merge_parent_fn is not None
+
     def check_flag(
         self,
         flag: RulesengineFlag,
         company: Optional[RulesengineCompany] = None,
         user: Optional[RulesengineUser] = None,
         options: Optional["CheckFlagOptions"] = None,
+        parent: Optional[RulesengineCompany] = None,
     ) -> RulesengineCheckFlagResult:
         """Evaluate a flag using the WASM rules engine.
 
@@ -211,22 +223,39 @@ class RulesEngineClient:
         ``options`` carries the caller's preflight (hypothetical usage) into
         the evaluation. The key is left off the envelope entirely when there
         is no preflight, so envelopes for plain checks are unchanged.
+
+        ``parent`` is the company the child names in ``parent_id``; the engine
+        pools its credits into a copy of the child before evaluating. Like
+        ``options``, the key is left off when there is none.
         """
         self._ensure_initialized()
 
         envelope: dict[str, Any] = {
-            "flag": _strip_none(flag.model_dump(exclude_none=True, mode="json")),
-            "company": _strip_none(company.model_dump(exclude_none=True, mode="json")) if company else None,
-            "user": _strip_none(user.model_dump(exclude_none=True, mode="json")) if user else None,
+            "flag": _dump(flag),
+            "company": _dump(company) if company else None,
+            "user": _dump(user) if user else None,
         }
         if options is not None:
             engine_options = _engine_options(options)
             if engine_options:
                 envelope["options"] = engine_options
+        if parent is not None:
+            self._ensure_parent_merge()
+            envelope["parent"] = _dump(parent)
 
         result_json = self._call_wasm(json.dumps(envelope))
         result_data = _deep_camel_to_snake(json.loads(result_json))
         return RulesengineCheckFlagResult(**result_data)
+
+    def merge_parent(self, company: RulesengineCompany, parent: RulesengineCompany) -> RulesengineCompany:
+        """A copy of ``company`` with ``parent``'s spendable credits pooled in
+        and ``parent_id`` cleared, so merging the result again changes nothing.
+        """
+        self._ensure_initialized()
+        self._ensure_parent_merge()
+        envelope = {"company": _dump(company), "parent": _dump(parent)}
+        result_json = self._call_export(self._merge_parent_fn, "mergeParentCombined", json.dumps(envelope))
+        return RulesengineCompany.model_validate(json.loads(result_json))
 
     def get_version_key(self) -> str:
         """Get the version key from the WASM rules engine.
@@ -252,10 +281,17 @@ class RulesEngineClient:
         if not self._initialized:
             raise RuntimeError("Rules engine not initialized. Call initialize() first.")
 
+    def _ensure_parent_merge(self) -> None:
+        if self._merge_parent_fn is None:
+            raise RuntimeError("Rules engine WASM does not export 'mergeParentCombined'; it cannot pool parent credits")
+
     def _call_wasm(self, input_json: str) -> str:
-        """Write *input_json* into WASM memory, invoke the engine, and return
-        the result JSON string.  All memory is allocated/freed via the WASM
-        module's own ``alloc``/``dealloc`` exports."""
+        return self._call_export(self._check_flag_fn, "checkFlagCombined", input_json)
+
+    def _call_export(self, fn: Any, name: str, input_json: str) -> str:
+        """Write *input_json* into WASM memory, invoke the export *fn*, and
+        return the result JSON string.  All memory is allocated/freed via the
+        WASM module's own ``alloc``/``dealloc`` exports."""
 
         data = input_json.encode("utf-8")
         length = len(data)
@@ -270,9 +306,9 @@ class RulesEngineClient:
             if self._set_time_fn is not None:
                 self._set_time_fn(self._store, int(time.time() * 1000))
 
-            result_len = self._check_flag_fn(self._store, ptr, length)
+            result_len = fn(self._store, ptr, length)
             if result_len < 0:
-                raise RuntimeError("WASM checkFlagCombined returned error code")
+                raise RuntimeError(f"WASM {name} returned error code")
         finally:
             self._dealloc_fn(self._store, ptr, length)
 

@@ -354,6 +354,9 @@ class ScriptedDataStream:
             raise self._company_error
         return self._company
 
+    async def get_company_without_parent(self, keys: Dict[str, str]) -> RulesengineCompany:
+        return await self.get_company(keys)
+
     async def get_cached_company(self, keys: Dict[str, str]) -> Optional[RulesengineCompany]:
         return self._company if self._company_cached else None
 
