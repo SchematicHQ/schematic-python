@@ -53,6 +53,11 @@ class FeatureCompanyResponseData(UniversalBaseModel):
     """
 
     credit_remaining: typing.Optional[float] = None
+    credit_reset_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    For credit-based entitlements, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews.
+    """
+
     credit_total: typing.Optional[float] = pydantic.Field(default=None)
     """
     Deprecated: Use credit_remaining instead.
@@ -106,12 +111,12 @@ class FeatureCompanyResponseData(UniversalBaseModel):
 
     metric_reset_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    The time at which the metric will reset.
+    The time at which the metric will reset. Not meaningful for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.
     """
 
     month_reset: typing.Optional[MetricPeriodMonthReset] = pydantic.Field(default=None)
     """
-    If the period is current_month, when the month resets.
+    If the period is current_month, when the month resets. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.
     """
 
     monthly_usage_based_price: typing.Optional[BillingPriceView] = None
@@ -127,7 +132,7 @@ class FeatureCompanyResponseData(UniversalBaseModel):
 
     period: typing.Optional[MetricPeriod] = pydantic.Field(default=None)
     """
-    The period over which usage is measured.
+    The period over which usage is measured. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.
     """
 
     plan: typing.Optional[PlanResponseData] = None
