@@ -4,12 +4,18 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .event_body_track_cost import EventBodyTrackCost
 
 
 class EventBodyTrack(UniversalBaseModel):
     company: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
     """
     Key-value pairs to identify company associated with track event
+    """
+
+    cost: typing.Optional[EventBodyTrackCost] = pydantic.Field(default=None)
+    """
+    What the work behind this event cost you. Requires a secret API key
     """
 
     event: str = pydantic.Field()

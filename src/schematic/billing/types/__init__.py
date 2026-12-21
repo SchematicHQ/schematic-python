@@ -68,6 +68,7 @@ if typing.TYPE_CHECKING:
     from .update_company_billing_profile_response import UpdateCompanyBillingProfileResponse
     from .update_company_trial_response import UpdateCompanyTrialResponse
     from .update_discount_response import UpdateDiscountResponse
+    from .update_invoice_payment_options_response import UpdateInvoicePaymentOptionsResponse
     from .upload_contract_document_response import UploadContractDocumentResponse
     from .upsert_billing_coupon_response import UpsertBillingCouponResponse
     from .upsert_billing_customer_response import UpsertBillingCustomerResponse
@@ -77,6 +78,7 @@ if typing.TYPE_CHECKING:
     from .upsert_billing_subscription_response import UpsertBillingSubscriptionResponse
     from .upsert_invoice_response import UpsertInvoiceResponse
     from .upsert_payment_method_response import UpsertPaymentMethodResponse
+    from .void_and_reissue_invoice_response import VoidAndReissueInvoiceResponse
     from .void_native_invoice_response import VoidNativeInvoiceResponse
 _dynamic_imports: typing.Dict[str, str] = {
     "ApplyCompanyDiscountResponse": ".apply_company_discount_response",
@@ -141,6 +143,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateCompanyBillingProfileResponse": ".update_company_billing_profile_response",
     "UpdateCompanyTrialResponse": ".update_company_trial_response",
     "UpdateDiscountResponse": ".update_discount_response",
+    "UpdateInvoicePaymentOptionsResponse": ".update_invoice_payment_options_response",
     "UploadContractDocumentResponse": ".upload_contract_document_response",
     "UpsertBillingCouponResponse": ".upsert_billing_coupon_response",
     "UpsertBillingCustomerResponse": ".upsert_billing_customer_response",
@@ -150,6 +153,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpsertBillingSubscriptionResponse": ".upsert_billing_subscription_response",
     "UpsertInvoiceResponse": ".upsert_invoice_response",
     "UpsertPaymentMethodResponse": ".upsert_payment_method_response",
+    "VoidAndReissueInvoiceResponse": ".void_and_reissue_invoice_response",
     "VoidNativeInvoiceResponse": ".void_native_invoice_response",
 }
 
@@ -238,6 +242,7 @@ __all__ = [
     "UpdateCompanyBillingProfileResponse",
     "UpdateCompanyTrialResponse",
     "UpdateDiscountResponse",
+    "UpdateInvoicePaymentOptionsResponse",
     "UploadContractDocumentResponse",
     "UpsertBillingCouponResponse",
     "UpsertBillingCustomerResponse",
@@ -247,5 +252,6 @@ __all__ = [
     "UpsertBillingSubscriptionResponse",
     "UpsertInvoiceResponse",
     "UpsertPaymentMethodResponse",
+    "VoidAndReissueInvoiceResponse",
     "VoidNativeInvoiceResponse",
 ]

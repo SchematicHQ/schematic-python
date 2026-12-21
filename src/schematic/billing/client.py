@@ -78,6 +78,7 @@ from .types.update_billing_settings_response import UpdateBillingSettingsRespons
 from .types.update_company_billing_profile_response import UpdateCompanyBillingProfileResponse
 from .types.update_company_trial_response import UpdateCompanyTrialResponse
 from .types.update_discount_response import UpdateDiscountResponse
+from .types.update_invoice_payment_options_response import UpdateInvoicePaymentOptionsResponse
 from .types.upload_contract_document_response import UploadContractDocumentResponse
 from .types.upsert_billing_coupon_response import UpsertBillingCouponResponse
 from .types.upsert_billing_customer_response import UpsertBillingCustomerResponse
@@ -87,6 +88,7 @@ from .types.upsert_billing_product_response import UpsertBillingProductResponse
 from .types.upsert_billing_subscription_response import UpsertBillingSubscriptionResponse
 from .types.upsert_invoice_response import UpsertInvoiceResponse
 from .types.upsert_payment_method_response import UpsertPaymentMethodResponse
+from .types.void_and_reissue_invoice_response import VoidAndReissueInvoiceResponse
 from .types.void_native_invoice_response import VoidNativeInvoiceResponse
 
 # this is used as the default value for optional parameters
@@ -3267,6 +3269,43 @@ class BillingClient:
         )
         return _response.data
 
+    def update_invoice_payment_options(
+        self, invoice_id: str, *, collector: Collector, request_options: typing.Optional[RequestOptions] = None
+    ) -> UpdateInvoicePaymentOptionsResponse:
+        """
+        Parameters
+        ----------
+        invoice_id : str
+            invoice_id
+
+        collector : Collector
+            Who collects the invoice: external, when you collect it yourself, or stripe_payments, which lets the customer pay by card from the invoice page and charges the card on the billing profile when there is one.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpdateInvoicePaymentOptionsResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.update_invoice_payment_options(
+            invoice_id="invoice_id",
+            collector="external",
+        )
+        """
+        _response = self._raw_client.update_invoice_payment_options(
+            invoice_id, collector=collector, request_options=request_options
+        )
+        return _response.data
+
     def download_native_invoice_pdf(
         self, invoice_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> typing.Iterator[bytes]:
@@ -3327,6 +3366,46 @@ class BillingClient:
         )
         """
         _response = self._raw_client.void_native_invoice(invoice_id, request_options=request_options)
+        return _response.data
+
+    def void_and_reissue_invoice(
+        self,
+        invoice_id: str,
+        *,
+        send_email: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> VoidAndReissueInvoiceResponse:
+        """
+        Parameters
+        ----------
+        invoice_id : str
+            invoice_id
+
+        send_email : typing.Optional[bool]
+            Whether to email the new invoice to the billing email. Defaults to true.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        VoidAndReissueInvoiceResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.void_and_reissue_invoice(
+            invoice_id="invoice_id",
+        )
+        """
+        _response = self._raw_client.void_and_reissue_invoice(
+            invoice_id, send_email=send_email, request_options=request_options
+        )
         return _response.data
 
     def count_billing_invoices(
@@ -7054,6 +7133,51 @@ class AsyncBillingClient:
         )
         return _response.data
 
+    async def update_invoice_payment_options(
+        self, invoice_id: str, *, collector: Collector, request_options: typing.Optional[RequestOptions] = None
+    ) -> UpdateInvoicePaymentOptionsResponse:
+        """
+        Parameters
+        ----------
+        invoice_id : str
+            invoice_id
+
+        collector : Collector
+            Who collects the invoice: external, when you collect it yourself, or stripe_payments, which lets the customer pay by card from the invoice page and charges the card on the billing profile when there is one.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpdateInvoicePaymentOptionsResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.update_invoice_payment_options(
+                invoice_id="invoice_id",
+                collector="external",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_invoice_payment_options(
+            invoice_id, collector=collector, request_options=request_options
+        )
+        return _response.data
+
     async def download_native_invoice_pdf(
         self, invoice_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> typing.AsyncIterator[bytes]:
@@ -7131,6 +7255,54 @@ class AsyncBillingClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.void_native_invoice(invoice_id, request_options=request_options)
+        return _response.data
+
+    async def void_and_reissue_invoice(
+        self,
+        invoice_id: str,
+        *,
+        send_email: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> VoidAndReissueInvoiceResponse:
+        """
+        Parameters
+        ----------
+        invoice_id : str
+            invoice_id
+
+        send_email : typing.Optional[bool]
+            Whether to email the new invoice to the billing email. Defaults to true.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        VoidAndReissueInvoiceResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.void_and_reissue_invoice(
+                invoice_id="invoice_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.void_and_reissue_invoice(
+            invoice_id, send_email=send_email, request_options=request_options
+        )
         return _response.data
 
     async def count_billing_invoices(

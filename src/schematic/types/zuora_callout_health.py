@@ -5,10 +5,12 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .zuora_callout_setup_error import ZuoraCalloutSetupError
 
 
 class ZuoraCalloutHealth(UniversalBaseModel):
     last_received_at: typing.Optional[dt.datetime] = None
+    setup_error: typing.Optional[ZuoraCalloutSetupError] = None
     stale: bool
 
     if IS_PYDANTIC_V2:

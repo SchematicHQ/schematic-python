@@ -60,6 +60,7 @@ from .types.create_billing_credit_response import CreateBillingCreditResponse
 from .types.create_billing_plan_credit_grant_response import CreateBillingPlanCreditGrantResponse
 from .types.create_credit_bundle_response import CreateCreditBundleResponse
 from .types.create_credit_spend_policy_response import CreateCreditSpendPolicyResponse
+from .types.deduct_company_credits_response import DeductCompanyCreditsResponse
 from .types.delete_billing_plan_credit_grant_response import DeleteBillingPlanCreditGrantResponse
 from .types.delete_credit_bundle_response import DeleteCreditBundleResponse
 from .types.delete_credit_spend_policy_response import DeleteCreditSpendPolicyResponse
@@ -2140,6 +2141,127 @@ class RawCreditsClient:
             status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
         )
 
+    def deduct_company_credits(
+        self,
+        *,
+        company_id: str,
+        credit_id: str,
+        quantity: float,
+        idempotency_key: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[DeductCompanyCreditsResponse]:
+        """
+        Parameters
+        ----------
+        company_id : str
+
+        credit_id : str
+
+        quantity : float
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[DeductCompanyCreditsResponse]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "billing/credits/deductions",
+            method="POST",
+            json={
+                "company_id": company_id,
+                "credit_id": credit_id,
+                "idempotency_key": idempotency_key,
+                "quantity": quantity,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    DeductCompanyCreditsResponse,
+                    parse_obj_as(
+                        type_=DeductCompanyCreditsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
     def zero_out_grant(
         self,
         grant_id: str,
@@ -3512,7 +3634,7 @@ class RawCreditsClient:
             The license whose quantity scales this grant. Required when scaling is per_license.
 
         overdraft_limit : typing.Optional[float]
-            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
+            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
 
         overdraft_max_limit : typing.Optional[float]
             Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Omit to let a company pick any limit.
@@ -3523,7 +3645,7 @@ class RawCreditsClient:
         plan_version_id : typing.Optional[str]
 
         postpaid_enabled : typing.Optional[bool]
-            Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
+            Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
 
         postpaid_rate_per_unit : typing.Optional[int]
             Amount charged per credit consumed past a zero balance, in the currency's minor unit. Optional: defaults to the credit's own cost basis (price_per_unit) when postpaid_enabled is true.
@@ -3893,7 +4015,7 @@ class RawCreditsClient:
             The license whose quantity scales this grant. Cleared when the grant moves off per-license scaling.
 
         overdraft_limit : typing.Optional[float]
-            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Send null to remove the limit.
+            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Send null to remove the limit.
 
         overdraft_max_limit : typing.Optional[float]
             Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.
@@ -3902,7 +4024,7 @@ class RawCreditsClient:
             Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
 
         postpaid_enabled : typing.Optional[bool]
-            Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
+            Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
 
         postpaid_rate_per_unit : typing.Optional[int]
             Amount charged per credit consumed past a zero balance, in the currency's minor unit. Send null to clear it, in which case an enabled grant falls back to the credit's own cost basis (price_per_unit).
@@ -7800,6 +7922,127 @@ class AsyncRawCreditsClient:
             status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
         )
 
+    async def deduct_company_credits(
+        self,
+        *,
+        company_id: str,
+        credit_id: str,
+        quantity: float,
+        idempotency_key: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[DeductCompanyCreditsResponse]:
+        """
+        Parameters
+        ----------
+        company_id : str
+
+        credit_id : str
+
+        quantity : float
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[DeductCompanyCreditsResponse]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "billing/credits/deductions",
+            method="POST",
+            json={
+                "company_id": company_id,
+                "credit_id": credit_id,
+                "idempotency_key": idempotency_key,
+                "quantity": quantity,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    DeductCompanyCreditsResponse,
+                    parse_obj_as(
+                        type_=DeductCompanyCreditsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
     async def zero_out_grant(
         self,
         grant_id: str,
@@ -9172,7 +9415,7 @@ class AsyncRawCreditsClient:
             The license whose quantity scales this grant. Required when scaling is per_license.
 
         overdraft_limit : typing.Optional[float]
-            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
+            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
 
         overdraft_max_limit : typing.Optional[float]
             Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Omit to let a company pick any limit.
@@ -9183,7 +9426,7 @@ class AsyncRawCreditsClient:
         plan_version_id : typing.Optional[str]
 
         postpaid_enabled : typing.Optional[bool]
-            Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
+            Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
 
         postpaid_rate_per_unit : typing.Optional[int]
             Amount charged per credit consumed past a zero balance, in the currency's minor unit. Optional: defaults to the credit's own cost basis (price_per_unit) when postpaid_enabled is true.
@@ -9553,7 +9796,7 @@ class AsyncRawCreditsClient:
             The license whose quantity scales this grant. Cleared when the grant moves off per-license scaling.
 
         overdraft_limit : typing.Optional[float]
-            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Send null to remove the limit.
+            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Send null to remove the limit.
 
         overdraft_max_limit : typing.Optional[float]
             Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.
@@ -9562,7 +9805,7 @@ class AsyncRawCreditsClient:
             Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
 
         postpaid_enabled : typing.Optional[bool]
-            Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
+            Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
 
         postpaid_rate_per_unit : typing.Optional[int]
             Amount charged per credit consumed past a zero balance, in the currency's minor unit. Send null to clear it, in which case an enabled grant falls back to the credit's own cost basis (price_per_unit).

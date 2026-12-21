@@ -8,9 +8,12 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ZuoraNotification(UniversalBaseModel):
-    created_at: dt.datetime
+    created_at: typing.Optional[dt.datetime] = None
+    event: str
     name: str
-    zuora_id: str
+    recorded: bool
+    retired: bool
+    zuora_id: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

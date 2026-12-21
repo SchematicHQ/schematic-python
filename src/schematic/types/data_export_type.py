@@ -3,5 +3,8 @@
 import typing
 
 DataExportType = typing.Union[
-    typing.Literal["audit-log", "company-feature-usage", "credit-balance", "credit-ledger", "event", "user"], typing.Any
+    typing.Literal[
+        "audit-log", "company-feature-usage", "configuration", "credit-balance", "credit-ledger", "event", "user"
+    ],
+    typing.Any,
 ]

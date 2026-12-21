@@ -31,6 +31,7 @@ class BillingCreditResponseData(UniversalBaseModel):
     price: typing.Optional[BillingPriceResponseData] = None
     product: typing.Optional[BillingProductResponseData] = None
     singular_name: typing.Optional[str] = None
+    unpriced: bool
     updated_at: dt.datetime
 
     if IS_PYDANTIC_V2:

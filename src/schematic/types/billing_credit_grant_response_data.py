@@ -48,7 +48,7 @@ class BillingCreditGrantResponseData(UniversalBaseModel):
     plan_name: typing.Optional[str] = None
     postpaid_charge_amount: typing.Optional[int] = pydantic.Field(default=None)
     """
-    What the postpaid charges costs, in the currency's minor unit.
+    What the postpaid charge costs, in the currency's minor unit.
     """
 
     postpaid_charge_currency: typing.Optional[Currency] = None

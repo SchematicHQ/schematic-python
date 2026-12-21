@@ -6,6 +6,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .billing_invoice_line_response_data import BillingInvoiceLineResponseData
+from .billing_invoice_reference_response_data import BillingInvoiceReferenceResponseData
 from .billing_invoice_settlement_response_data import BillingInvoiceSettlementResponseData
 from .billing_invoice_terms_response_data import BillingInvoiceTermsResponseData
 from .billing_provider_type import BillingProviderType
@@ -24,6 +25,11 @@ class BillingInvoiceDetailResponseData(UniversalBaseModel):
 
     amount_paid: int
     amount_remaining: int
+    billing_profile_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The company's billing profile that holds the invoice's contract. Null on a Stripe invoice.
+    """
+
     collection_state: typing.Optional[InvoiceCollectionState] = pydantic.Field(default=None)
     """
     The collector's report on payment. Null on a draft and on a Stripe invoice.
@@ -84,6 +90,16 @@ class BillingInvoiceDetailResponseData(UniversalBaseModel):
     """
 
     provider_type: BillingProviderType
+    replaced_by: typing.Optional[BillingInvoiceReferenceResponseData] = pydantic.Field(default=None)
+    """
+    The invoice issued in place of this one when it was voided and reissued.
+    """
+
+    replaces: typing.Optional[BillingInvoiceReferenceResponseData] = pydantic.Field(default=None)
+    """
+    The voided invoice this one was issued in place of.
+    """
+
     settlements: typing.List[BillingInvoiceSettlementResponseData]
     starting_balance: int = pydantic.Field()
     """

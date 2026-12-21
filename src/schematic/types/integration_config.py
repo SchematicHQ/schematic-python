@@ -8,6 +8,7 @@ import typing
 import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .zuora_integration_config_callout_setup_error import ZuoraIntegrationConfigCalloutSetupError
 
 
 class IntegrationConfig_Clerk(UniversalBaseModel):
@@ -96,6 +97,7 @@ class IntegrationConfig_Zuora(UniversalBaseModel):
     type: typing.Literal["zuora"] = "zuora"
     account_company_type: typing.Optional[str] = None
     base_url: typing.Optional[str] = None
+    callout_setup_error: typing.Optional[ZuoraIntegrationConfigCalloutSetupError] = None
     callout_signing_secret_masked: typing.Optional[str] = None
     callout_signing_secret_set_at: typing.Optional[dt.datetime] = None
     child_company_type: typing.Optional[str] = None

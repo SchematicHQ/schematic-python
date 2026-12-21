@@ -35,6 +35,7 @@ class BillingCreditView(UniversalBaseModel):
     price_per_unit_decimal: typing.Optional[str] = None
     product: typing.Optional[BillingProductRecordResponseData] = None
     singular_name: typing.Optional[str] = None
+    unpriced: bool
     updated_at: dt.datetime
 
     if IS_PYDANTIC_V2:

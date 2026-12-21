@@ -19,7 +19,7 @@ class ZuoraCreditBundleMapping(UniversalBaseModel):
     id: str
     rate_plan_id: str = pydantic.Field()
     """
-    ID of the Zuora product rate plan the credit pack is sold as
+    ID of the Zuora product rate plan the credit bundle is sold as
     """
 
     rate_plan_name: typing.Optional[str] = pydantic.Field(default=None)
