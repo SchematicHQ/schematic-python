@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .contract_postpaid_zuora_response_data import ContractPostpaidZuoraResponseData
 from .currency import Currency
 
 
@@ -13,7 +14,13 @@ class ContractPostpaidCreditResponseData(UniversalBaseModel):
     Whether owed counts against the contract's overdraft limit: only a credit priced in the contract's currency does.
     """
 
+    credit_deleted: bool = pydantic.Field()
+    """
+    Whether the credit has been deleted. Its overage is still owed.
+    """
+
     credit_id: str
+    credit_name: str
     currency: typing.Optional[Currency] = None
     debt: float = pydantic.Field()
     """
@@ -33,6 +40,11 @@ class ContractPostpaidCreditResponseData(UniversalBaseModel):
     rate_per_unit: typing.Optional[str] = pydantic.Field(default=None)
     """
     What one credit past zero costs, in minor units of currency, as a decimal. Null when the credit has no rate.
+    """
+
+    zuora: typing.Optional[ContractPostpaidZuoraResponseData] = pydantic.Field(default=None)
+    """
+    Set when the credit's overage bills on a Zuora usage charge.
     """
 
     if IS_PYDANTIC_V2:

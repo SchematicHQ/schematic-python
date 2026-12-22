@@ -6,6 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .billing_collection_method import BillingCollectionMethod
 from .billing_invoice_billing_details_response_data import BillingInvoiceBillingDetailsResponseData
+from .business_details_response_data import BusinessDetailsResponseData
 from .collector import Collector
 from .currency import Currency
 from .payment_gating import PaymentGating
@@ -23,6 +24,10 @@ class BillingInvoiceTermsResponseData(UniversalBaseModel):
     days_until_due: typing.Optional[int] = None
     payment_gating: PaymentGating
     purchase_order: typing.Optional[str] = None
+    seller: typing.Optional[BusinessDetailsResponseData] = pydantic.Field(default=None)
+    """
+    Who invoices come from. On an invoice, these are the business details copied when it was finalized. Null when the billing settings hold none.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -180,7 +180,13 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 5.43.3
-current_generation: 52fc43c8555baeb613b13ff1a3c6d2242121ecd3
+  - commit_sha: 5a49432a9a219f671544987309e9f43733a879fc
+    tree_hash: b113ab5a65866da17278cd894cf9e46389dfa863
+    timestamp: 2026-12-21T10:02:42.703Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 5.43.3
+current_generation: 5a49432a9a219f671544987309e9f43733a879fc
 patches: []
 dismissals:
   - patch_id: patch-f12c60b5

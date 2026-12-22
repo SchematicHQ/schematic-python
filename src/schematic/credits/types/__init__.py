@@ -25,6 +25,7 @@ if typing.TYPE_CHECKING:
     from .create_billing_plan_credit_grant_response import CreateBillingPlanCreditGrantResponse
     from .create_credit_bundle_response import CreateCreditBundleResponse
     from .create_credit_spend_policy_response import CreateCreditSpendPolicyResponse
+    from .deduct_company_credits_response import DeductCompanyCreditsResponse
     from .delete_billing_plan_credit_grant_params import DeleteBillingPlanCreditGrantParams
     from .delete_billing_plan_credit_grant_response import DeleteBillingPlanCreditGrantResponse
     from .delete_credit_bundle_response import DeleteCreditBundleResponse
@@ -88,6 +89,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateBillingPlanCreditGrantResponse": ".create_billing_plan_credit_grant_response",
     "CreateCreditBundleResponse": ".create_credit_bundle_response",
     "CreateCreditSpendPolicyResponse": ".create_credit_spend_policy_response",
+    "DeductCompanyCreditsResponse": ".deduct_company_credits_response",
     "DeleteBillingPlanCreditGrantParams": ".delete_billing_plan_credit_grant_params",
     "DeleteBillingPlanCreditGrantResponse": ".delete_billing_plan_credit_grant_response",
     "DeleteCreditBundleResponse": ".delete_credit_bundle_response",
@@ -175,6 +177,7 @@ __all__ = [
     "CreateBillingPlanCreditGrantResponse",
     "CreateCreditBundleResponse",
     "CreateCreditSpendPolicyResponse",
+    "DeductCompanyCreditsResponse",
     "DeleteBillingPlanCreditGrantParams",
     "DeleteBillingPlanCreditGrantResponse",
     "DeleteCreditBundleResponse",

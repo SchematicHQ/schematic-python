@@ -46,6 +46,7 @@ from .types.create_billing_credit_response import CreateBillingCreditResponse
 from .types.create_billing_plan_credit_grant_response import CreateBillingPlanCreditGrantResponse
 from .types.create_credit_bundle_response import CreateCreditBundleResponse
 from .types.create_credit_spend_policy_response import CreateCreditSpendPolicyResponse
+from .types.deduct_company_credits_response import DeductCompanyCreditsResponse
 from .types.delete_billing_plan_credit_grant_response import DeleteBillingPlanCreditGrantResponse
 from .types.delete_credit_bundle_response import DeleteCreditBundleResponse
 from .types.delete_credit_spend_policy_response import DeleteCreditSpendPolicyResponse
@@ -995,6 +996,56 @@ class CreditsClient:
         )
         return _response.data
 
+    def deduct_company_credits(
+        self,
+        *,
+        company_id: str,
+        credit_id: str,
+        quantity: float,
+        idempotency_key: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> DeductCompanyCreditsResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+
+        credit_id : str
+
+        quantity : float
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        DeductCompanyCreditsResponse
+            OK
+
+        Examples
+        --------
+        from schematic import Schematic
+
+        client = Schematic(
+            api_key="YOUR_API_KEY",
+        )
+        client.credits.deduct_company_credits(
+            company_id="company_id",
+            credit_id="credit_id",
+            quantity=1.1,
+        )
+        """
+        _response = self._raw_client.deduct_company_credits(
+            company_id=company_id,
+            credit_id=credit_id,
+            quantity=quantity,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
     def zero_out_grant(
         self,
         grant_id: str,
@@ -1646,7 +1697,7 @@ class CreditsClient:
             The license whose quantity scales this grant. Required when scaling is per_license.
 
         overdraft_limit : typing.Optional[float]
-            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
+            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
 
         overdraft_max_limit : typing.Optional[float]
             Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Omit to let a company pick any limit.
@@ -1657,7 +1708,7 @@ class CreditsClient:
         plan_version_id : typing.Optional[str]
 
         postpaid_enabled : typing.Optional[bool]
-            Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
+            Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
 
         postpaid_rate_per_unit : typing.Optional[int]
             Amount charged per credit consumed past a zero balance, in the currency's minor unit. Optional: defaults to the credit's own cost basis (price_per_unit) when postpaid_enabled is true.
@@ -1896,7 +1947,7 @@ class CreditsClient:
             The license whose quantity scales this grant. Cleared when the grant moves off per-license scaling.
 
         overdraft_limit : typing.Optional[float]
-            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Send null to remove the limit.
+            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Send null to remove the limit.
 
         overdraft_max_limit : typing.Optional[float]
             Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.
@@ -1905,7 +1956,7 @@ class CreditsClient:
             Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
 
         postpaid_enabled : typing.Optional[bool]
-            Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
+            Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
 
         postpaid_rate_per_unit : typing.Optional[int]
             Amount charged per credit consumed past a zero balance, in the currency's minor unit. Send null to clear it, in which case an enabled grant falls back to the credit's own cost basis (price_per_unit).
@@ -3805,6 +3856,64 @@ class AsyncCreditsClient:
         )
         return _response.data
 
+    async def deduct_company_credits(
+        self,
+        *,
+        company_id: str,
+        credit_id: str,
+        quantity: float,
+        idempotency_key: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> DeductCompanyCreditsResponse:
+        """
+        Parameters
+        ----------
+        company_id : str
+
+        credit_id : str
+
+        quantity : float
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        DeductCompanyCreditsResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schematic import AsyncSchematic
+
+        client = AsyncSchematic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.credits.deduct_company_credits(
+                company_id="company_id",
+                credit_id="credit_id",
+                quantity=1.1,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.deduct_company_credits(
+            company_id=company_id,
+            credit_id=credit_id,
+            quantity=quantity,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
     async def zero_out_grant(
         self,
         grant_id: str,
@@ -4536,7 +4645,7 @@ class AsyncCreditsClient:
             The license whose quantity scales this grant. Required when scaling is per_license.
 
         overdraft_limit : typing.Optional[float]
-            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
+            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
 
         overdraft_max_limit : typing.Optional[float]
             Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Omit to let a company pick any limit.
@@ -4547,7 +4656,7 @@ class AsyncCreditsClient:
         plan_version_id : typing.Optional[str]
 
         postpaid_enabled : typing.Optional[bool]
-            Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
+            Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
 
         postpaid_rate_per_unit : typing.Optional[int]
             Amount charged per credit consumed past a zero balance, in the currency's minor unit. Optional: defaults to the credit's own cost basis (price_per_unit) when postpaid_enabled is true.
@@ -4802,7 +4911,7 @@ class AsyncCreditsClient:
             The license whose quantity scales this grant. Cleared when the grant moves off per-license scaling.
 
         overdraft_limit : typing.Optional[float]
-            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Send null to remove the limit.
+            Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Send null to remove the limit.
 
         overdraft_max_limit : typing.Optional[float]
             Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.
@@ -4811,7 +4920,7 @@ class AsyncCreditsClient:
             Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
 
         postpaid_enabled : typing.Optional[bool]
-            Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
+            Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
 
         postpaid_rate_per_unit : typing.Optional[int]
             Amount charged per credit consumed past a zero balance, in the currency's minor unit. Send null to clear it, in which case an enabled grant falls back to the credit's own cost basis (price_per_unit).

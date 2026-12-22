@@ -62,7 +62,7 @@ class CompanyBillingProfileContractResponseData(UniversalBaseModel):
     payment_method_id: typing.Optional[str] = None
     postpaid: typing.Optional[ContractPostpaidResponseData] = pydantic.Field(default=None)
     """
-    What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic bills, and the company has postpaid credits.
+    What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic or Zuora bills, and the company has postpaid credits or Zuora-billed overage.
     """
 
     proration_behavior: typing.Optional[ProrationBehavior] = None

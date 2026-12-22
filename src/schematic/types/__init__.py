@@ -56,6 +56,7 @@ if typing.TYPE_CHECKING:
     from .billing_invoice_billing_details_response_data import BillingInvoiceBillingDetailsResponseData
     from .billing_invoice_detail_response_data import BillingInvoiceDetailResponseData
     from .billing_invoice_line_response_data import BillingInvoiceLineResponseData
+    from .billing_invoice_reference_response_data import BillingInvoiceReferenceResponseData
     from .billing_invoice_response_data import BillingInvoiceResponseData
     from .billing_invoice_settlement_response_data import BillingInvoiceSettlementResponseData
     from .billing_invoice_tax_id_response_data import BillingInvoiceTaxIdResponseData
@@ -180,6 +181,7 @@ if typing.TYPE_CHECKING:
     from .company_billing_profile_response_data import CompanyBillingProfileResponseData
     from .company_credit_balance import CompanyCreditBalance
     from .company_credit_balance_response_data import CompanyCreditBalanceResponseData
+    from .company_credit_deduction_response_data import CompanyCreditDeductionResponseData
     from .company_credit_overdraft_response_data import CompanyCreditOverdraftResponseData
     from .company_detail_response_data import CompanyDetailResponseData
     from .company_event_period_metrics_response_data import CompanyEventPeriodMetricsResponseData
@@ -231,9 +233,11 @@ if typing.TYPE_CHECKING:
     from .condition_response_data import ConditionResponseData
     from .condition_type import ConditionType
     from .condition_view import ConditionView
+    from .configuration_export_metadata import ConfigurationExportMetadata
     from .contract_billing_details_request_body import ContractBillingDetailsRequestBody
     from .contract_postpaid_credit_response_data import ContractPostpaidCreditResponseData
     from .contract_postpaid_response_data import ContractPostpaidResponseData
+    from .contract_postpaid_zuora_response_data import ContractPostpaidZuoraResponseData
     from .contract_stripe_unpaid_response_data import ContractStripeUnpaidResponseData
     from .count_response import CountResponse
     from .coupon_request_body import CouponRequestBody
@@ -313,6 +317,7 @@ if typing.TYPE_CHECKING:
         DataExportMetadata,
         DataExportMetadata_AuditLog,
         DataExportMetadata_CompanyFeatureUsage,
+        DataExportMetadata_Configuration,
         DataExportMetadata_CreditBalance,
         DataExportMetadata_CreditLedger,
         DataExportMetadata_Event,
@@ -358,6 +363,7 @@ if typing.TYPE_CHECKING:
     from .event_body_identify_company import EventBodyIdentifyCompany
     from .event_body_inference import EventBodyInference
     from .event_body_track import EventBodyTrack
+    from .event_body_track_cost import EventBodyTrackCost
     from .event_detail_response_data import EventDetailResponseData
     from .event_export_metadata import EventExportMetadata
     from .event_export_metadata_event_types_item import EventExportMetadataEventTypesItem
@@ -673,10 +679,13 @@ if typing.TYPE_CHECKING:
     from .who_am_i_response_data import WhoAmIResponseData
     from .work_os_integration_config import WorkOsIntegrationConfig
     from .zuora_callout_health import ZuoraCalloutHealth
+    from .zuora_callout_setup import ZuoraCalloutSetup
+    from .zuora_callout_setup_error import ZuoraCalloutSetupError
     from .zuora_callout_signing_secret import ZuoraCalloutSigningSecret
     from .zuora_connection_health import ZuoraConnectionHealth
     from .zuora_credit_bundle_mapping import ZuoraCreditBundleMapping
     from .zuora_integration_config import ZuoraIntegrationConfig
+    from .zuora_integration_config_callout_setup_error import ZuoraIntegrationConfigCalloutSetupError
     from .zuora_notification import ZuoraNotification
     from .zuora_notifications import ZuoraNotifications
 _dynamic_imports: typing.Dict[str, str] = {
@@ -730,6 +739,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BillingInvoiceBillingDetailsResponseData": ".billing_invoice_billing_details_response_data",
     "BillingInvoiceDetailResponseData": ".billing_invoice_detail_response_data",
     "BillingInvoiceLineResponseData": ".billing_invoice_line_response_data",
+    "BillingInvoiceReferenceResponseData": ".billing_invoice_reference_response_data",
     "BillingInvoiceResponseData": ".billing_invoice_response_data",
     "BillingInvoiceSettlementResponseData": ".billing_invoice_settlement_response_data",
     "BillingInvoiceTaxIdResponseData": ".billing_invoice_tax_id_response_data",
@@ -852,6 +862,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CompanyBillingProfileResponseData": ".company_billing_profile_response_data",
     "CompanyCreditBalance": ".company_credit_balance",
     "CompanyCreditBalanceResponseData": ".company_credit_balance_response_data",
+    "CompanyCreditDeductionResponseData": ".company_credit_deduction_response_data",
     "CompanyCreditOverdraftResponseData": ".company_credit_overdraft_response_data",
     "CompanyDetailResponseData": ".company_detail_response_data",
     "CompanyEventPeriodMetricsResponseData": ".company_event_period_metrics_response_data",
@@ -899,9 +910,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConditionResponseData": ".condition_response_data",
     "ConditionType": ".condition_type",
     "ConditionView": ".condition_view",
+    "ConfigurationExportMetadata": ".configuration_export_metadata",
     "ContractBillingDetailsRequestBody": ".contract_billing_details_request_body",
     "ContractPostpaidCreditResponseData": ".contract_postpaid_credit_response_data",
     "ContractPostpaidResponseData": ".contract_postpaid_response_data",
+    "ContractPostpaidZuoraResponseData": ".contract_postpaid_zuora_response_data",
     "ContractStripeUnpaidResponseData": ".contract_stripe_unpaid_response_data",
     "CountResponse": ".count_response",
     "CouponRequestBody": ".coupon_request_body",
@@ -980,6 +993,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DataExportMetadata": ".data_export_metadata",
     "DataExportMetadata_AuditLog": ".data_export_metadata",
     "DataExportMetadata_CompanyFeatureUsage": ".data_export_metadata",
+    "DataExportMetadata_Configuration": ".data_export_metadata",
     "DataExportMetadata_CreditBalance": ".data_export_metadata",
     "DataExportMetadata_CreditLedger": ".data_export_metadata",
     "DataExportMetadata_Event": ".data_export_metadata",
@@ -1024,6 +1038,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventBodyIdentifyCompany": ".event_body_identify_company",
     "EventBodyInference": ".event_body_inference",
     "EventBodyTrack": ".event_body_track",
+    "EventBodyTrackCost": ".event_body_track_cost",
     "EventDetailResponseData": ".event_detail_response_data",
     "EventExportMetadata": ".event_export_metadata",
     "EventExportMetadataEventTypesItem": ".event_export_metadata_event_types_item",
@@ -1337,10 +1352,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WhoAmIResponseData": ".who_am_i_response_data",
     "WorkOsIntegrationConfig": ".work_os_integration_config",
     "ZuoraCalloutHealth": ".zuora_callout_health",
+    "ZuoraCalloutSetup": ".zuora_callout_setup",
+    "ZuoraCalloutSetupError": ".zuora_callout_setup_error",
     "ZuoraCalloutSigningSecret": ".zuora_callout_signing_secret",
     "ZuoraConnectionHealth": ".zuora_connection_health",
     "ZuoraCreditBundleMapping": ".zuora_credit_bundle_mapping",
     "ZuoraIntegrationConfig": ".zuora_integration_config",
+    "ZuoraIntegrationConfigCalloutSetupError": ".zuora_integration_config_callout_setup_error",
     "ZuoraNotification": ".zuora_notification",
     "ZuoraNotifications": ".zuora_notifications",
 }
@@ -1418,6 +1436,7 @@ __all__ = [
     "BillingInvoiceBillingDetailsResponseData",
     "BillingInvoiceDetailResponseData",
     "BillingInvoiceLineResponseData",
+    "BillingInvoiceReferenceResponseData",
     "BillingInvoiceResponseData",
     "BillingInvoiceSettlementResponseData",
     "BillingInvoiceTaxIdResponseData",
@@ -1540,6 +1559,7 @@ __all__ = [
     "CompanyBillingProfileResponseData",
     "CompanyCreditBalance",
     "CompanyCreditBalanceResponseData",
+    "CompanyCreditDeductionResponseData",
     "CompanyCreditOverdraftResponseData",
     "CompanyDetailResponseData",
     "CompanyEventPeriodMetricsResponseData",
@@ -1587,9 +1607,11 @@ __all__ = [
     "ConditionResponseData",
     "ConditionType",
     "ConditionView",
+    "ConfigurationExportMetadata",
     "ContractBillingDetailsRequestBody",
     "ContractPostpaidCreditResponseData",
     "ContractPostpaidResponseData",
+    "ContractPostpaidZuoraResponseData",
     "ContractStripeUnpaidResponseData",
     "CountResponse",
     "CouponRequestBody",
@@ -1668,6 +1690,7 @@ __all__ = [
     "DataExportMetadata",
     "DataExportMetadata_AuditLog",
     "DataExportMetadata_CompanyFeatureUsage",
+    "DataExportMetadata_Configuration",
     "DataExportMetadata_CreditBalance",
     "DataExportMetadata_CreditLedger",
     "DataExportMetadata_Event",
@@ -1712,6 +1735,7 @@ __all__ = [
     "EventBodyIdentifyCompany",
     "EventBodyInference",
     "EventBodyTrack",
+    "EventBodyTrackCost",
     "EventDetailResponseData",
     "EventExportMetadata",
     "EventExportMetadataEventTypesItem",
@@ -2025,10 +2049,13 @@ __all__ = [
     "WhoAmIResponseData",
     "WorkOsIntegrationConfig",
     "ZuoraCalloutHealth",
+    "ZuoraCalloutSetup",
+    "ZuoraCalloutSetupError",
     "ZuoraCalloutSigningSecret",
     "ZuoraConnectionHealth",
     "ZuoraCreditBundleMapping",
     "ZuoraIntegrationConfig",
+    "ZuoraIntegrationConfigCalloutSetupError",
     "ZuoraNotification",
     "ZuoraNotifications",
 ]

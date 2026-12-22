@@ -69,6 +69,7 @@ if typing.TYPE_CHECKING:
         UpdateCompanyBillingProfileResponse,
         UpdateCompanyTrialResponse,
         UpdateDiscountResponse,
+        UpdateInvoicePaymentOptionsResponse,
         UploadContractDocumentResponse,
         UpsertBillingCouponResponse,
         UpsertBillingCustomerResponse,
@@ -78,6 +79,7 @@ if typing.TYPE_CHECKING:
         UpsertBillingSubscriptionResponse,
         UpsertInvoiceResponse,
         UpsertPaymentMethodResponse,
+        VoidAndReissueInvoiceResponse,
         VoidNativeInvoiceResponse,
     )
 _dynamic_imports: typing.Dict[str, str] = {
@@ -143,6 +145,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateCompanyBillingProfileResponse": ".types",
     "UpdateCompanyTrialResponse": ".types",
     "UpdateDiscountResponse": ".types",
+    "UpdateInvoicePaymentOptionsResponse": ".types",
     "UploadContractDocumentResponse": ".types",
     "UpsertBillingCouponResponse": ".types",
     "UpsertBillingCustomerResponse": ".types",
@@ -152,6 +155,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpsertBillingSubscriptionResponse": ".types",
     "UpsertInvoiceResponse": ".types",
     "UpsertPaymentMethodResponse": ".types",
+    "VoidAndReissueInvoiceResponse": ".types",
     "VoidNativeInvoiceResponse": ".types",
 }
 
@@ -240,6 +244,7 @@ __all__ = [
     "UpdateCompanyBillingProfileResponse",
     "UpdateCompanyTrialResponse",
     "UpdateDiscountResponse",
+    "UpdateInvoicePaymentOptionsResponse",
     "UploadContractDocumentResponse",
     "UpsertBillingCouponResponse",
     "UpsertBillingCustomerResponse",
@@ -249,5 +254,6 @@ __all__ = [
     "UpsertBillingSubscriptionResponse",
     "UpsertInvoiceResponse",
     "UpsertPaymentMethodResponse",
+    "VoidAndReissueInvoiceResponse",
     "VoidNativeInvoiceResponse",
 ]

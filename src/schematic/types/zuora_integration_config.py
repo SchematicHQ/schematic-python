@@ -5,6 +5,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .zuora_integration_config_callout_setup_error import ZuoraIntegrationConfigCalloutSetupError
 
 
 class ZuoraIntegrationConfig(UniversalBaseModel):
@@ -16,6 +17,11 @@ class ZuoraIntegrationConfig(UniversalBaseModel):
     base_url: typing.Optional[str] = pydantic.Field(default=None)
     """
     REST endpoint of the connected Zuora tenant, such as https://rest.zuora.com
+    """
+
+    callout_setup_error: typing.Optional[ZuoraIntegrationConfigCalloutSetupError] = pydantic.Field(default=None)
+    """
+    Why the last attempt to create the payment and order callouts in Zuora failed; absent once one succeeds
     """
 
     callout_signing_secret_masked: typing.Optional[str] = pydantic.Field(default=None)
