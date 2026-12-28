@@ -51,12 +51,12 @@ class ZuoraIntegrationConfig(UniversalBaseModel):
 
     import_account_hierarchy: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether each Zuora child account imports as a child company of its top-level account
+    Whether imports create child companies: one for each Zuora child account at any level, under its top-level account, and one for each subscription_company_key_field value
     """
 
     subscription_company_key_field: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company
+    The Zuora subscription field whose value keys the child company a subscription imports onto. Applies only when import_account_hierarchy is true; otherwise subscriptions import onto their account's company.
     """
 
     if IS_PYDANTIC_V2:

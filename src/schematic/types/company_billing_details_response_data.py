@@ -15,8 +15,18 @@ class CompanyBillingDetailsResponseData(UniversalBaseModel):
     checkout_settings: CompanyBillingCheckoutSettings
     custom_fields: typing.List[CheckoutFieldWithValue]
     email: typing.Optional[str] = None
+    invoiced: bool = pydantic.Field()
+    """
+    Whether the company has been sent an invoice, by Schematic or by Stripe. Drafts and upcoming previews don't count.
+    """
+
     legal_name: typing.Optional[str] = None
     phone: typing.Optional[str] = None
+    purchase_order: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The purchase order on the company's default billing profile, printed on every invoice.
+    """
+
     tax_ids: typing.List[CompanyTaxIdView]
 
     if IS_PYDANTIC_V2:

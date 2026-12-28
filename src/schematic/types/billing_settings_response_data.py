@@ -7,6 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .billing_provider_type import BillingProviderType
 from .business_details_response_data import BusinessDetailsResponseData
 from .collector import Collector
+from .invoice_email_mode import InvoiceEmailMode
 
 
 class BillingSettingsResponseData(UniversalBaseModel):
@@ -17,9 +18,14 @@ class BillingSettingsResponseData(UniversalBaseModel):
 
     default_collector: Collector
     default_provider_type: typing.Optional[BillingProviderType] = None
+    invoice_email_mode: InvoiceEmailMode = pydantic.Field()
+    """
+    Who Schematic emails each invoice it finalizes to: the billing email on the invoice, or no one.
+    """
+
     invoice_reply_to_email: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Where a payer's reply to an invoice email goes. Null until set, and Schematic sends no invoice email while it is null.
+    Where a payer's reply to an invoice email goes. Null until set.
     """
 
     payment_instructions: typing.Optional[str] = pydantic.Field(default=None)

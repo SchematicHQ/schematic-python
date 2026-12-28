@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .billing_collection_method import BillingCollectionMethod
 from .billing_subscription_trial_end_setting import BillingSubscriptionTrialEndSetting
 from .checkout_field_value import CheckoutFieldValue
+from .collector import Collector
 from .custom_plan_activation_strategy import CustomPlanActivationStrategy
 from .customer_billing_address import CustomerBillingAddress
 from .migration_proration_behavior import MigrationProrationBehavior
@@ -50,6 +51,11 @@ class PublishPlanVersionRequestBody(UniversalBaseModel):
     How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
     """
 
+    collector: typing.Optional[Collector] = pydantic.Field(default=None)
+    """
+    Who collects payment on the company's invoices: external or stripe_payments. Only when Schematic bills the company. Applies to the company's billing profile. Omitted keeps the billing profile's collector, which a new profile takes from the account's billing settings.
+    """
+
     coupon_external_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     A Stripe coupon to apply. On a custom-plan republish it discounts the amendment invoice and is only used when that invoice is raised today; it must exist in Stripe. It is attached to the subscription, so a repeating or forever coupon also discounts the renewals that follow.
@@ -78,6 +84,11 @@ class PublishPlanVersionRequestBody(UniversalBaseModel):
     With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
     """
 
+    legal_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The name invoices are addressed to in place of the company's name. Stored on the company's billing profile and printed on invoices Schematic issues. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's legal name.
+    """
+
     migration_strategy: PlanVersionMigrationStrategy
     payment_gating: typing.Optional[PaymentGating] = pydantic.Field(default=None)
     """
@@ -93,6 +104,11 @@ class PublishPlanVersionRequestBody(UniversalBaseModel):
     proration_behavior: typing.Optional[MigrationProrationBehavior] = pydantic.Field(default=None)
     """
     How Stripe handles the price difference when companies are migrated. With migration_strategy immediate, omitted means create_prorations. With end_of_billing_period only none is accepted and means the same as omitting it: the change lands on the renewal boundary, so there is nothing to prorate. With scheduled any value is accepted and omitted means none. Not accepted with leave.
+    """
+
+    purchase_order: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    A purchase order number printed on every invoice. Stored on the company's billing profile; when Stripe bills the company it is also added to the Stripe customer's invoice custom fields, at most 140 characters. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's purchase order.
     """
 
     require_no_migration: typing.Optional[bool] = pydantic.Field(default=None)
@@ -111,6 +127,11 @@ class PublishPlanVersionRequestBody(UniversalBaseModel):
     """
 
     tax_id: typing.Optional[TaxIdInput] = None
+    tax_ids: typing.Optional[typing.List[TaxIdInput]] = pydantic.Field(default=None)
+    """
+    Every tax ID printed on the company's invoices, replacing the ones it holds. Only honored on a first publish that starts a subscription. Not accepted with tax_id.
+    """
+
     term: typing.Optional[PlanVersionTerm] = pydantic.Field(default=None)
     """
     Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
