@@ -25,6 +25,7 @@ from ..types.billing_subscription_trial_end_setting import BillingSubscriptionTr
 from ..types.cancel_custom_plan_billing_request_body import CancelCustomPlanBillingRequestBody
 from ..types.charge_type import ChargeType
 from ..types.checkout_field_value import CheckoutFieldValue
+from ..types.collector import Collector
 from ..types.currency import Currency
 from ..types.custom_plan_activation_strategy import CustomPlanActivationStrategy
 from ..types.custom_plan_billing_status import CustomPlanBillingStatus
@@ -2559,6 +2560,7 @@ class RawPlansClient:
         billing_entity_id: typing.Optional[str] = OMIT,
         billing_start_date: typing.Optional[dt.datetime] = OMIT,
         collection_method: typing.Optional[BillingCollectionMethod] = OMIT,
+        collector: typing.Optional[Collector] = OMIT,
         coupon_external_id: typing.Optional[str] = OMIT,
         custom_field_values: typing.Optional[typing.Sequence[CheckoutFieldValue]] = OMIT,
         customer_email: typing.Optional[str] = OMIT,
@@ -2566,14 +2568,17 @@ class RawPlansClient:
         discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         end_date: typing.Optional[dt.datetime] = OMIT,
         gating_days: typing.Optional[int] = OMIT,
+        legal_name: typing.Optional[str] = OMIT,
         payment_gating: typing.Optional[PaymentGating] = OMIT,
         phone: typing.Optional[str] = OMIT,
         prorate_first_period: typing.Optional[bool] = OMIT,
         proration_behavior: typing.Optional[MigrationProrationBehavior] = OMIT,
+        purchase_order: typing.Optional[str] = OMIT,
         require_no_migration: typing.Optional[bool] = OMIT,
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         send_invoice: typing.Optional[bool] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
+        tax_ids: typing.Optional[typing.Sequence[TaxIdInput]] = OMIT,
         term: typing.Optional[PlanVersionTerm] = OMIT,
         trial_end: typing.Optional[dt.datetime] = OMIT,
         trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
@@ -2609,6 +2614,9 @@ class RawPlansClient:
         collection_method : typing.Optional[BillingCollectionMethod]
             How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
 
+        collector : typing.Optional[Collector]
+            Who collects payment on the company's invoices: external or stripe_payments. Only when Schematic bills the company. Applies to the company's billing profile. Omitted keeps the billing profile's collector, which a new profile takes from the account's billing settings.
+
         coupon_external_id : typing.Optional[str]
             A Stripe coupon to apply. On a custom-plan republish it discounts the amendment invoice and is only used when that invoice is raised today; it must exist in Stripe. It is attached to the subscription, so a repeating or forever coupon also discounts the renewals that follow.
 
@@ -2628,6 +2636,9 @@ class RawPlansClient:
         gating_days : typing.Optional[int]
             With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
+        legal_name : typing.Optional[str]
+            The name invoices are addressed to in place of the company's name. Stored on the company's billing profile and printed on invoices Schematic issues. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's legal name.
+
         payment_gating : typing.Optional[PaymentGating]
             What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
@@ -2639,6 +2650,9 @@ class RawPlansClient:
         proration_behavior : typing.Optional[MigrationProrationBehavior]
             How Stripe handles the price difference when companies are migrated. With migration_strategy immediate, omitted means create_prorations. With end_of_billing_period only none is accepted and means the same as omitting it: the change lands on the renewal boundary, so there is nothing to prorate. With scheduled any value is accepted and omitted means none. Not accepted with leave.
 
+        purchase_order : typing.Optional[str]
+            A purchase order number printed on every invoice. Stored on the company's billing profile; when Stripe bills the company it is also added to the Stripe customer's invoice custom fields, at most 140 characters. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's purchase order.
+
         require_no_migration : typing.Optional[bool]
             Refuse the publish if any company would be migrated onto the new version
 
@@ -2649,6 +2663,9 @@ class RawPlansClient:
             Whether Stripe emails the invoice when it is finalized. Defaults to true.
 
         tax_id : typing.Optional[TaxIdInput]
+
+        tax_ids : typing.Optional[typing.Sequence[TaxIdInput]]
+            Every tax ID printed on the company's invoices, replacing the ones it holds. Only honored on a first publish that starts a subscription. Not accepted with tax_id.
 
         term : typing.Optional[PlanVersionTerm]
             Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
@@ -2680,6 +2697,7 @@ class RawPlansClient:
                 "billing_entity_id": billing_entity_id,
                 "billing_start_date": billing_start_date,
                 "collection_method": collection_method,
+                "collector": collector,
                 "coupon_external_id": coupon_external_id,
                 "custom_field_values": convert_and_respect_annotation_metadata(
                     object_=custom_field_values, annotation=typing.Sequence[CheckoutFieldValue], direction="write"
@@ -2692,16 +2710,21 @@ class RawPlansClient:
                 "end_date": end_date,
                 "excluded_company_ids": excluded_company_ids,
                 "gating_days": gating_days,
+                "legal_name": legal_name,
                 "migration_strategy": migration_strategy,
                 "payment_gating": payment_gating,
                 "phone": phone,
                 "prorate_first_period": prorate_first_period,
                 "proration_behavior": proration_behavior,
+                "purchase_order": purchase_order,
                 "require_no_migration": require_no_migration,
                 "scheduled_at": scheduled_at,
                 "send_invoice": send_invoice,
                 "tax_id": convert_and_respect_annotation_metadata(
                     object_=tax_id, annotation=TaxIdInput, direction="write"
+                ),
+                "tax_ids": convert_and_respect_annotation_metadata(
+                    object_=tax_ids, annotation=typing.Sequence[TaxIdInput], direction="write"
                 ),
                 "term": term,
                 "trial_end": trial_end,
@@ -2804,6 +2827,7 @@ class RawPlansClient:
         billing_entity_id: typing.Optional[str] = OMIT,
         billing_start_date: typing.Optional[dt.datetime] = OMIT,
         collection_method: typing.Optional[BillingCollectionMethod] = OMIT,
+        collector: typing.Optional[Collector] = OMIT,
         coupon_external_id: typing.Optional[str] = OMIT,
         custom_field_values: typing.Optional[typing.Sequence[CheckoutFieldValue]] = OMIT,
         customer_email: typing.Optional[str] = OMIT,
@@ -2811,14 +2835,17 @@ class RawPlansClient:
         discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         end_date: typing.Optional[dt.datetime] = OMIT,
         gating_days: typing.Optional[int] = OMIT,
+        legal_name: typing.Optional[str] = OMIT,
         payment_gating: typing.Optional[PaymentGating] = OMIT,
         phone: typing.Optional[str] = OMIT,
         prorate_first_period: typing.Optional[bool] = OMIT,
         proration_behavior: typing.Optional[MigrationProrationBehavior] = OMIT,
+        purchase_order: typing.Optional[str] = OMIT,
         require_no_migration: typing.Optional[bool] = OMIT,
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         send_invoice: typing.Optional[bool] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
+        tax_ids: typing.Optional[typing.Sequence[TaxIdInput]] = OMIT,
         term: typing.Optional[PlanVersionTerm] = OMIT,
         trial_end: typing.Optional[dt.datetime] = OMIT,
         trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
@@ -2854,6 +2881,9 @@ class RawPlansClient:
         collection_method : typing.Optional[BillingCollectionMethod]
             How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
 
+        collector : typing.Optional[Collector]
+            Who collects payment on the company's invoices: external or stripe_payments. Only when Schematic bills the company. Applies to the company's billing profile. Omitted keeps the billing profile's collector, which a new profile takes from the account's billing settings.
+
         coupon_external_id : typing.Optional[str]
             A Stripe coupon to apply. On a custom-plan republish it discounts the amendment invoice and is only used when that invoice is raised today; it must exist in Stripe. It is attached to the subscription, so a repeating or forever coupon also discounts the renewals that follow.
 
@@ -2873,6 +2903,9 @@ class RawPlansClient:
         gating_days : typing.Optional[int]
             With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
+        legal_name : typing.Optional[str]
+            The name invoices are addressed to in place of the company's name. Stored on the company's billing profile and printed on invoices Schematic issues. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's legal name.
+
         payment_gating : typing.Optional[PaymentGating]
             What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
@@ -2884,6 +2917,9 @@ class RawPlansClient:
         proration_behavior : typing.Optional[MigrationProrationBehavior]
             How Stripe handles the price difference when companies are migrated. With migration_strategy immediate, omitted means create_prorations. With end_of_billing_period only none is accepted and means the same as omitting it: the change lands on the renewal boundary, so there is nothing to prorate. With scheduled any value is accepted and omitted means none. Not accepted with leave.
 
+        purchase_order : typing.Optional[str]
+            A purchase order number printed on every invoice. Stored on the company's billing profile; when Stripe bills the company it is also added to the Stripe customer's invoice custom fields, at most 140 characters. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's purchase order.
+
         require_no_migration : typing.Optional[bool]
             Refuse the publish if any company would be migrated onto the new version
 
@@ -2894,6 +2930,9 @@ class RawPlansClient:
             Whether Stripe emails the invoice when it is finalized. Defaults to true.
 
         tax_id : typing.Optional[TaxIdInput]
+
+        tax_ids : typing.Optional[typing.Sequence[TaxIdInput]]
+            Every tax ID printed on the company's invoices, replacing the ones it holds. Only honored on a first publish that starts a subscription. Not accepted with tax_id.
 
         term : typing.Optional[PlanVersionTerm]
             Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
@@ -2925,6 +2964,7 @@ class RawPlansClient:
                 "billing_entity_id": billing_entity_id,
                 "billing_start_date": billing_start_date,
                 "collection_method": collection_method,
+                "collector": collector,
                 "coupon_external_id": coupon_external_id,
                 "custom_field_values": convert_and_respect_annotation_metadata(
                     object_=custom_field_values, annotation=typing.Sequence[CheckoutFieldValue], direction="write"
@@ -2937,16 +2977,21 @@ class RawPlansClient:
                 "end_date": end_date,
                 "excluded_company_ids": excluded_company_ids,
                 "gating_days": gating_days,
+                "legal_name": legal_name,
                 "migration_strategy": migration_strategy,
                 "payment_gating": payment_gating,
                 "phone": phone,
                 "prorate_first_period": prorate_first_period,
                 "proration_behavior": proration_behavior,
+                "purchase_order": purchase_order,
                 "require_no_migration": require_no_migration,
                 "scheduled_at": scheduled_at,
                 "send_invoice": send_invoice,
                 "tax_id": convert_and_respect_annotation_metadata(
                     object_=tax_id, annotation=TaxIdInput, direction="write"
+                ),
+                "tax_ids": convert_and_respect_annotation_metadata(
+                    object_=tax_ids, annotation=typing.Sequence[TaxIdInput], direction="write"
                 ),
                 "term": term,
                 "trial_end": trial_end,
@@ -3049,6 +3094,7 @@ class RawPlansClient:
         billing_entity_id: typing.Optional[str] = OMIT,
         billing_start_date: typing.Optional[dt.datetime] = OMIT,
         collection_method: typing.Optional[BillingCollectionMethod] = OMIT,
+        collector: typing.Optional[Collector] = OMIT,
         coupon_external_id: typing.Optional[str] = OMIT,
         custom_field_values: typing.Optional[typing.Sequence[CheckoutFieldValue]] = OMIT,
         customer_email: typing.Optional[str] = OMIT,
@@ -3056,14 +3102,17 @@ class RawPlansClient:
         discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         end_date: typing.Optional[dt.datetime] = OMIT,
         gating_days: typing.Optional[int] = OMIT,
+        legal_name: typing.Optional[str] = OMIT,
         payment_gating: typing.Optional[PaymentGating] = OMIT,
         phone: typing.Optional[str] = OMIT,
         prorate_first_period: typing.Optional[bool] = OMIT,
         proration_behavior: typing.Optional[MigrationProrationBehavior] = OMIT,
+        purchase_order: typing.Optional[str] = OMIT,
         require_no_migration: typing.Optional[bool] = OMIT,
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         send_invoice: typing.Optional[bool] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
+        tax_ids: typing.Optional[typing.Sequence[TaxIdInput]] = OMIT,
         term: typing.Optional[PlanVersionTerm] = OMIT,
         trial_end: typing.Optional[dt.datetime] = OMIT,
         trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
@@ -3099,6 +3148,9 @@ class RawPlansClient:
         collection_method : typing.Optional[BillingCollectionMethod]
             How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
 
+        collector : typing.Optional[Collector]
+            Who collects payment on the company's invoices: external or stripe_payments. Only when Schematic bills the company. Applies to the company's billing profile. Omitted keeps the billing profile's collector, which a new profile takes from the account's billing settings.
+
         coupon_external_id : typing.Optional[str]
             A Stripe coupon to apply. On a custom-plan republish it discounts the amendment invoice and is only used when that invoice is raised today; it must exist in Stripe. It is attached to the subscription, so a repeating or forever coupon also discounts the renewals that follow.
 
@@ -3118,6 +3170,9 @@ class RawPlansClient:
         gating_days : typing.Optional[int]
             With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
+        legal_name : typing.Optional[str]
+            The name invoices are addressed to in place of the company's name. Stored on the company's billing profile and printed on invoices Schematic issues. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's legal name.
+
         payment_gating : typing.Optional[PaymentGating]
             What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
@@ -3129,6 +3184,9 @@ class RawPlansClient:
         proration_behavior : typing.Optional[MigrationProrationBehavior]
             How Stripe handles the price difference when companies are migrated. With migration_strategy immediate, omitted means create_prorations. With end_of_billing_period only none is accepted and means the same as omitting it: the change lands on the renewal boundary, so there is nothing to prorate. With scheduled any value is accepted and omitted means none. Not accepted with leave.
 
+        purchase_order : typing.Optional[str]
+            A purchase order number printed on every invoice. Stored on the company's billing profile; when Stripe bills the company it is also added to the Stripe customer's invoice custom fields, at most 140 characters. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's purchase order.
+
         require_no_migration : typing.Optional[bool]
             Refuse the publish if any company would be migrated onto the new version
 
@@ -3139,6 +3197,9 @@ class RawPlansClient:
             Whether Stripe emails the invoice when it is finalized. Defaults to true.
 
         tax_id : typing.Optional[TaxIdInput]
+
+        tax_ids : typing.Optional[typing.Sequence[TaxIdInput]]
+            Every tax ID printed on the company's invoices, replacing the ones it holds. Only honored on a first publish that starts a subscription. Not accepted with tax_id.
 
         term : typing.Optional[PlanVersionTerm]
             Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
@@ -3170,6 +3231,7 @@ class RawPlansClient:
                 "billing_entity_id": billing_entity_id,
                 "billing_start_date": billing_start_date,
                 "collection_method": collection_method,
+                "collector": collector,
                 "coupon_external_id": coupon_external_id,
                 "custom_field_values": convert_and_respect_annotation_metadata(
                     object_=custom_field_values, annotation=typing.Sequence[CheckoutFieldValue], direction="write"
@@ -3182,16 +3244,21 @@ class RawPlansClient:
                 "end_date": end_date,
                 "excluded_company_ids": excluded_company_ids,
                 "gating_days": gating_days,
+                "legal_name": legal_name,
                 "migration_strategy": migration_strategy,
                 "payment_gating": payment_gating,
                 "phone": phone,
                 "prorate_first_period": prorate_first_period,
                 "proration_behavior": proration_behavior,
+                "purchase_order": purchase_order,
                 "require_no_migration": require_no_migration,
                 "scheduled_at": scheduled_at,
                 "send_invoice": send_invoice,
                 "tax_id": convert_and_respect_annotation_metadata(
                     object_=tax_id, annotation=TaxIdInput, direction="write"
+                ),
+                "tax_ids": convert_and_respect_annotation_metadata(
+                    object_=tax_ids, annotation=typing.Sequence[TaxIdInput], direction="write"
                 ),
                 "term": term,
                 "trial_end": trial_end,
@@ -5773,6 +5840,7 @@ class AsyncRawPlansClient:
         billing_entity_id: typing.Optional[str] = OMIT,
         billing_start_date: typing.Optional[dt.datetime] = OMIT,
         collection_method: typing.Optional[BillingCollectionMethod] = OMIT,
+        collector: typing.Optional[Collector] = OMIT,
         coupon_external_id: typing.Optional[str] = OMIT,
         custom_field_values: typing.Optional[typing.Sequence[CheckoutFieldValue]] = OMIT,
         customer_email: typing.Optional[str] = OMIT,
@@ -5780,14 +5848,17 @@ class AsyncRawPlansClient:
         discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         end_date: typing.Optional[dt.datetime] = OMIT,
         gating_days: typing.Optional[int] = OMIT,
+        legal_name: typing.Optional[str] = OMIT,
         payment_gating: typing.Optional[PaymentGating] = OMIT,
         phone: typing.Optional[str] = OMIT,
         prorate_first_period: typing.Optional[bool] = OMIT,
         proration_behavior: typing.Optional[MigrationProrationBehavior] = OMIT,
+        purchase_order: typing.Optional[str] = OMIT,
         require_no_migration: typing.Optional[bool] = OMIT,
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         send_invoice: typing.Optional[bool] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
+        tax_ids: typing.Optional[typing.Sequence[TaxIdInput]] = OMIT,
         term: typing.Optional[PlanVersionTerm] = OMIT,
         trial_end: typing.Optional[dt.datetime] = OMIT,
         trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
@@ -5823,6 +5894,9 @@ class AsyncRawPlansClient:
         collection_method : typing.Optional[BillingCollectionMethod]
             How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
 
+        collector : typing.Optional[Collector]
+            Who collects payment on the company's invoices: external or stripe_payments. Only when Schematic bills the company. Applies to the company's billing profile. Omitted keeps the billing profile's collector, which a new profile takes from the account's billing settings.
+
         coupon_external_id : typing.Optional[str]
             A Stripe coupon to apply. On a custom-plan republish it discounts the amendment invoice and is only used when that invoice is raised today; it must exist in Stripe. It is attached to the subscription, so a repeating or forever coupon also discounts the renewals that follow.
 
@@ -5842,6 +5916,9 @@ class AsyncRawPlansClient:
         gating_days : typing.Optional[int]
             With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
+        legal_name : typing.Optional[str]
+            The name invoices are addressed to in place of the company's name. Stored on the company's billing profile and printed on invoices Schematic issues. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's legal name.
+
         payment_gating : typing.Optional[PaymentGating]
             What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
@@ -5853,6 +5930,9 @@ class AsyncRawPlansClient:
         proration_behavior : typing.Optional[MigrationProrationBehavior]
             How Stripe handles the price difference when companies are migrated. With migration_strategy immediate, omitted means create_prorations. With end_of_billing_period only none is accepted and means the same as omitting it: the change lands on the renewal boundary, so there is nothing to prorate. With scheduled any value is accepted and omitted means none. Not accepted with leave.
 
+        purchase_order : typing.Optional[str]
+            A purchase order number printed on every invoice. Stored on the company's billing profile; when Stripe bills the company it is also added to the Stripe customer's invoice custom fields, at most 140 characters. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's purchase order.
+
         require_no_migration : typing.Optional[bool]
             Refuse the publish if any company would be migrated onto the new version
 
@@ -5863,6 +5943,9 @@ class AsyncRawPlansClient:
             Whether Stripe emails the invoice when it is finalized. Defaults to true.
 
         tax_id : typing.Optional[TaxIdInput]
+
+        tax_ids : typing.Optional[typing.Sequence[TaxIdInput]]
+            Every tax ID printed on the company's invoices, replacing the ones it holds. Only honored on a first publish that starts a subscription. Not accepted with tax_id.
 
         term : typing.Optional[PlanVersionTerm]
             Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
@@ -5894,6 +5977,7 @@ class AsyncRawPlansClient:
                 "billing_entity_id": billing_entity_id,
                 "billing_start_date": billing_start_date,
                 "collection_method": collection_method,
+                "collector": collector,
                 "coupon_external_id": coupon_external_id,
                 "custom_field_values": convert_and_respect_annotation_metadata(
                     object_=custom_field_values, annotation=typing.Sequence[CheckoutFieldValue], direction="write"
@@ -5906,16 +5990,21 @@ class AsyncRawPlansClient:
                 "end_date": end_date,
                 "excluded_company_ids": excluded_company_ids,
                 "gating_days": gating_days,
+                "legal_name": legal_name,
                 "migration_strategy": migration_strategy,
                 "payment_gating": payment_gating,
                 "phone": phone,
                 "prorate_first_period": prorate_first_period,
                 "proration_behavior": proration_behavior,
+                "purchase_order": purchase_order,
                 "require_no_migration": require_no_migration,
                 "scheduled_at": scheduled_at,
                 "send_invoice": send_invoice,
                 "tax_id": convert_and_respect_annotation_metadata(
                     object_=tax_id, annotation=TaxIdInput, direction="write"
+                ),
+                "tax_ids": convert_and_respect_annotation_metadata(
+                    object_=tax_ids, annotation=typing.Sequence[TaxIdInput], direction="write"
                 ),
                 "term": term,
                 "trial_end": trial_end,
@@ -6018,6 +6107,7 @@ class AsyncRawPlansClient:
         billing_entity_id: typing.Optional[str] = OMIT,
         billing_start_date: typing.Optional[dt.datetime] = OMIT,
         collection_method: typing.Optional[BillingCollectionMethod] = OMIT,
+        collector: typing.Optional[Collector] = OMIT,
         coupon_external_id: typing.Optional[str] = OMIT,
         custom_field_values: typing.Optional[typing.Sequence[CheckoutFieldValue]] = OMIT,
         customer_email: typing.Optional[str] = OMIT,
@@ -6025,14 +6115,17 @@ class AsyncRawPlansClient:
         discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         end_date: typing.Optional[dt.datetime] = OMIT,
         gating_days: typing.Optional[int] = OMIT,
+        legal_name: typing.Optional[str] = OMIT,
         payment_gating: typing.Optional[PaymentGating] = OMIT,
         phone: typing.Optional[str] = OMIT,
         prorate_first_period: typing.Optional[bool] = OMIT,
         proration_behavior: typing.Optional[MigrationProrationBehavior] = OMIT,
+        purchase_order: typing.Optional[str] = OMIT,
         require_no_migration: typing.Optional[bool] = OMIT,
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         send_invoice: typing.Optional[bool] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
+        tax_ids: typing.Optional[typing.Sequence[TaxIdInput]] = OMIT,
         term: typing.Optional[PlanVersionTerm] = OMIT,
         trial_end: typing.Optional[dt.datetime] = OMIT,
         trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
@@ -6068,6 +6161,9 @@ class AsyncRawPlansClient:
         collection_method : typing.Optional[BillingCollectionMethod]
             How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
 
+        collector : typing.Optional[Collector]
+            Who collects payment on the company's invoices: external or stripe_payments. Only when Schematic bills the company. Applies to the company's billing profile. Omitted keeps the billing profile's collector, which a new profile takes from the account's billing settings.
+
         coupon_external_id : typing.Optional[str]
             A Stripe coupon to apply. On a custom-plan republish it discounts the amendment invoice and is only used when that invoice is raised today; it must exist in Stripe. It is attached to the subscription, so a repeating or forever coupon also discounts the renewals that follow.
 
@@ -6087,6 +6183,9 @@ class AsyncRawPlansClient:
         gating_days : typing.Optional[int]
             With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
+        legal_name : typing.Optional[str]
+            The name invoices are addressed to in place of the company's name. Stored on the company's billing profile and printed on invoices Schematic issues. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's legal name.
+
         payment_gating : typing.Optional[PaymentGating]
             What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
@@ -6098,6 +6197,9 @@ class AsyncRawPlansClient:
         proration_behavior : typing.Optional[MigrationProrationBehavior]
             How Stripe handles the price difference when companies are migrated. With migration_strategy immediate, omitted means create_prorations. With end_of_billing_period only none is accepted and means the same as omitting it: the change lands on the renewal boundary, so there is nothing to prorate. With scheduled any value is accepted and omitted means none. Not accepted with leave.
 
+        purchase_order : typing.Optional[str]
+            A purchase order number printed on every invoice. Stored on the company's billing profile; when Stripe bills the company it is also added to the Stripe customer's invoice custom fields, at most 140 characters. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's purchase order.
+
         require_no_migration : typing.Optional[bool]
             Refuse the publish if any company would be migrated onto the new version
 
@@ -6108,6 +6210,9 @@ class AsyncRawPlansClient:
             Whether Stripe emails the invoice when it is finalized. Defaults to true.
 
         tax_id : typing.Optional[TaxIdInput]
+
+        tax_ids : typing.Optional[typing.Sequence[TaxIdInput]]
+            Every tax ID printed on the company's invoices, replacing the ones it holds. Only honored on a first publish that starts a subscription. Not accepted with tax_id.
 
         term : typing.Optional[PlanVersionTerm]
             Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
@@ -6139,6 +6244,7 @@ class AsyncRawPlansClient:
                 "billing_entity_id": billing_entity_id,
                 "billing_start_date": billing_start_date,
                 "collection_method": collection_method,
+                "collector": collector,
                 "coupon_external_id": coupon_external_id,
                 "custom_field_values": convert_and_respect_annotation_metadata(
                     object_=custom_field_values, annotation=typing.Sequence[CheckoutFieldValue], direction="write"
@@ -6151,16 +6257,21 @@ class AsyncRawPlansClient:
                 "end_date": end_date,
                 "excluded_company_ids": excluded_company_ids,
                 "gating_days": gating_days,
+                "legal_name": legal_name,
                 "migration_strategy": migration_strategy,
                 "payment_gating": payment_gating,
                 "phone": phone,
                 "prorate_first_period": prorate_first_period,
                 "proration_behavior": proration_behavior,
+                "purchase_order": purchase_order,
                 "require_no_migration": require_no_migration,
                 "scheduled_at": scheduled_at,
                 "send_invoice": send_invoice,
                 "tax_id": convert_and_respect_annotation_metadata(
                     object_=tax_id, annotation=TaxIdInput, direction="write"
+                ),
+                "tax_ids": convert_and_respect_annotation_metadata(
+                    object_=tax_ids, annotation=typing.Sequence[TaxIdInput], direction="write"
                 ),
                 "term": term,
                 "trial_end": trial_end,
@@ -6263,6 +6374,7 @@ class AsyncRawPlansClient:
         billing_entity_id: typing.Optional[str] = OMIT,
         billing_start_date: typing.Optional[dt.datetime] = OMIT,
         collection_method: typing.Optional[BillingCollectionMethod] = OMIT,
+        collector: typing.Optional[Collector] = OMIT,
         coupon_external_id: typing.Optional[str] = OMIT,
         custom_field_values: typing.Optional[typing.Sequence[CheckoutFieldValue]] = OMIT,
         customer_email: typing.Optional[str] = OMIT,
@@ -6270,14 +6382,17 @@ class AsyncRawPlansClient:
         discounts: typing.Optional[typing.Sequence[SetDiscount]] = OMIT,
         end_date: typing.Optional[dt.datetime] = OMIT,
         gating_days: typing.Optional[int] = OMIT,
+        legal_name: typing.Optional[str] = OMIT,
         payment_gating: typing.Optional[PaymentGating] = OMIT,
         phone: typing.Optional[str] = OMIT,
         prorate_first_period: typing.Optional[bool] = OMIT,
         proration_behavior: typing.Optional[MigrationProrationBehavior] = OMIT,
+        purchase_order: typing.Optional[str] = OMIT,
         require_no_migration: typing.Optional[bool] = OMIT,
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         send_invoice: typing.Optional[bool] = OMIT,
         tax_id: typing.Optional[TaxIdInput] = OMIT,
+        tax_ids: typing.Optional[typing.Sequence[TaxIdInput]] = OMIT,
         term: typing.Optional[PlanVersionTerm] = OMIT,
         trial_end: typing.Optional[dt.datetime] = OMIT,
         trial_end_behavior: typing.Optional[BillingSubscriptionTrialEndSetting] = OMIT,
@@ -6313,6 +6428,9 @@ class AsyncRawPlansClient:
         collection_method : typing.Optional[BillingCollectionMethod]
             How a custom plan's invoice is collected. send_invoice issues it for the company to pay; charge_automatically charges the default payment method straight away. On a first publish, omitted charges the default payment method when the company has one and the first period is billed, and sends the invoice otherwise. On a republish, omitted means send_invoice, and it is only accepted with migration_strategy immediate and proration_behavior always_invoice.
 
+        collector : typing.Optional[Collector]
+            Who collects payment on the company's invoices: external or stripe_payments. Only when Schematic bills the company. Applies to the company's billing profile. Omitted keeps the billing profile's collector, which a new profile takes from the account's billing settings.
+
         coupon_external_id : typing.Optional[str]
             A Stripe coupon to apply. On a custom-plan republish it discounts the amendment invoice and is only used when that invoice is raised today; it must exist in Stripe. It is attached to the subscription, so a repeating or forever coupon also discounts the renewals that follow.
 
@@ -6332,6 +6450,9 @@ class AsyncRawPlansClient:
         gating_days : typing.Optional[int]
             With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
+        legal_name : typing.Optional[str]
+            The name invoices are addressed to in place of the company's name. Stored on the company's billing profile and printed on invoices Schematic issues. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's legal name.
+
         payment_gating : typing.Optional[PaymentGating]
             What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
 
@@ -6343,6 +6464,9 @@ class AsyncRawPlansClient:
         proration_behavior : typing.Optional[MigrationProrationBehavior]
             How Stripe handles the price difference when companies are migrated. With migration_strategy immediate, omitted means create_prorations. With end_of_billing_period only none is accepted and means the same as omitting it: the change lands on the renewal boundary, so there is nothing to prorate. With scheduled any value is accepted and omitted means none. Not accepted with leave.
 
+        purchase_order : typing.Optional[str]
+            A purchase order number printed on every invoice. Stored on the company's billing profile; when Stripe bills the company it is also added to the Stripe customer's invoice custom fields, at most 140 characters. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's purchase order.
+
         require_no_migration : typing.Optional[bool]
             Refuse the publish if any company would be migrated onto the new version
 
@@ -6353,6 +6477,9 @@ class AsyncRawPlansClient:
             Whether Stripe emails the invoice when it is finalized. Defaults to true.
 
         tax_id : typing.Optional[TaxIdInput]
+
+        tax_ids : typing.Optional[typing.Sequence[TaxIdInput]]
+            Every tax ID printed on the company's invoices, replacing the ones it holds. Only honored on a first publish that starts a subscription. Not accepted with tax_id.
 
         term : typing.Optional[PlanVersionTerm]
             Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
@@ -6384,6 +6511,7 @@ class AsyncRawPlansClient:
                 "billing_entity_id": billing_entity_id,
                 "billing_start_date": billing_start_date,
                 "collection_method": collection_method,
+                "collector": collector,
                 "coupon_external_id": coupon_external_id,
                 "custom_field_values": convert_and_respect_annotation_metadata(
                     object_=custom_field_values, annotation=typing.Sequence[CheckoutFieldValue], direction="write"
@@ -6396,16 +6524,21 @@ class AsyncRawPlansClient:
                 "end_date": end_date,
                 "excluded_company_ids": excluded_company_ids,
                 "gating_days": gating_days,
+                "legal_name": legal_name,
                 "migration_strategy": migration_strategy,
                 "payment_gating": payment_gating,
                 "phone": phone,
                 "prorate_first_period": prorate_first_period,
                 "proration_behavior": proration_behavior,
+                "purchase_order": purchase_order,
                 "require_no_migration": require_no_migration,
                 "scheduled_at": scheduled_at,
                 "send_invoice": send_invoice,
                 "tax_id": convert_and_respect_annotation_metadata(
                     object_=tax_id, annotation=TaxIdInput, direction="write"
+                ),
+                "tax_ids": convert_and_respect_annotation_metadata(
+                    object_=tax_ids, annotation=typing.Sequence[TaxIdInput], direction="write"
                 ),
                 "term": term,
                 "trial_end": trial_end,

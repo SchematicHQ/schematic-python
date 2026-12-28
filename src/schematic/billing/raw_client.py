@@ -40,6 +40,7 @@ from ..types.discount_kind import DiscountKind
 from ..types.discount_start import DiscountStart
 from ..types.discount_target import DiscountTarget
 from ..types.invoice_document_state import InvoiceDocumentState
+from ..types.invoice_email_mode import InvoiceEmailMode
 from ..types.invoice_status import InvoiceStatus
 from ..types.payment_gating import PaymentGating
 from ..types.payment_method_billing_details_request_body import PaymentMethodBillingDetailsRequestBody
@@ -4758,6 +4759,7 @@ class RawBillingClient:
         business_details: typing.Optional[BusinessDetailsRequestBody] = OMIT,
         default_collector: typing.Optional[Collector] = OMIT,
         default_provider_type: typing.Optional[BillingProviderType] = OMIT,
+        invoice_email_mode: typing.Optional[InvoiceEmailMode] = OMIT,
         invoice_reply_to_email: typing.Optional[str] = OMIT,
         payment_instructions: typing.Optional[str] = OMIT,
         schematic_billing_enabled: typing.Optional[bool] = OMIT,
@@ -4774,8 +4776,11 @@ class RawBillingClient:
         default_provider_type : typing.Optional[BillingProviderType]
             The provider that bills new plans and contracts when nothing else names one. Stripe needs a Stripe connection that bills, and Schematic needs Schematic Billing on. Send null to use the connected provider.
 
+        invoice_email_mode : typing.Optional[InvoiceEmailMode]
+            Who Schematic emails each invoice it finalizes to. customer sends it to the billing email on the invoice and needs invoice_reply_to_email. none sends no invoice email. Left out, it stays as it is.
+
         invoice_reply_to_email : typing.Optional[str]
-            Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+            Where a payer's reply to an invoice email goes. Send null to clear it, which needs invoice_email_mode to be none.
 
         payment_instructions : typing.Optional[str]
             Free text printed under the total of each invoice Schematic issues, such as bank details. Send null to clear it.
@@ -4800,6 +4805,7 @@ class RawBillingClient:
                 ),
                 "default_collector": default_collector,
                 "default_provider_type": default_provider_type,
+                "invoice_email_mode": invoice_email_mode,
                 "invoice_reply_to_email": invoice_reply_to_email,
                 "payment_instructions": payment_instructions,
                 "schematic_billing_enabled": schematic_billing_enabled,
@@ -12299,6 +12305,7 @@ class AsyncRawBillingClient:
         business_details: typing.Optional[BusinessDetailsRequestBody] = OMIT,
         default_collector: typing.Optional[Collector] = OMIT,
         default_provider_type: typing.Optional[BillingProviderType] = OMIT,
+        invoice_email_mode: typing.Optional[InvoiceEmailMode] = OMIT,
         invoice_reply_to_email: typing.Optional[str] = OMIT,
         payment_instructions: typing.Optional[str] = OMIT,
         schematic_billing_enabled: typing.Optional[bool] = OMIT,
@@ -12315,8 +12322,11 @@ class AsyncRawBillingClient:
         default_provider_type : typing.Optional[BillingProviderType]
             The provider that bills new plans and contracts when nothing else names one. Stripe needs a Stripe connection that bills, and Schematic needs Schematic Billing on. Send null to use the connected provider.
 
+        invoice_email_mode : typing.Optional[InvoiceEmailMode]
+            Who Schematic emails each invoice it finalizes to. customer sends it to the billing email on the invoice and needs invoice_reply_to_email. none sends no invoice email. Left out, it stays as it is.
+
         invoice_reply_to_email : typing.Optional[str]
-            Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+            Where a payer's reply to an invoice email goes. Send null to clear it, which needs invoice_email_mode to be none.
 
         payment_instructions : typing.Optional[str]
             Free text printed under the total of each invoice Schematic issues, such as bank details. Send null to clear it.
@@ -12341,6 +12351,7 @@ class AsyncRawBillingClient:
                 ),
                 "default_collector": default_collector,
                 "default_provider_type": default_provider_type,
+                "invoice_email_mode": invoice_email_mode,
                 "invoice_reply_to_email": invoice_reply_to_email,
                 "payment_instructions": payment_instructions,
                 "schematic_billing_enabled": schematic_billing_enabled,

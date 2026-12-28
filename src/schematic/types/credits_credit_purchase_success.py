@@ -9,8 +9,8 @@ from .credits_webhook_credit_summary import CreditsWebhookCreditSummary
 
 
 class CreditsCreditPurchaseSuccess(UniversalBaseModel):
-    bundle_id: str
-    bundle_name: str
+    bundle_id: typing.Optional[str] = None
+    bundle_name: typing.Optional[str] = None
     company: typing.Optional[CreditsWebhookCompanySummary] = None
     credit: typing.Optional[CreditsWebhookCreditSummary] = None
     grant_ids: typing.List[str]

@@ -433,6 +433,7 @@ if typing.TYPE_CHECKING:
     from .integrations_response_data import IntegrationsResponseData
     from .invoice_collection_state import InvoiceCollectionState
     from .invoice_document_state import InvoiceDocumentState
+    from .invoice_email_mode import InvoiceEmailMode
     from .invoice_line_kind import InvoiceLineKind
     from .invoice_request_body import InvoiceRequestBody
     from .invoice_response_data import InvoiceResponseData
@@ -1106,6 +1107,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IntegrationsResponseData": ".integrations_response_data",
     "InvoiceCollectionState": ".invoice_collection_state",
     "InvoiceDocumentState": ".invoice_document_state",
+    "InvoiceEmailMode": ".invoice_email_mode",
     "InvoiceLineKind": ".invoice_line_kind",
     "InvoiceRequestBody": ".invoice_request_body",
     "InvoiceResponseData": ".invoice_response_data",
@@ -1803,6 +1805,7 @@ __all__ = [
     "IntegrationsResponseData",
     "InvoiceCollectionState",
     "InvoiceDocumentState",
+    "InvoiceEmailMode",
     "InvoiceLineKind",
     "InvoiceRequestBody",
     "InvoiceResponseData",

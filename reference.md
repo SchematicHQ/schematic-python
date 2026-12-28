@@ -1,53 +1,4 @@
 # Reference
-<details><summary><code>client.<a href="src/schematic/client.py">get_credit_ledger</a>()</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from schematic import Schematic
-from schematic.environment import SchematicEnvironment
-
-client = Schematic(
-    api_key="<value>",
-    environment=SchematicEnvironment.DEFAULT,
-)
-
-client.get_credit_ledger()
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## accounts
 <details><summary><code>client.accounts.<a href="src/schematic/accounts/client.py#L48-L101">list_account_members</a>(...) -> ListAccountMembersResponse</code></summary>
 <dl>
@@ -1239,7 +1190,7 @@ client.accounts.get_who_am_i()
 </details>
 
 ## billing
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L113-L160">list_coupons</a>(...) -> ListCouponsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L114-L161">list_coupons</a>(...) -> ListCouponsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1325,7 +1276,7 @@ client.billing.list_coupons(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L162-L235">upsert_billing_coupon</a>(...) -> UpsertBillingCouponResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L163-L236">upsert_billing_coupon</a>(...) -> UpsertBillingCouponResponse</code></summary>
 <dl>
 <dd>
 
@@ -1455,7 +1406,7 @@ client.billing.upsert_billing_coupon(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L237-L266">delete_billing_coupon</a>(...) -> DeleteBillingCouponResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L238-L267">delete_billing_coupon</a>(...) -> DeleteBillingCouponResponse</code></summary>
 <dl>
 <dd>
 
@@ -1514,7 +1465,7 @@ client.billing.delete_billing_coupon(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L268-L297">delete_billing_customer</a>(...) -> DeleteBillingCustomerResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L269-L298">delete_billing_customer</a>(...) -> DeleteBillingCustomerResponse</code></summary>
 <dl>
 <dd>
 
@@ -1573,7 +1524,7 @@ client.billing.delete_billing_customer(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L299-L360">upsert_billing_customer</a>(...) -> UpsertBillingCustomerResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L300-L361">upsert_billing_customer</a>(...) -> UpsertBillingCustomerResponse</code></summary>
 <dl>
 <dd>
 
@@ -1685,7 +1636,7 @@ client.billing.upsert_billing_customer(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L362-L423">list_customers_with_subscriptions</a>(...) -> ListCustomersWithSubscriptionsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L363-L424">list_customers_with_subscriptions</a>(...) -> ListCustomersWithSubscriptionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1791,7 +1742,7 @@ client.billing.list_customers_with_subscriptions(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L425-L486">count_customers</a>(...) -> CountCustomersResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L426-L487">count_customers</a>(...) -> CountCustomersResponse</code></summary>
 <dl>
 <dd>
 
@@ -1897,7 +1848,7 @@ client.billing.count_customers(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L488-L537">list_discounts</a>(...) -> ListDiscountsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L489-L538">list_discounts</a>(...) -> ListDiscountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1983,7 +1934,7 @@ client.billing.list_discounts(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L539-L619">create_discount</a>(...) -> CreateDiscountResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L540-L620">create_discount</a>(...) -> CreateDiscountResponse</code></summary>
 <dl>
 <dd>
 
@@ -2045,7 +1996,7 @@ client.billing.create_discount(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L621-L650">get_discount</a>(...) -> GetDiscountResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L622-L651">get_discount</a>(...) -> GetDiscountResponse</code></summary>
 <dl>
 <dd>
 
@@ -2104,7 +2055,7 @@ client.billing.get_discount(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L652-L738">update_discount</a>(...) -> UpdateDiscountResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L653-L739">update_discount</a>(...) -> UpdateDiscountResponse</code></summary>
 <dl>
 <dd>
 
@@ -2175,7 +2126,7 @@ client.billing.update_discount(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L740-L769">archive_discount</a>(...) -> ArchiveDiscountResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L741-L770">archive_discount</a>(...) -> ArchiveDiscountResponse</code></summary>
 <dl>
 <dd>
 
@@ -2234,7 +2185,7 @@ client.billing.archive_discount(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L771-L800">get_discount_usage</a>(...) -> GetDiscountUsageResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L772-L801">get_discount_usage</a>(...) -> GetDiscountUsageResponse</code></summary>
 <dl>
 <dd>
 
@@ -2293,7 +2244,7 @@ client.billing.get_discount_usage(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L802-L851">count_discounts</a>(...) -> CountDiscountsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L803-L852">count_discounts</a>(...) -> CountDiscountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2379,7 +2330,7 @@ client.billing.count_discounts(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L853-L909">list_invoices</a>(...) -> ListInvoicesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L854-L910">list_invoices</a>(...) -> ListInvoicesResponse</code></summary>
 <dl>
 <dd>
 
@@ -2474,7 +2425,7 @@ client.billing.list_invoices(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L911-L1011">upsert_invoice</a>(...) -> UpsertInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L912-L1012">upsert_invoice</a>(...) -> UpsertInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -2659,7 +2610,7 @@ client.billing.upsert_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1013-L1042">delete_billing_invoice</a>(...) -> DeleteBillingInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1014-L1043">delete_billing_invoice</a>(...) -> DeleteBillingInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -2718,7 +2669,7 @@ client.billing.delete_billing_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1044-L1087">list_meters</a>(...) -> ListMetersResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1045-L1088">list_meters</a>(...) -> ListMetersResponse</code></summary>
 <dl>
 <dd>
 
@@ -2795,7 +2746,7 @@ client.billing.list_meters(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1089-L1142">upsert_billing_meter</a>(...) -> UpsertBillingMeterResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1090-L1143">upsert_billing_meter</a>(...) -> UpsertBillingMeterResponse</code></summary>
 <dl>
 <dd>
 
@@ -2889,7 +2840,7 @@ client.billing.upsert_billing_meter(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1144-L1195">list_payment_methods</a>(...) -> ListPaymentMethodsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1145-L1196">list_payment_methods</a>(...) -> ListPaymentMethodsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2975,7 +2926,7 @@ client.billing.list_payment_methods(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1197-L1281">upsert_payment_method</a>(...) -> UpsertPaymentMethodResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1198-L1282">upsert_payment_method</a>(...) -> UpsertPaymentMethodResponse</code></summary>
 <dl>
 <dd>
 
@@ -3132,7 +3083,7 @@ client.billing.upsert_payment_method(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1283-L1312">delete_payment_method_by_external_id</a>(...) -> DeletePaymentMethodByExternalIdResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1284-L1313">delete_payment_method_by_external_id</a>(...) -> DeletePaymentMethodByExternalIdResponse</code></summary>
 <dl>
 <dd>
 
@@ -3191,7 +3142,7 @@ client.billing.delete_payment_method_by_external_id(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1314-L1442">list_billing_prices</a>(...) -> ListBillingPricesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1315-L1443">list_billing_prices</a>(...) -> ListBillingPricesResponse</code></summary>
 <dl>
 <dd>
 
@@ -3407,7 +3358,7 @@ client.billing.list_billing_prices(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1444-L1555">upsert_billing_price</a>(...) -> UpsertBillingPriceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1445-L1556">upsert_billing_price</a>(...) -> UpsertBillingPriceResponse</code></summary>
 <dl>
 <dd>
 
@@ -3607,7 +3558,7 @@ client.billing.upsert_billing_price(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1557-L1586">delete_billing_product</a>(...) -> DeleteBillingProductResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1558-L1587">delete_billing_product</a>(...) -> DeleteBillingProductResponse</code></summary>
 <dl>
 <dd>
 
@@ -3666,7 +3617,7 @@ client.billing.delete_billing_product(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1588-L1716">list_billing_product_prices</a>(...) -> ListBillingProductPricesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1589-L1717">list_billing_product_prices</a>(...) -> ListBillingProductPricesResponse</code></summary>
 <dl>
 <dd>
 
@@ -3882,7 +3833,7 @@ client.billing.list_billing_product_prices(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1718-L1747">delete_product_price</a>(...) -> DeleteProductPriceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1719-L1748">delete_product_price</a>(...) -> DeleteProductPriceResponse</code></summary>
 <dl>
 <dd>
 
@@ -3941,7 +3892,7 @@ client.billing.delete_product_price(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1749-L1800">upsert_billing_product</a>(...) -> UpsertBillingProductResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1750-L1801">upsert_billing_product</a>(...) -> UpsertBillingProductResponse</code></summary>
 <dl>
 <dd>
 
@@ -4033,7 +3984,7 @@ client.billing.upsert_billing_product(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1802-L1904">list_billing_products</a>(...) -> ListBillingProductsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1803-L1905">list_billing_products</a>(...) -> ListBillingProductsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4202,7 +4153,7 @@ client.billing.list_billing_products(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1906-L2008">count_billing_products</a>(...) -> CountBillingProductsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L1907-L2009">count_billing_products</a>(...) -> CountBillingProductsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4371,7 +4322,7 @@ client.billing.count_billing_products(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2010-L2066">list_company_billing_profiles</a>(...) -> ListCompanyBillingProfilesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2011-L2067">list_company_billing_profiles</a>(...) -> ListCompanyBillingProfilesResponse</code></summary>
 <dl>
 <dd>
 
@@ -4466,7 +4417,7 @@ client.billing.list_company_billing_profiles(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2068-L2156">update_company_billing_profile</a>(...) -> UpdateCompanyBillingProfileResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2069-L2157">update_company_billing_profile</a>(...) -> UpdateCompanyBillingProfileResponse</code></summary>
 <dl>
 <dd>
 
@@ -4630,7 +4581,7 @@ client.billing.update_company_billing_profile(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2158-L2187">get_company_contract</a>(...) -> GetCompanyContractResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2159-L2188">get_company_contract</a>(...) -> GetCompanyContractResponse</code></summary>
 <dl>
 <dd>
 
@@ -4689,7 +4640,7 @@ client.billing.get_company_contract(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2189-L2218">download_contract_document</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2190-L2219">download_contract_document</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -4748,7 +4699,7 @@ client.billing.download_contract_document(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2220-L2254">upload_contract_document</a>(...) -> UploadContractDocumentResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2221-L2255">upload_contract_document</a>(...) -> UploadContractDocumentResponse</code></summary>
 <dl>
 <dd>
 
@@ -4816,7 +4767,7 @@ client.billing.upload_contract_document(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2256-L2285">delete_contract_document</a>(...) -> DeleteContractDocumentResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2257-L2286">delete_contract_document</a>(...) -> DeleteContractDocumentResponse</code></summary>
 <dl>
 <dd>
 
@@ -4875,7 +4826,7 @@ client.billing.delete_contract_document(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2287-L2311">get_billing_settings</a>() -> GetBillingSettingsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2288-L2312">get_billing_settings</a>() -> GetBillingSettingsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4924,7 +4875,7 @@ client.billing.get_billing_settings()
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2313-L2370">update_billing_settings</a>(...) -> UpdateBillingSettingsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2314-L2376">update_billing_settings</a>(...) -> UpdateBillingSettingsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4985,7 +4936,15 @@ client.billing.update_billing_settings()
 <dl>
 <dd>
 
-**invoice_reply_to_email:** `typing.Optional[str]` — Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+**invoice_email_mode:** `typing.Optional[InvoiceEmailMode]` — Who Schematic emails each invoice it finalizes to. customer sends it to the billing email on the invoice and needs invoice_reply_to_email. none sends no invoice email. Left out, it stays as it is.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**invoice_reply_to_email:** `typing.Optional[str]` — Where a payer's reply to an invoice email goes. Send null to clear it, which needs invoice_email_mode to be none.
     
 </dd>
 </dl>
@@ -5021,7 +4980,7 @@ client.billing.update_billing_settings()
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2372-L2542">upsert_billing_subscription</a>(...) -> UpsertBillingSubscriptionResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2378-L2548">upsert_billing_subscription</a>(...) -> UpsertBillingSubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -5305,7 +5264,7 @@ client.billing.upsert_billing_subscription(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2544-L2573">get_company_native_subscription</a>(...) -> GetCompanyNativeSubscriptionResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2550-L2579">get_company_native_subscription</a>(...) -> GetCompanyNativeSubscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -5364,7 +5323,7 @@ client.billing.get_company_native_subscription(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2575-L2617">apply_company_discount</a>(...) -> ApplyCompanyDiscountResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2581-L2623">apply_company_discount</a>(...) -> ApplyCompanyDiscountResponse</code></summary>
 <dl>
 <dd>
 
@@ -5440,7 +5399,7 @@ client.billing.apply_company_discount(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2619-L2653">end_applied_discount</a>(...)</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2625-L2659">end_applied_discount</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -5508,7 +5467,7 @@ client.billing.end_applied_discount(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2655-L2684">move_to_default_plan</a>(...) -> MoveToDefaultPlanResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2661-L2690">move_to_default_plan</a>(...) -> MoveToDefaultPlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -5567,7 +5526,7 @@ client.billing.move_to_default_plan(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2686-L2715">move_stripe_to_default_plan</a>(...) -> MoveStripeToDefaultPlanResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2692-L2721">move_stripe_to_default_plan</a>(...) -> MoveStripeToDefaultPlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -5626,7 +5585,7 @@ client.billing.move_stripe_to_default_plan(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2717-L2746">get_company_trial</a>(...) -> GetCompanyTrialResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2723-L2752">get_company_trial</a>(...) -> GetCompanyTrialResponse</code></summary>
 <dl>
 <dd>
 
@@ -5685,7 +5644,7 @@ client.billing.get_company_trial(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2748-L2809">start_company_trial</a>(...) -> StartCompanyTrialResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2754-L2815">start_company_trial</a>(...) -> StartCompanyTrialResponse</code></summary>
 <dl>
 <dd>
 
@@ -5786,7 +5745,7 @@ client.billing.start_company_trial(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2811-L2852">update_company_trial</a>(...) -> UpdateCompanyTrialResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2817-L2858">update_company_trial</a>(...) -> UpdateCompanyTrialResponse</code></summary>
 <dl>
 <dd>
 
@@ -5861,7 +5820,7 @@ client.billing.update_company_trial(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2854-L2883">convert_company_trial</a>(...) -> ConvertCompanyTrialResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2860-L2889">convert_company_trial</a>(...) -> ConvertCompanyTrialResponse</code></summary>
 <dl>
 <dd>
 
@@ -5920,7 +5879,7 @@ client.billing.convert_company_trial(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2885-L2914">end_company_trial</a>(...) -> EndCompanyTrialResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2891-L2920">end_company_trial</a>(...) -> EndCompanyTrialResponse</code></summary>
 <dl>
 <dd>
 
@@ -5979,7 +5938,7 @@ client.billing.end_company_trial(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2916-L2945">get_company_upcoming_invoices</a>(...) -> GetCompanyUpcomingInvoicesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2922-L2951">get_company_upcoming_invoices</a>(...) -> GetCompanyUpcomingInvoicesResponse</code></summary>
 <dl>
 <dd>
 
@@ -6038,7 +5997,7 @@ client.billing.get_company_upcoming_invoices(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2947-L3026">list_billing_invoices</a>(...) -> ListBillingInvoicesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L2953-L3032">list_billing_invoices</a>(...) -> ListBillingInvoicesResponse</code></summary>
 <dl>
 <dd>
 
@@ -6169,7 +6128,7 @@ client.billing.list_billing_invoices(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3028-L3057">get_billing_invoice</a>(...) -> GetBillingInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3034-L3063">get_billing_invoice</a>(...) -> GetBillingInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -6228,7 +6187,7 @@ client.billing.get_billing_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3059-L3088">charge_native_invoice</a>(...) -> ChargeNativeInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3065-L3094">charge_native_invoice</a>(...) -> ChargeNativeInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -6287,7 +6246,7 @@ client.billing.charge_native_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3090-L3119">export_native_invoice</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3096-L3125">export_native_invoice</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -6346,7 +6305,7 @@ client.billing.export_native_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3121-L3150">finalize_native_invoice</a>(...) -> FinalizeNativeInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3127-L3156">finalize_native_invoice</a>(...) -> FinalizeNativeInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -6405,7 +6364,7 @@ client.billing.finalize_native_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3152-L3181">reissue_native_invoice_link</a>(...) -> ReissueNativeInvoiceLinkResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3158-L3187">reissue_native_invoice_link</a>(...) -> ReissueNativeInvoiceLinkResponse</code></summary>
 <dl>
 <dd>
 
@@ -6464,7 +6423,7 @@ client.billing.reissue_native_invoice_link(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3183-L3212">revoke_native_invoice_link</a>(...) -> RevokeNativeInvoiceLinkResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3189-L3218">revoke_native_invoice_link</a>(...) -> RevokeNativeInvoiceLinkResponse</code></summary>
 <dl>
 <dd>
 
@@ -6523,7 +6482,7 @@ client.billing.revoke_native_invoice_link(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3214-L3270">mark_billing_invoice_paid</a>(...) -> MarkBillingInvoicePaidResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3220-L3276">mark_billing_invoice_paid</a>(...) -> MarkBillingInvoicePaidResponse</code></summary>
 <dl>
 <dd>
 
@@ -6615,7 +6574,7 @@ client.billing.mark_billing_invoice_paid(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3272-L3307">update_invoice_payment_options</a>(...) -> UpdateInvoicePaymentOptionsResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3278-L3313">update_invoice_payment_options</a>(...) -> UpdateInvoicePaymentOptionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -6683,7 +6642,7 @@ client.billing.update_invoice_payment_options(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3309-L3338">download_native_invoice_pdf</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3315-L3344">download_native_invoice_pdf</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -6742,7 +6701,7 @@ client.billing.download_native_invoice_pdf(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3340-L3369">void_native_invoice</a>(...) -> VoidNativeInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3346-L3375">void_native_invoice</a>(...) -> VoidNativeInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -6801,7 +6760,7 @@ client.billing.void_native_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3371-L3409">void_and_reissue_invoice</a>(...) -> VoidAndReissueInvoiceResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3377-L3415">void_and_reissue_invoice</a>(...) -> VoidAndReissueInvoiceResponse</code></summary>
 <dl>
 <dd>
 
@@ -6868,7 +6827,7 @@ client.billing.void_and_reissue_invoice(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3411-L3490">count_billing_invoices</a>(...) -> CountBillingInvoicesResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/schematic/billing/client.py#L3417-L3496">count_billing_invoices</a>(...) -> CountBillingInvoicesResponse</code></summary>
 <dl>
 <dd>
 
@@ -21156,7 +21115,7 @@ client.entitlements.get_user_usage_detail(
 </details>
 
 ## plans
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L73-L114">update_company_plans</a>(...) -> UpdateCompanyPlansResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L74-L115">update_company_plans</a>(...) -> UpdateCompanyPlansResponse</code></summary>
 <dl>
 <dd>
 
@@ -21234,7 +21193,7 @@ client.plans.update_company_plans(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L116-L203">list_custom_plan_billings</a>(...) -> ListCustomPlanBillingsResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L117-L204">list_custom_plan_billings</a>(...) -> ListCustomPlanBillingsResponse</code></summary>
 <dl>
 <dd>
 
@@ -21369,7 +21328,7 @@ client.plans.list_custom_plan_billings(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L205-L243">cancel_scheduled_custom_plan_billing</a>(...) -> CancelScheduledCustomPlanBillingResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L206-L244">cancel_scheduled_custom_plan_billing</a>(...) -> CancelScheduledCustomPlanBillingResponse</code></summary>
 <dl>
 <dd>
 
@@ -21439,7 +21398,7 @@ client.plans.cancel_scheduled_custom_plan_billing(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L245-L283">mark_custom_plan_billing_paid</a>(...) -> MarkCustomPlanBillingPaidResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L246-L284">mark_custom_plan_billing_paid</a>(...) -> MarkCustomPlanBillingPaidResponse</code></summary>
 <dl>
 <dd>
 
@@ -21509,7 +21468,7 @@ client.plans.mark_custom_plan_billing_paid(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L285-L358">retry_custom_plan_billing</a>(...) -> RetryCustomPlanBillingResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L286-L359">retry_custom_plan_billing</a>(...) -> RetryCustomPlanBillingResponse</code></summary>
 <dl>
 <dd>
 
@@ -21633,7 +21592,7 @@ client.plans.retry_custom_plan_billing(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L360-L420">create_custom_plan</a>(...) -> CreateCustomPlanResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L361-L421">create_custom_plan</a>(...) -> CreateCustomPlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -21741,7 +21700,7 @@ client.plans.create_custom_plan(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L422-L568">list_plans</a>(...) -> ListPlansResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L423-L569">list_plans</a>(...) -> ListPlansResponse</code></summary>
 <dl>
 <dd>
 
@@ -21973,7 +21932,7 @@ client.plans.list_plans(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L570-L622">create_plan</a>(...) -> CreatePlanResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L571-L623">create_plan</a>(...) -> CreatePlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -22033,7 +21992,7 @@ client.plans.create_plan(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L624-L661">get_plan</a>(...) -> GetPlanResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L625-L662">get_plan</a>(...) -> GetPlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -22101,7 +22060,7 @@ client.plans.get_plan(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L663-L707">update_plan</a>(...) -> UpdatePlanResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L664-L708">update_plan</a>(...) -> UpdatePlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -22169,7 +22128,7 @@ client.plans.update_plan(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L709-L738">delete_plan</a>(...) -> DeletePlanResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L710-L739">delete_plan</a>(...) -> DeletePlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -22228,7 +22187,7 @@ client.plans.delete_plan(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L740-L837">upsert_billing_product_plan</a>(...) -> UpsertBillingProductPlanResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L741-L838">upsert_billing_product_plan</a>(...) -> UpsertBillingProductPlanResponse</code></summary>
 <dl>
 <dd>
 
@@ -22297,7 +22256,7 @@ client.plans.upsert_billing_product_plan(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L839-L900">upsert_plan_for_billing_product</a>(...) -> UpsertPlanForBillingProductResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L840-L901">upsert_plan_for_billing_product</a>(...) -> UpsertPlanForBillingProductResponse</code></summary>
 <dl>
 <dd>
 
@@ -22407,7 +22366,7 @@ client.plans.upsert_plan_for_billing_product(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L902-L951">list_billing_product_match_companies</a>(...) -> ListBillingProductMatchCompaniesResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L903-L952">list_billing_product_match_companies</a>(...) -> ListBillingProductMatchCompaniesResponse</code></summary>
 <dl>
 <dd>
 
@@ -22493,7 +22452,7 @@ client.plans.list_billing_product_match_companies(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L953-L1002">count_billing_product_match_companies</a>(...) -> CountBillingProductMatchCompaniesResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L954-L1003">count_billing_product_match_companies</a>(...) -> CountBillingProductMatchCompaniesResponse</code></summary>
 <dl>
 <dd>
 
@@ -22579,7 +22538,7 @@ client.plans.count_billing_product_match_companies(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1004-L1150">count_plans</a>(...) -> CountPlansResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1005-L1151">count_plans</a>(...) -> CountPlansResponse</code></summary>
 <dl>
 <dd>
 
@@ -22811,7 +22770,7 @@ client.plans.count_plans(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1152-L1189">list_plan_issues</a>(...) -> ListPlanIssuesResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1153-L1190">list_plan_issues</a>(...) -> ListPlanIssuesResponse</code></summary>
 <dl>
 <dd>
 
@@ -22879,7 +22838,7 @@ client.plans.list_plan_issues(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1191-L1229">delete_plan_version</a>(...) -> DeletePlanVersionResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1192-L1230">delete_plan_version</a>(...) -> DeletePlanVersionResponse</code></summary>
 <dl>
 <dd>
 
@@ -22947,7 +22906,7 @@ client.plans.delete_plan_version(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1231-L1270">get_plan_version_diff</a>(...) -> GetPlanVersionDiffResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1232-L1271">get_plan_version_diff</a>(...) -> GetPlanVersionDiffResponse</code></summary>
 <dl>
 <dd>
 
@@ -23015,7 +22974,7 @@ client.plans.get_plan_version_diff(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1272-L1437">preview_native_publish</a>(...) -> PreviewNativePublishResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1273-L1458">preview_native_publish</a>(...) -> PreviewNativePublishResponse</code></summary>
 <dl>
 <dd>
 
@@ -23086,7 +23045,7 @@ client.plans.preview_native_publish(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1439-L1604">publish_plan_version</a>(...) -> PublishPlanVersionResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1460-L1645">publish_plan_version</a>(...) -> PublishPlanVersionResponse</code></summary>
 <dl>
 <dd>
 
@@ -23157,7 +23116,7 @@ client.plans.publish_plan_version(
 </dl>
 </details>
 
-<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1606-L1771">preview_publish_plan_version</a>(...) -> PreviewPublishPlanVersionResponse</code></summary>
+<details><summary><code>client.plans.<a href="src/schematic/plans/client.py#L1647-L1832">preview_publish_plan_version</a>(...) -> PreviewPublishPlanVersionResponse</code></summary>
 <dl>
 <dd>
 
